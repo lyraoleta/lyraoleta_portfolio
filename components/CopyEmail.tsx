@@ -13,8 +13,10 @@ export default function CopyEmail({ email }: { email: string }) {
   }
   return (
     <>
-      <button type="button" onClick={copy} className="cursor-pointer rounded-full border border-paper/40 px-6 py-3 font-semibold hover:border-orange">Copy email</button>
-      <span role="status" className="w-full text-sm text-orange">{status}</span>
+      <button type="button" onClick={copy} className="email-copy cursor-pointer rounded-md border border-paper/40 px-6 py-3 font-semibold hover:border-orange">
+        {status === "Email copied." ? "Email copied ✓" : "Copy email"}
+      </button>
+      <span role="status" aria-live="polite" className="w-full text-sm text-orange">{status}</span>
     </>
   );
 }

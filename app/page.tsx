@@ -1,20 +1,22 @@
 import Image from "next/image";
 import CopyEmail from "@/components/CopyEmail";
+import ScrollAtmosphere from "@/components/ScrollAtmosphere";
 import Section from "@/components/Section";
+import WorkShowcase from "@/components/WorkShowcase";
 import { about, contactPoints, education, experience, faqs, links, mailto, nav, profile, projects, services, steps, testimonials, tools } from "@/data/portfolio";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" };
-const card = "reveal lift border-2 border-ink bg-white hover:border-blue";
-const covers = ["bg-blue text-white", "bg-orange text-ink", "bg-ink text-paper", "bg-paper text-ink"];
+const card = "reveal lift border border-ink/20 bg-white/80 hover:border-blue";
 
 export default function Home() {
   return (
     <>
+      <ScrollAtmosphere />
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:p-3">Skip to content</a>
       <header className="sticky top-0 z-40 border-b-2 border-ink bg-paper/95">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 px-5 py-3 sm:px-8">
           <a href="#top" className="font-display text-xl font-extrabold tracking-tight">{profile.name}<span className="text-blue" aria-hidden="true">.</span></a>
-          <a href="#contact" className="rounded-md bg-blue px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-ink md:order-last">Book a call</a>
+          <a href="#contact" className="button-sheen rounded-md bg-blue px-5 py-2 text-sm font-bold text-white md:order-last">Book a call</a>
           <nav aria-label="Main" className="-mx-1 flex w-full gap-1 overflow-x-auto p-1 text-sm font-semibold md:ml-auto md:w-auto md:gap-4">
             {nav.map((n) => <a key={n.href} href={n.href} className="whitespace-nowrap px-1 py-1 hover:text-blue">{n.label}</a>)}
           </nav>
@@ -33,7 +35,7 @@ export default function Home() {
             <h1 id="hero-title" className="font-display text-6xl font-extrabold leading-[0.88] tracking-[-0.06em] sm:text-8xl md:text-[6.5rem]">{profile.name}</h1>
             <p className="mt-7 max-w-xl text-xl font-medium leading-relaxed md:text-2xl">{profile.promise.replace(profile.promiseAccent, "")}<em className="not-italic text-blue">{profile.promiseAccent}</em></p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a href="#contact" className="rounded-md border-2 border-blue bg-blue px-7 py-3 font-bold text-white transition-colors hover:border-ink hover:bg-ink">Book a call</a>
+              <a href="#contact" className="button-sheen rounded-md border-2 border-blue px-7 py-3 font-bold text-white">Book a call</a>
               <a href="#work" className="group inline-flex items-center gap-2 px-2 py-3 font-bold underline decoration-orange decoration-2 underline-offset-4 hover:text-blue">View work <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">↘</span></a>
             </div>
             <p className="mt-7 inline-flex items-center gap-2 border-l-4 border-orange pl-3 text-sm font-semibold">{profile.location}<span aria-hidden="true">·</span>{profile.timezone}</p>
@@ -60,11 +62,16 @@ export default function Home() {
         <Section id="services" number="02" label="Services" title="What you walk away with" dark>
           <ul className="grid gap-5 md:grid-cols-6">
             {services.map((s, i) => (
-              <li key={s.title} className={`reveal lift border border-paper/25 border-t-4 border-t-orange p-7 hover:border-orange ${i < 3 ? "md:col-span-2" : "md:col-span-3"}`}>
+              <li key={s.title} className={`service-item reveal ${i < 3 ? "md:col-span-2" : "md:col-span-3"}`}>
                 <p className="mb-5 font-display text-sm font-bold tracking-widest text-orange">0{i + 1} <span className="text-paper/60">/ SERVICE</span></p>
                 <h3 className="font-display text-2xl font-bold leading-snug">{s.title}</h3>
                 <p className="mt-3 text-paper/80">{s.text}</p>
-                <p className="mt-5 text-sm font-medium text-orange">{s.items.join(" · ")}</p>
+                <details className="service-details">
+                  <summary>Explore deliverables <span aria-hidden="true">+</span></summary>
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {s.items.map((item) => <li key={item} className="service-chip">{item}</li>)}
+                  </ul>
+                </details>
               </li>
             ))}
           </ul>
@@ -75,34 +82,7 @@ export default function Home() {
         </Section>
 
         <Section id="work" number="03" label="Work samples" title="Selected work">
-          <ul className="space-y-10 md:space-y-16">
-            {projects.map((p, i) => (
-              <li key={p.title} className={`${card} grid overflow-hidden md:grid-cols-2`}>
-                <div className={`relative flex aspect-[16/10] flex-col justify-between overflow-hidden p-7 md:aspect-auto md:min-h-[26rem] ${covers[i % covers.length]}`}>
-                  {p.image ? <Image src={p.image} alt={`Preview of ${p.title}`} fill sizes="(min-width: 768px) 36rem, 100vw" className="object-cover" /> : (
-                    <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
-                      <span className="absolute -right-8 -top-8 size-48 rounded-full border-[24px] border-current opacity-15" />
-                      <span className="absolute bottom-7 right-7 size-14 rotate-12 border-4 border-current opacity-30" />
-                      <span className="absolute -right-4 bottom-0 font-display text-[9rem] font-extrabold leading-none opacity-15">0{i + 1}</span>
-                    </div>
-                  )}
-                  {!p.image && <div className="relative flex h-full flex-col justify-between">
-                    <span className="w-fit border border-current/50 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em]">{p.label}</span>
-                    <span className="max-w-[16rem] font-display text-3xl font-extrabold leading-tight sm:text-4xl">{p.highlights[0]}</span>
-                    <span className="text-xs font-bold uppercase tracking-[0.16em]">Selected work <span className="text-current/50">—</span> Portfolio</span>
-                  </div>}
-                </div>
-                <div className="flex flex-col p-7 md:p-10">
-                  <p className="mb-3 text-sm font-bold uppercase tracking-widest text-blue">Sample 0{i + 1} <span className="text-ink/40">/ 0{projects.length}</span><span className="sr-only">: {p.label}</span></p>
-                  <h3 className="font-display text-2xl font-bold leading-snug">{p.title}</h3>
-                  <p className="mt-4 text-sm font-bold uppercase tracking-wide text-blue">What I did</p>
-                  <p className="mt-2 text-ink/80">{p.did}</p>
-                  <ul aria-label="Featured pieces" className="my-5 flex flex-wrap gap-2">{p.highlights.map((h) => <li key={h} className="rounded-full bg-paper px-3 py-1 text-sm">{h}</li>)}</ul>
-                  <a href={p.href} {...ext} className="mt-auto font-semibold text-blue underline underline-offset-4">View sample on Google Drive ↗<span className="sr-only">: {p.title} (opens in a new tab)</span></a>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <WorkShowcase projects={projects} />
         </Section>
 
         <Section id="tools" number="04" label="Tools" title="What I work with" dark>
@@ -158,7 +138,7 @@ export default function Home() {
         <Section id="contact" number="08" label="Contact" title="Let's connect and build your remarkable brand." dark>
           <a href={mailto} className="break-all font-display text-2xl font-bold underline decoration-orange underline-offset-8 sm:text-4xl">{links.email}</a>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={mailto} className="rounded-full bg-orange px-6 py-3 font-semibold text-ink hover:bg-paper">Email me</a>
+            <a href={mailto} className="button-amber rounded-md px-6 py-3 font-semibold text-ink">Email me</a>
             <a href={links.linkedin} {...ext} className="rounded-full border border-paper/40 px-6 py-3 font-semibold hover:border-orange">LinkedIn ↗</a>
             <CopyEmail email={links.email} />
           </div>
