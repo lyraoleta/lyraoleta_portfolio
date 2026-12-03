@@ -16,7 +16,7 @@ export default function Home() {
       <header className="sticky top-0 z-40 border-b-2 border-ink bg-paper/95">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 px-5 py-3 sm:px-8">
           <a href="#top" className="font-display text-xl font-extrabold tracking-tight">{profile.name}<span className="text-blue" aria-hidden="true">.</span></a>
-          <a href="#contact" className="button-sheen rounded-md bg-blue px-5 py-2 text-sm font-bold text-white md:order-last">Book a call</a>
+          <a href="#contact" className="button-sheen rounded-md bg-blue px-5 py-2 text-sm font-bold text-white md:order-last">Let's connect</a>
           <nav aria-label="Main" className="-mx-1 flex w-full gap-1 overflow-x-auto p-1 text-sm font-semibold md:ml-auto md:w-auto md:gap-4">
             {nav.map((n) => <a key={n.href} href={n.href} className="whitespace-nowrap px-1 py-1 hover:text-blue">{n.label}</a>)}
           </nav>
@@ -35,7 +35,7 @@ export default function Home() {
             <h1 id="hero-title" className="font-display text-6xl font-extrabold leading-[0.88] tracking-[-0.06em] sm:text-8xl md:text-[6.5rem]">{profile.name}</h1>
             <p className="mt-7 max-w-xl text-xl font-medium leading-relaxed md:text-2xl">{profile.promise.replace(profile.promiseAccent, "")}<em className="not-italic text-blue">{profile.promiseAccent}</em></p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a href="#contact" className="button-sheen rounded-md border-2 border-blue px-7 py-3 font-bold text-white">Book a call</a>
+              <a href="#contact" className="button-sheen rounded-md border-2 border-blue px-7 py-3 font-bold text-white">Let's connect</a>
               <a href="#work" className="group inline-flex items-center gap-2 px-2 py-3 font-bold underline decoration-orange decoration-2 underline-offset-4 hover:text-blue">View work <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">↘</span></a>
             </div>
             <p className="mt-7 inline-flex items-center gap-2 border-l-4 border-orange pl-3 text-sm font-semibold">{profile.location}<span aria-hidden="true">·</span>{profile.timezone}</p>
@@ -139,12 +139,13 @@ export default function Home() {
           <a href={mailto} className="break-all font-display text-2xl font-bold underline decoration-orange underline-offset-8 sm:text-4xl">{links.email}</a>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href={mailto} className="button-amber rounded-md px-6 py-3 font-semibold text-ink">Email me</a>
-            <a href={links.linkedin} {...ext} className="rounded-full border border-paper/40 px-6 py-3 font-semibold hover:border-orange">LinkedIn ↗</a>
+            {links.social.map((social) => (
+              <a key={social.label} href={social.href} {...ext} className="rounded-md border border-paper/40 px-5 py-3 font-semibold transition-colors hover:border-orange hover:text-orange">
+                {social.label} ↗
+              </a>
+            ))}
             <CopyEmail email={links.email} />
           </div>
-          {links.booking
-            ? <a href={links.booking} {...ext} className="mt-6 inline-block text-orange underline">Book a discovery call ↗</a>
-            : <p className="mt-6 inline-block rounded-2xl border border-dashed border-orange px-5 py-3">{links.bookingPlaceholder}</p>}
           <ul className="mt-12 grid gap-4 border-t border-paper/20 pt-8 md:grid-cols-3">{contactPoints.map((c) => <li key={c} className="font-medium">{c}</li>)}</ul>
         </Section>
       </main>
