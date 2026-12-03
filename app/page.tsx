@@ -164,14 +164,14 @@ export default function Home() {
           ))}</div>
         </Section>
 
-        <Section id="contact" number="08" label="Contact" title="Let's connect and build your remarkable brand." dark>
-          <a href={mailto} className="break-all font-display text-2xl font-bold underline decoration-orange underline-offset-8 sm:text-4xl">{links.email}</a>
-          <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-10">
-            <div className="flex flex-wrap items-start gap-2">
-              <a href={mailto} className="button-amber rounded-md px-4 py-2 text-sm font-bold text-ink">Email me</a>
-              <CopyEmail email={links.email} />
-            </div>
-            <ul aria-label="Social profiles" className="flex flex-col gap-1 border-l border-paper/20 pl-3">
+        <Section
+          id="contact"
+          number="08"
+          label="Contact"
+          title="Let's connect and build your remarkable brand."
+          dark
+          aside={
+            <ul aria-label="Social profiles" className="contact-social-list">
               {links.social.map((social) => (
                 <li key={social.label}>
                   <a href={social.href} {...ext} className="social-link">
@@ -182,6 +182,12 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+          }
+        >
+          <a href={mailto} className="break-all font-display text-2xl font-bold underline decoration-orange underline-offset-8 sm:text-4xl">{links.email}</a>
+          <div className="mt-8 flex flex-wrap items-start gap-2">
+            <a href={mailto} className="button-amber rounded-md px-4 py-2 text-sm font-bold text-ink">Email me</a>
+            <CopyEmail email={links.email} />
           </div>
           <ul className="mt-12 grid gap-4 border-t border-paper/20 pt-8 md:grid-cols-3">{contactPoints.map((c) => <li key={c} className="font-medium">{c}</li>)}</ul>
         </Section>
