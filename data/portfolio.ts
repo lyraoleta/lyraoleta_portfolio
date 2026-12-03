@@ -21,8 +21,6 @@ export const links = {
   linkedin: "https://www.linkedin.com/in/lyra-oleta/",
   wfhCutie: "https://www.wfhcutie.com/lyraoleta",
   // Paste your booking link here (e.g. a Calendly URL) and the button appears automatically.
-  booking: "",
-  bookingPlaceholder: "Discovery call booking link coming soon — email me directly in the meantime",
 };
 
 export const mailto = `mailto:${links.email}?subject=${encodeURIComponent(links.emailSubject)}`;
