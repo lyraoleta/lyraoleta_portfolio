@@ -353,6 +353,35 @@ html[data-scroll-state="active"] .scroll-glow {
   background-image: linear-gradient(110deg, #ffb800, #ffd25c 52%, #ffb800);
   box-shadow: inset 0 1px rgb(255 255 255 / 42%);
 }
+.social-mark {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+  place-items: center;
+  border-radius: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.social-link {
+  display: flex;
+  min-width: 10rem;
+  align-items: center;
+  gap: 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 0.4rem;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.social-link:hover {
+  border-color: rgb(245 244 240 / 22%);
+  background: rgb(245 244 240 / 6%);
+  color: var(--color-orange);
+}
 
 @media (min-width: 768px) {
   .work-panel { grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); }

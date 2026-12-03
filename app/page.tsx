@@ -8,6 +8,35 @@ import { about, contactPoints, education, experience, faqs, links, mailto, nav, 
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 const card = "reveal lift border border-ink/20 bg-white/80 hover:border-blue";
 
+function SocialMark({ platform }: { platform: string }) {
+  if (platform === "LinkedIn") {
+    return <span aria-hidden="true" className="social-mark bg-[#0a66c2] text-white">in</span>;
+  }
+  if (platform === "Facebook") {
+    return <span aria-hidden="true" className="social-mark bg-[#1877f2] text-white">f</span>;
+  }
+  if (platform === "Instagram") {
+    return (
+      <svg aria-hidden="true" className="size-7 shrink-0" viewBox="0 0 28 28" fill="none">
+        <defs>
+          <linearGradient id="instagram-mark-gradient" x1="2" y1="26" x2="26" y2="2" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#ffb800" />
+            <stop offset="0.5" stopColor="#e1306c" />
+            <stop offset="1" stopColor="#833ab4" />
+          </linearGradient>
+        </defs>
+        <rect x="3" y="3" width="22" height="22" rx="6" stroke="url(#instagram-mark-gradient)" strokeWidth="2.5" />
+        <circle cx="14" cy="14" r="5" stroke="url(#instagram-mark-gradient)" strokeWidth="2.5" />
+        <circle cx="20.5" cy="7.5" r="1.5" fill="#e1306c" />
+      </svg>
+    );
+  }
+  if (platform === "Behance") {
+    return <span aria-hidden="true" className="social-mark bg-[#1769ff] text-xs font-extrabold text-white">Bē</span>;
+  }
+  return <span aria-hidden="true" className="social-mark bg-[#1dbf73] text-xs font-extrabold text-white">fi</span>;
+}
+
 export default function Home() {
   return (
     <>
@@ -137,14 +166,22 @@ export default function Home() {
 
         <Section id="contact" number="08" label="Contact" title="Let's connect and build your remarkable brand." dark>
           <a href={mailto} className="break-all font-display text-2xl font-bold underline decoration-orange underline-offset-8 sm:text-4xl">{links.email}</a>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href={mailto} className="button-amber rounded-md px-6 py-3 font-semibold text-ink">Email me</a>
-            {links.social.map((social) => (
-              <a key={social.label} href={social.href} {...ext} className="rounded-md border border-paper/40 px-5 py-3 font-semibold transition-colors hover:border-orange hover:text-orange">
-                {social.label} ↗
-              </a>
-            ))}
-            <CopyEmail email={links.email} />
+          <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-10">
+            <div className="flex flex-wrap items-start gap-2">
+              <a href={mailto} className="button-amber rounded-md px-4 py-2 text-sm font-bold text-ink">Email me</a>
+              <CopyEmail email={links.email} />
+            </div>
+            <ul aria-label="Social profiles" className="flex flex-col gap-1 border-l border-paper/20 pl-3">
+              {links.social.map((social) => (
+                <li key={social.label}>
+                  <a href={social.href} {...ext} className="social-link">
+                    <SocialMark platform={social.label} />
+                    <span>{social.label}</span>
+                    <span aria-hidden="true" className="ml-auto text-paper/50">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
           <ul className="mt-12 grid gap-4 border-t border-paper/20 pt-8 md:grid-cols-3">{contactPoints.map((c) => <li key={c} className="font-medium">{c}</li>)}</ul>
         </Section>
