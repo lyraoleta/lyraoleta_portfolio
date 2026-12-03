@@ -5,6 +5,8 @@ export const profile = {
   role: "Brand & Visual Communication Designer & Graphic Design Virtual Assistant",
   promise:
     "Brand & Visual Communication Designer helping your brand show up clearly, consistently & memorably.",
+  // The part of the promise shown in italic blue in the hero (must match the end of `promise`).
+  promiseAccent: "clearly, consistently & memorably.",
   location: "Laguna, Philippines",
   timezone: "GMT+8",
   photo: {
@@ -137,3 +139,11 @@ export const faqs = [
   { q: "How do we start?", a: "Email me your goals and scope. We confirm deliverables, timeline and terms, such as a 50% upfront deposit for project work and a typical 3–4 day turnaround buffer on standard tasks. A dedicated booking link is coming soon." },
   { q: "How do revisions work?", a: "The flow is draft, revisions, then final delivery. Each scope includes up to 2 rounds of minor revisions. Additional revisions or scope changes are quoted separately." },
 ];
+
+export const steps = [
+  { title: "Inquire", text: "Email me your project goals and scope." },
+  { title: "Confirm", text: "We agree on deliverables, timeline and terms." },
+  { title: "Design and deliver", text: "Draft, revisions, then final delivery." },
+];
+
+export const contactPoints = ["Replies typically within 24–48 hours", "Async-friendly, based in GMT+8", "Up to 2 rounds of minor revisions per scope"];

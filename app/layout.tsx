@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/dm-sans/wght-italic.css";
 import { profile } from "@/data/portfolio";
 import "./globals.css";
 
