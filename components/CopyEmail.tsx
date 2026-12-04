@@ -13,7 +13,7 @@ export default function CopyEmail({ email }: { email: string }) {
   }
   return (
     <>
-      <button type="button" onClick={copy} className="cursor-pointer rounded-full border border-paper/40 px-6 py-3 font-semibold hover:border-orange">Copy email</button>
+      <button type="button" onClick={copy} className="cursor-pointer border-2 border-paper px-7 py-3.5 font-bold hover:bg-paper hover:text-ink">Copy email</button>
       <span role="status" className="w-full text-sm text-orange">{status}</span>
     </>
   );

@@ -12,6 +12,9 @@
 section[id] { scroll-margin-top: 5rem; }
 :focus-visible { outline: 3px solid var(--color-blue); outline-offset: 3px; }
 .on-dark :focus-visible { outline-color: var(--color-orange); }
+.on-orange :focus-visible { outline-color: var(--color-ink); }
+details :focus-visible { outline-color: var(--color-blue) !important; }
+.grid-lines { background-image: linear-gradient(rgb(245 244 240 / 0.05) 1px, transparent 1px), linear-gradient(90deg, rgb(245 244 240 / 0.05) 1px, transparent 1px); background-size: 48px 48px; }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -19,7 +22,7 @@ section[id] { scroll-margin-top: 5rem; }
   @supports (animation-timeline: view()) {
     .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
   }
-  .lift { transition: translate 0.2s ease, border-color 0.2s ease; }
+  .lift { transition: translate 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
   .lift:hover { translate: 0 -4px; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }

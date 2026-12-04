@@ -137,7 +137,7 @@ export const faqs = [
   { q: "Can we work across time zones?", a: "Yes. I'm based in Laguna, Philippines (GMT+8), and async updates work great across time zones." },
   { q: "What tools and files will I get?", a: "I work with Canva, Affinity, Inkscape and Figma. You get clean exports such as PNG, JPG and PDF, plus editable source or brand kit files when they're part of the agreed scope." },
   { q: "How do we start?", a: "Email me your goals and scope. We confirm deliverables, timeline and terms, such as a 50% upfront deposit for project work and a typical 3–4 day turnaround buffer on standard tasks. A dedicated booking link is coming soon." },
-  { q: "How do revisions work?", a: "The flow is draft, revisions, then final delivery. Each scope includes up to 2 rounds of minor revisions. Additional revisions or scope changes are quoted separately." },
+  { q: "How do revisions and turnaround work?", a: "The flow is draft, revisions, then final delivery, with a typical 3–4 day turnaround buffer on standard tasks. Each scope includes up to 2 rounds of minor revisions. Additional revisions or scope changes are quoted separately." },
 ];
 
 export const steps = [
