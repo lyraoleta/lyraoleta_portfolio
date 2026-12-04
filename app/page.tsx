@@ -9,6 +9,9 @@ import Section from "@/components/Section";
 import WorkShowcase from "@/components/WorkShowcase";
 import CursorField from "@/components/CursorField";
 import FaqAccordion from "@/components/FaqAccordion";
+import BrandIcon from "@/components/BrandIcon";
+import ChangingHeadline from "@/components/ChangingHeadline";
+import ServiceDeliverables from "@/components/ServiceDeliverables";
 import { about, aiAutomationTools, contactPoints, education, experience, faqs, links, mailto, nav, profile, projects, services, steps, testimonials, tools } from "@/data/portfolio";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" };
@@ -63,12 +66,10 @@ export default function Home() {
           <HeroBackdrop />
           <div className="mx-auto grid max-w-6xl items-center gap-16 px-5 py-16 sm:px-8 md:grid-cols-[1.2fr_1fr] md:py-24">
             <div className="enter">
-              <p className="inline-flex items-center gap-2 rounded-full border border-orange/40 bg-orange/10 px-4 py-2 text-sm font-semibold text-orange"><span aria-hidden="true" className="size-2 rounded-full bg-orange" />{profile.location} · {profile.timezone}</p>
-              <h1 id="hero-title" className="mt-7 font-display text-[clamp(4.25rem,11vw,8.5rem)] font-semibold leading-[0.95] tracking-[-0.04em]">
-                <span className="block">Lyra </span><span className="name-accent block pb-3">Oleta</span>
-              </h1>
+              <p className="inline-flex items-center gap-2 rounded-full border border-orange/40 bg-orange/10 px-4 py-2 text-sm font-semibold text-orange"><span aria-hidden="true" className="size-2 rounded-full bg-orange" />{profile.name} · {profile.location} · {profile.timezone}</p>
+              <ChangingHeadline />
               <p className="mt-4 max-w-xl text-sm font-bold uppercase leading-relaxed tracking-[0.14em] text-paper/90">{profile.role}</p>
-              <p className="mt-6 max-w-xl text-xl leading-relaxed md:text-2xl">{profile.promise.replace(profile.promiseAccent, "")}<em className="text-orange">{profile.promiseAccent}</em></p>
+              <p className="mt-6 max-w-xl text-xl leading-relaxed md:text-2xl">{profile.promise}</p>
               <div className="mt-9 flex flex-wrap gap-4">
                 <a href="#contact" className="btn btn-blue lift">Let's connect</a>
                 <a href="#work" className="btn btn-ghost">View work ↓</a>
@@ -107,10 +108,7 @@ export default function Home() {
                 <span aria-hidden="true" className="mb-8 font-display text-5xl font-extrabold">0{i + 1}</span>
                 <h3 className="font-display text-2xl font-extrabold leading-tight">{s.title}</h3>
                 <p className="mb-6 mt-3">{s.text}</p>
-                <details className="service-details mt-auto">
-                  <summary>Explore deliverables <span aria-hidden="true">+</span></summary>
-                  <ul className="mt-4 flex flex-wrap gap-2">{s.items.map((x) => <li key={x} className="rounded-full border border-current/30 bg-current/5 px-3 py-1 text-sm font-semibold">{x}</li>)}</ul>
-                </details>
+                <ServiceDeliverables id={`service-${i}`} items={s.items} />
               </li>
             ))}
           </ul>
@@ -131,9 +129,9 @@ export default function Home() {
             {tools.map((t) => (
               <div key={t.group} className="rounded-[2rem] bg-white/65 p-7 shadow-lg shadow-ink/5">
                 <h3 className="mb-5 text-lg font-bold">{t.group}</h3>
-                <ul className="flex flex-wrap gap-4">{t.items.map((x) => (
-                  <li key={x} className="tool-pill pill-dark flex items-center gap-3 rounded-full py-2 pl-2 pr-6 text-lg font-semibold">
-                    <span aria-hidden="true" className="grid size-11 place-items-center rounded-full bg-paper font-display text-xl text-ink">{x[0]}</span>{x}
+                <ul className="flex flex-wrap gap-4">{t.items.map((item) => (
+                  <li key={item.name} className="tool-pill pill-dark flex items-center gap-3 rounded-full py-2 pl-2 pr-6 text-lg font-semibold">
+                    <span aria-hidden="true" className="tool-icon-shell"><BrandIcon name={item.icon} /></span>{item.name}
                   </li>
                 ))}</ul>
               </div>
@@ -141,11 +139,11 @@ export default function Home() {
           </div>
           <div className="mt-12">
             <h3 className="mb-6 font-display text-3xl font-extrabold">AI Automation</h3>
-            <ul className="grid gap-5 sm:grid-cols-3">
+            <ul className="flex flex-wrap gap-4">
               {aiAutomationTools.map((tool) => (
-                <li key={tool} className="ai-tool-card">
-                  <span aria-hidden="true" className="ai-tool-icon">{tool === "ChatGPT" ? "GPT" : tool[0]}</span>
-                  <span className="font-display text-xl font-bold">{tool}</span>
+                <li key={tool.name} className="tool-pill pill-dark flex items-center gap-3 rounded-full py-2 pl-2 pr-6 text-lg font-semibold">
+                  <span aria-hidden="true" className="tool-icon-shell"><BrandIcon name={tool.icon} /></span>
+                  {tool.name}
                 </li>
               ))}
             </ul>

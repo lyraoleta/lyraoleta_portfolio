@@ -1,12 +1,12 @@
 // All editable text and links live here.
 
+export type BrandIconName = "canva" | "affinity" | "inkscape" | "google" | "meta" | "claude" | "openai" | "gemini";
+
 export const profile = {
   name: "Lyra Oleta",
   role: "Brand & Visual Communication Designer & Graphic Design Virtual Assistant",
   promise:
     "Brand & Visual Communication Designer helping your brand show up clearly, consistently & memorably.",
-  // The part of the promise shown in italic blue in the hero (must match the end of `promise`).
-  promiseAccent: "clearly, consistently & memorably.",
   location: "Laguna, Philippines",
   timezone: "GMT+8",
   photo: {
@@ -42,10 +42,10 @@ export const nav = [
 ];
 
 export const about = {
-  title: "Turning complex ideas into visuals people connect with.",
+  title: "Your brand deserves to feel clear, consistent and distinctly yours.",
   paragraphs: [
-    "Hi, I'm Lyra. I'm completing my IT degree while taking on freelance and community multimedia projects, and I help small entrepreneurs establish their businesses with visual communication that shows up clearly and consistently.",
-    "I specialize in social media design, information design and cohesive marketing materials. As a design-focused virtual assistant, I aim to hand you organized, ready-to-use files and keep you updated along the way.",
+    "Good work deserves to be easy to recognize. I help small entrepreneurs shape their ideas into clear, consistent visuals—from social media design and information design to cohesive marketing materials—so your brand shows up with purpose wherever people meet it.",
+    "I'm Lyra Oleta, a Brand & Visual Communication Designer & Graphic Design Virtual Assistant. Alongside freelance and community multimedia projects, I'm completing a BS in Information Technology. I prepare organized, ready-to-use files and keep you updated along the way.",
   ],
   reasons: [
     { title: "Clarity first", text: "Layouts are structured for readability and a clear visual hierarchy." },
@@ -104,11 +104,22 @@ export const projects: Project[] = [
 ];
 
 export const tools = [
-  { group: "Design", items: ["Canva", "Affinity", "Inkscape"] },
-  { group: "Collaboration, social and productivity", items: ["Google Workspace", "Meta Business Suite"] },
+  { group: "Design", items: [
+    { name: "Canva", icon: "canva" as const },
+    { name: "Affinity", icon: "affinity" as const },
+    { name: "Inkscape", icon: "inkscape" as const },
+  ] },
+  { group: "Collaboration, social and productivity", items: [
+    { name: "Google Workspace", icon: "google" as const },
+    { name: "Meta Business Suite", icon: "meta" as const },
+  ] },
 ];
 
-export const aiAutomationTools = ["Claude", "ChatGPT", "Gemini"];
+export const aiAutomationTools = [
+  { name: "Claude", icon: "claude" as const },
+  { name: "ChatGPT", icon: "openai" as const },
+  { name: "Gemini", icon: "gemini" as const },
+];
 
 export type Role = { role: string; org: string; period: string; points: string[]; tag?: string; link?: { label: string; href: string } };
 
