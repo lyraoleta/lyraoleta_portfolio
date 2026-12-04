@@ -125,28 +125,19 @@ export default function Home() {
         </Section>
 
         <Section id="tools" number="04" label="Tools" title="What I work with" tone="amber">
-          <div className="grid gap-8 md:grid-cols-2">
-            {tools.map((t) => (
-              <div key={t.group} className="rounded-[2rem] bg-white/65 p-7 shadow-lg shadow-ink/5">
-                <h3 className="mb-5 text-lg font-bold">{t.group}</h3>
-                <ul className="flex flex-wrap gap-4">{t.items.map((item) => (
-                  <li key={item.name} className="tool-pill pill-dark flex items-center gap-3 rounded-full py-2 pl-2 pr-6 text-lg font-semibold">
-                    <span aria-hidden="true" className="tool-icon-shell"><BrandIcon name={item.icon} /></span>{item.name}
-                  </li>
-                ))}</ul>
+          <div className="grid gap-8 xl:grid-cols-3">
+            {[...tools, { group: "AI Automation", items: aiAutomationTools }].map((group) => (
+              <div key={group.group} className="flex h-full flex-col rounded-[2rem] bg-white/65 p-7 shadow-lg shadow-ink/5">
+                <h3 className="mb-5 text-lg font-bold">{group.group}</h3>
+                <ul className="flex flex-wrap gap-4">
+                  {group.items.map((item) => (
+                    <li key={item.name} className="tool-pill pill-dark flex items-center gap-3 rounded-full py-2 pl-2 pr-6 text-lg font-semibold">
+                      <span aria-hidden="true" className="tool-icon-shell"><BrandIcon name={item.icon} /></span>{item.name}
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
-          </div>
-          <div className="mt-12">
-            <h3 className="mb-6 font-display text-3xl font-extrabold">AI Automation</h3>
-            <ul className="flex flex-wrap gap-4">
-              {aiAutomationTools.map((tool) => (
-                <li key={tool.name} className="tool-pill pill-dark flex items-center gap-3 rounded-full py-2 pl-2 pr-6 text-lg font-semibold">
-                  <span aria-hidden="true" className="tool-icon-shell"><BrandIcon name={tool.icon} /></span>
-                  {tool.name}
-                </li>
-              ))}
-            </ul>
           </div>
         </Section>
 
