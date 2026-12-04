@@ -1,5 +1,7 @@
 import Image from "next/image";
-import Aura from "@/components/Aura";
+import HeroBackdrop from "@/components/HeroBackdrop";
+import NavLinks from "@/components/NavLinks";
+import Timeline from "@/components/Timeline";
 import MotionToggle from "@/components/MotionToggle";
 import CopyEmail from "@/components/CopyEmail";
 import ScrollAtmosphere from "@/components/ScrollAtmosphere";
@@ -46,19 +48,17 @@ export default function Home() {
       <ScrollAtmosphere />
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:p-3">Skip to content</a>
       <header className="sticky top-0 z-40 px-2 pt-2 md:px-4">
-        <div className="on-dark mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 rounded-[2rem] border border-paper/10 bg-ink/95 px-5 py-2.5 text-paper shadow-xl shadow-ink/15 md:rounded-full">
+        <div className="on-dark mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 rounded-[2rem] border border-paper/10 bg-ink/95 px-5 py-2.5 text-paper shadow-xl shadow-ink/15 min-[1100px]:rounded-full">
           <a href="#top" className="font-display text-xl font-semibold">{profile.name}<span className="text-orange" aria-hidden="true">.</span></a>
-          <a href="#contact" className="btn btn-blue !px-5 !py-2 text-sm md:order-last">Let's connect</a>
-          <nav aria-label="Main" className="-mx-1 flex w-full gap-1 overflow-x-auto p-1 text-sm font-medium md:ml-auto md:w-auto md:gap-4">
-            {nav.map((n) => <a key={n.href} href={n.href} className="whitespace-nowrap rounded-full px-2 py-1 hover:text-orange">{n.label}</a>)}
-          </nav>
+          <a href="#contact" className="btn btn-blue !px-5 !py-2 text-sm min-[1100px]:order-last max-[1099px]:ml-auto">Let's connect</a>
+          <NavLinks items={nav} />
         </div>
       </header>
       <MotionToggle />
 
       <main id="main">
         <section id="top" aria-labelledby="hero-title" className="panel tone-ink on-dark relative isolate">
-          <Aura shapes />
+          <HeroBackdrop />
           <div className="mx-auto grid max-w-6xl items-center gap-16 px-5 py-16 sm:px-8 md:grid-cols-[1.2fr_1fr] md:py-24">
             <div className="enter">
               <p className="inline-flex items-center gap-2 rounded-full border border-orange/40 bg-orange/10 px-4 py-2 text-sm font-semibold text-orange"><span aria-hidden="true" className="size-2 rounded-full bg-orange" />{profile.location} · {profile.timezone}</p>
@@ -126,7 +126,7 @@ export default function Home() {
               <div key={t.group} className="rounded-[2rem] bg-white/65 p-7 shadow-lg shadow-ink/5">
                 <h3 className="mb-5 text-lg font-bold">{t.group}</h3>
                 <ul className="flex flex-wrap gap-4">{t.items.map((x) => (
-                  <li key={x} className="pill-dark flex items-center gap-3 rounded-full py-2 pl-2 pr-6 text-lg font-semibold">
+                  <li key={x} className="tool-pill pill-dark flex items-center gap-3 rounded-full py-2 pl-2 pr-6 text-lg font-semibold">
                     <span aria-hidden="true" className="grid size-11 place-items-center rounded-full bg-paper font-display text-xl text-ink">{x[0]}</span>{x}
                   </li>
                 ))}</ul>
@@ -136,6 +136,7 @@ export default function Home() {
         </Section>
 
         <Section id="experience" number="05" label="Experience" title="Work, organizations and training" tone="ink">
+          <Timeline>
           <ol className="space-y-6">
             {experience.map((e) => (
               <li key={e.role + e.org} className="reveal glass grid gap-4 p-7 md:grid-cols-[1fr_2fr] md:p-10">
@@ -149,14 +150,17 @@ export default function Home() {
               </li>
             ))}
           </ol>
+          </Timeline>
           <h3 className="mb-6 mt-16 font-display text-3xl font-extrabold">Education</h3>
           <ul className="grid gap-6 md:grid-cols-2">{education.map((e) => <li key={e.title} className="card-cream p-7"><p className="font-display text-xl font-extrabold">{e.title}</p><p className="mt-1">{e.school}</p><p className="pill-amber mt-3 inline-block rounded-full px-3 py-1 text-sm font-bold">{e.period}</p></li>)}</ul>
         </Section>
 
         <Section id="testimonials" number="06" label="Testimonials" title="Kind words, coming soon">
           <ul className="grid gap-7 md:grid-cols-3">{testimonials.map((t, i) => (
-            <li key={i} className={`reveal p-8 ${i === 1 ? "card-amber" : "soft-card"} ${t.placeholder ? "!border-2 !border-dashed !border-ink/25" : ""}`}>
+            <li key={i} className="quote-item">
+              <div className={`quote-card p-8 ${i === 1 ? "card-amber" : "soft-card"} ${t.placeholder ? "!border-2 !border-dashed !border-ink/25" : ""}`}>
               <figure><span aria-hidden="true" className="font-display text-7xl font-extrabold leading-none text-blue">“</span><blockquote className="font-display text-xl font-extrabold">{t.quote}</blockquote><figcaption className="mt-6 border-t border-ink/15 pt-4">{t.name}<br />{t.context}</figcaption></figure>
+              </div>
             </li>
           ))}</ul>
         </Section>
@@ -201,9 +205,6 @@ export default function Home() {
             <a href={mailto} className={"btn btn-blue lift"}>Email me</a>
             <CopyEmail email={links.email} />
           </div>
-          {links.booking
-            ? <a href={links.booking} target="_blank" rel="noopener noreferrer" className="mt-7 inline-block text-orange underline">Book a discovery call ↗</a>
-            : <p className="mt-7 w-fit rounded-3xl border border-orange/45 bg-orange/10 px-6 py-3 font-semibold">{links.bookingPlaceholder}</p>}
           <ul className="mt-12 grid gap-4 sm:grid-cols-3">{contactPoints.map((c) => <li key={c} className="glass p-5 text-sm font-semibold">{c}</li>)}</ul>
         </Section>
       </main>

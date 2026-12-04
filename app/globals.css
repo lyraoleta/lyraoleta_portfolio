@@ -173,3 +173,76 @@ footer { padding-bottom: 5rem; }
 }
 /* Keep the floating ring clear of the headline on phones */
 @media (max-width: 767px) { .shape-ring { top: 9.5rem; right: -1.5rem; width: 3.5rem; height: 3.5rem; } .shape-pebble { display: none; } }
+
+/* Navigation with following pill */
+.nav-links { position: relative; display: flex; width: 100%; gap: 0.15rem; overflow-x: auto; padding: 0.3rem 0.1rem; font-size: 0.875rem; font-weight: 500; scrollbar-width: none; }
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-link { position: relative; z-index: 1; flex: none; white-space: nowrap; border-radius: 999px; padding: 0.35rem 0.7rem; }
+.nav-link:hover { color: var(--color-orange); }
+.nav-link[aria-current="location"] { color: var(--color-ink); font-weight: 700; }
+.nav-link:focus-visible { outline-offset: -2px; }
+.nav-link[aria-current="location"]:focus-visible { outline-color: var(--color-blue); }
+.nav-pill { position: absolute; top: 0.3rem; bottom: 0.3rem; left: 0; border-radius: 999px; background: linear-gradient(120deg, #ffb800, #ffdc7d); box-shadow: 0 4px 16px rgb(255 184 0 / 35%); }
+@media (min-width: 1100px) { .nav-links { width: auto; margin-left: auto; } }
+
+/* Tool pills: soft colour blur on hover */
+.tool-pill { --a: #1d4ed8; --b: #ffb800; position: relative; isolation: isolate; }
+.tool-pill:nth-child(even) { --a: #ffb800; --b: #1d4ed8; }
+.tool-pill::before { position: absolute; z-index: -2; inset: -5px; border-radius: inherit; background: linear-gradient(110deg, var(--a), #ffe3a0, var(--b)); filter: blur(12px); content: ""; opacity: 0; }
+.tool-pill::after { position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: radial-gradient(circle at 20% 110%, color-mix(in srgb, var(--a) 55%, transparent), transparent 55%), radial-gradient(circle at 90% -10%, color-mix(in srgb, var(--b) 40%, transparent), transparent 55%), linear-gradient(120deg, #111317, #1d2231); content: ""; opacity: 0; }
+@media (hover: hover) {
+  .tool-pill:hover::before { opacity: 0.95; }
+  .tool-pill:hover::after { opacity: 1; }
+}
+
+/* Experience timeline */
+.timeline { position: relative; padding-left: 2.25rem; }
+.timeline-track { position: absolute; top: 0; bottom: 0; left: 0.7rem; width: 2px; border-radius: 2px; background: rgb(245 244 240 / 18%); }
+.timeline-fill { position: absolute; inset: 0; transform: scaleY(var(--progress, 0)); transform-origin: top; border-radius: inherit; background: linear-gradient(180deg, #4d7cff, #ffb800); }
+.timeline-marker { position: absolute; top: calc(var(--progress, 0) * 100%); left: 50%; width: 1.5rem; height: 1.5rem; translate: -50% -50%; rotate: var(--spin, 0deg); fill: var(--color-orange); filter: drop-shadow(0 0 8px rgb(255 184 0 / 80%)); }
+@media (min-width: 768px) { .timeline { padding-left: 3.5rem; } .timeline-track { left: 1.1rem; } .timeline-marker { width: 1.9rem; height: 1.9rem; } }
+
+/* Testimonials: idle float on the item, hover lift on the card */
+.quote-item { position: relative; display: flex; }
+.quote-item::after { position: absolute; z-index: 0; right: 12%; bottom: -1.1rem; left: 12%; height: 1.5rem; border-radius: 50%; background: rgb(17 19 23 / 30%); filter: blur(12px); content: ""; opacity: 0; }
+.quote-card { position: relative; z-index: 1; width: 100%; }
+@media (hover: hover) {
+  .quote-item:hover .quote-card { box-shadow: 0 26px 50px rgb(60 48 20 / 16%); }
+  .quote-item:hover::after { opacity: 1; }
+}
+
+/* Hero backdrop */
+.hero-backdrop .wash { position: absolute; inset: -25%; }
+.wash-a { background: radial-gradient(ellipse 38% 42% at 28% 30%, rgb(255 184 0 / 14%), transparent 100%); }
+.wash-b { background: radial-gradient(ellipse 42% 48% at 74% 66%, rgb(52 100 255 / 36%), transparent 100%); }
+.wash-c { background: radial-gradient(ellipse 34% 36% at 62% 24%, rgb(110 90 230 / 20%), transparent 100%), radial-gradient(ellipse 36% 34% at 30% 78%, rgb(29 78 216 / 22%), transparent 100%); }
+.cursor-aura { position: absolute; top: 0; left: 0; width: 34rem; height: 34rem; margin: -17rem 0 0 -17rem; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 200 70 / 10%), rgb(64 112 255 / 20%) 48%, transparent); transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; }
+.hero-backdrop[data-pointer="on"] .cursor-aura { opacity: 1; }
+.parallax { position: absolute; inset: 0; }
+.parallax-near { translate: calc(var(--px, 0) * 40px) calc(var(--py, 0) * 32px); }
+.parallax-far { translate: calc(var(--px, 0) * -28px) calc(var(--py, 0) * -22px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-pill { transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1), width 420ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 200ms ease; }
+  .tool-pill { transition: translate 250ms ease; }
+  .tool-pill::before, .tool-pill::after { transition: opacity 300ms ease; }
+  .tool-pill:hover { translate: 0 -3px; }
+  .quote-item { animation: bob 7s ease-in-out infinite; }
+  .quote-item:nth-child(2) { animation-delay: -2.3s; }
+  .quote-item:nth-child(3) { animation-delay: -4.6s; }
+  .quote-item:hover, .quote-item:focus-within { animation-play-state: paused; }
+  .quote-card { transition: translate 300ms ease, box-shadow 300ms ease; }
+  @media (hover: hover) { .quote-item:hover .quote-card { translate: 0 -10px; } }
+  .quote-item::after { transition: opacity 300ms ease; }
+  .wash-a { animation: roam-a 19s ease-in-out infinite alternate; }
+  .wash-b { animation: roam-b 23s ease-in-out infinite alternate; }
+  .wash-c { animation: roam-c 27s ease-in-out infinite alternate; }
+  .cursor-aura { transition: opacity 500ms ease; }
+  html[data-motion="paused"] :is(.wash, .quote-item) { animation-play-state: paused; }
+  html[data-motion="paused"] .cursor-aura { opacity: 0 !important; }
+}
+@media (prefers-reduced-motion: reduce) { .cursor-aura { display: none; } .parallax { translate: none; } }
+@keyframes bob { 0%, 100% { transform: translateY(-6px); } 50% { transform: translateY(7px); } }
+@keyframes roam-a { from { transform: translate(-8%, -6%) scale(1); } to { transform: translate(15%, 12%) scale(1.15); } }
+@keyframes roam-b { from { transform: translate(9%, 7%) scale(1.1); } to { transform: translate(-16%, -11%) scale(0.95); } }
+@keyframes roam-c { from { transform: translate(10%, -8%) rotate(0deg); } to { transform: translate(-12%, 10%) rotate(14deg); } }

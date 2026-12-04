@@ -14,7 +14,6 @@ npm run build
 - Photo: replace `public/lyra-oleta.jpg`
 - Work thumbnails: add an image to `public/work/`, then set `image: "/work/name.jpg"` on the project
 - Social profiles: edit `links.social`
-- Booking link: set `links.booking`, and update the "How do we start?" FAQ answer
 - Testimonials: replace the placeholders with real, permitted quotes and remove `placeholder`
 
 ## Deploy on Vercel

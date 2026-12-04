@@ -19,9 +19,6 @@ export const links = {
   email: "lyrajanelleoleta@gmail.com",
   emailSubject: "Project / VA Inquiry — Lyra Oleta",
   wfhCutie: "https://www.wfhcutie.com/lyraoleta",
-  // Paste a booking URL here and a booking link replaces the note in Contact.
-  booking: "",
-  bookingPlaceholder: "Discovery call booking link coming soon — email me directly in the meantime",
   social: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/lyra-oleta/" },
     { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61596682776863" },
@@ -37,7 +34,9 @@ export const nav = [
   { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
   { label: "Work", href: "#work" },
+  { label: "Tools", href: "#tools" },
   { label: "Experience", href: "#experience" },
+  { label: "Testimonials", href: "#testimonials" },
   { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ];
