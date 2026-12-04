@@ -12,9 +12,11 @@ export default function CopyEmail({ email }: { email: string }) {
     }
   }
   return (
-    <>
-      <button type="button" onClick={copy} className="cursor-pointer border-2 border-paper px-7 py-3.5 font-bold hover:bg-paper hover:text-ink">Copy email</button>
-      <span role="status" className="w-full text-sm text-orange">{status}</span>
-    </>
+    <div className="flex flex-wrap items-center gap-2">
+      <button type="button" onClick={copy} className="email-copy cursor-pointer border-2 border-paper px-7 py-3.5 font-bold hover:bg-paper hover:text-ink">
+        {status === "Email copied." ? "Email copied ✓" : "Copy my email instead"}
+      </button>
+      <span role="status" aria-live="polite" className="basis-full text-xs text-orange">{status}</span>
+    </div>
   );
 }

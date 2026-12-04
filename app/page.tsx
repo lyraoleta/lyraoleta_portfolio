@@ -1,23 +1,53 @@
 import Image from "next/image";
 import CopyEmail from "@/components/CopyEmail";
-import Cover from "@/components/Cover";
+import ScrollAtmosphere from "@/components/ScrollAtmosphere";
 import Section from "@/components/Section";
+import WorkShowcase from "@/components/WorkShowcase";
 import { about, contactPoints, education, experience, faqs, links, mailto, nav, profile, projects, services, steps, testimonials, tools } from "@/data/portfolio";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 const btn = "border-2 px-7 py-3.5 font-bold transition-colors";
-const coverBg = ["bg-blue", "bg-orange", "bg-ink", "bg-[#dbe4ff]"];
 const serviceStyles = ["bg-blue text-white border-paper", "bg-paper text-ink border-paper", "bg-orange text-ink border-orange", "bg-paper text-ink border-paper", "bg-blue text-white border-paper"];
 const reasonStyles = ["bg-blue text-white", "bg-orange text-ink", "bg-ink text-paper"];
+
+function SocialMark({ platform }: { platform: string }) {
+  if (platform === "LinkedIn") {
+    return <span aria-hidden="true" className="social-mark bg-[#0a66c2] text-white">in</span>;
+  }
+  if (platform === "Facebook") {
+    return <span aria-hidden="true" className="social-mark bg-[#1877f2] text-white">f</span>;
+  }
+  if (platform === "Instagram") {
+    return (
+      <svg aria-hidden="true" className="size-7 shrink-0" viewBox="0 0 28 28" fill="none">
+        <defs>
+          <linearGradient id="instagram-mark-gradient" x1="2" y1="26" x2="26" y2="2" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#ffb800" />
+            <stop offset="0.5" stopColor="#e1306c" />
+            <stop offset="1" stopColor="#833ab4" />
+          </linearGradient>
+        </defs>
+        <rect x="3" y="3" width="22" height="22" rx="6" stroke="url(#instagram-mark-gradient)" strokeWidth="2.5" />
+        <circle cx="14" cy="14" r="5" stroke="url(#instagram-mark-gradient)" strokeWidth="2.5" />
+        <circle cx="20.5" cy="7.5" r="1.5" fill="#e1306c" />
+      </svg>
+    );
+  }
+  if (platform === "Behance") {
+    return <span aria-hidden="true" className="social-mark bg-[#1769ff] text-xs font-extrabold text-white">Bē</span>;
+  }
+  return <span aria-hidden="true" className="social-mark bg-[#1dbf73] text-xs font-extrabold text-white">fi</span>;
+}
 
 export default function Home() {
   return (
     <>
+      <ScrollAtmosphere />
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:p-3">Skip to content</a>
       <header className="on-dark sticky top-0 z-40 border-b-2 border-orange bg-ink text-paper">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 px-5 py-3 sm:px-8">
           <a href="#top" className="font-display text-xl font-extrabold">{profile.name}<span className="text-orange" aria-hidden="true">.</span></a>
-          <a href="#contact" className="bg-blue px-5 py-2 text-sm font-bold text-white hover:bg-orange hover:text-ink md:order-last">Book a call</a>
+          <a href="#contact" className="bg-blue px-5 py-2 text-sm font-bold text-white hover:bg-orange hover:text-ink md:order-last">Let's connect</a>
           <nav aria-label="Main" className="-mx-1 flex w-full gap-1 overflow-x-auto p-1 text-sm font-medium md:ml-auto md:w-auto md:gap-4">
             {nav.map((n) => <a key={n.href} href={n.href} className="whitespace-nowrap px-1 py-1 hover:text-orange">{n.label}</a>)}
           </nav>
@@ -35,7 +65,7 @@ export default function Home() {
               <p className="mt-7 inline-block bg-paper px-4 py-2 text-sm font-bold uppercase leading-relaxed tracking-wide text-ink">{profile.role}</p>
               <p className="mt-6 max-w-xl text-xl leading-relaxed md:text-2xl">{profile.promise.replace(profile.promiseAccent, "")}<em className="bg-blue box-decoration-clone px-2 text-white">{profile.promiseAccent}</em></p>
               <div className="mt-9 flex flex-wrap gap-4">
-                <a href="#contact" className={`${btn} border-blue bg-blue text-white shadow-[6px_6px_0_#ffb800] hover:border-paper`}>Book a call</a>
+                <a href="#contact" className={`${btn} border-blue bg-blue text-white shadow-[6px_6px_0_#ffb800] hover:border-paper`}>Let's connect</a>
                 <a href="#work" className={`${btn} border-paper hover:bg-paper hover:text-ink`}>View work ↓</a>
               </div>
             </div>
@@ -69,7 +99,10 @@ export default function Home() {
                 <span aria-hidden="true" className="mb-8 font-display text-5xl font-extrabold">0{i + 1}</span>
                 <h3 className="font-display text-2xl font-extrabold leading-tight">{s.title}</h3>
                 <p className="mb-6 mt-3">{s.text}</p>
-                <ul className="mt-auto flex flex-wrap gap-2">{s.items.map((x) => <li key={x} className="border border-current px-2.5 py-1 text-sm font-semibold">{x}</li>)}</ul>
+                <details className="service-details mt-auto">
+                  <summary>Explore deliverables <span aria-hidden="true">+</span></summary>
+                  <ul className="mt-4 flex flex-wrap gap-2">{s.items.map((x) => <li key={x} className="border border-current px-2.5 py-1 text-sm font-semibold">{x}</li>)}</ul>
+                </details>
               </li>
             ))}
           </ul>
@@ -80,29 +113,7 @@ export default function Home() {
         </Section>
 
         <Section id="work" number="03" label="Work samples" title="Selected work">
-          <ul className="space-y-12 md:space-y-16">
-            {projects.map((p, i) => (
-              <li key={p.title} className="reveal lift grid overflow-hidden border-2 border-ink bg-white shadow-[10px_10px_0_#111317] hover:border-blue hover:shadow-[10px_10px_0_#1d4ed8] md:grid-cols-2">
-                <div className={`relative flex min-h-80 flex-col border-b-2 border-ink md:min-h-[30rem] md:border-b-0 ${i % 2 ? "md:order-last md:border-l-2" : "md:border-r-2"} ${coverBg[i % 4]}`}>
-                  {p.image ? <Image src={p.image} alt={`Preview of ${p.title}`} fill sizes="(min-width: 768px) 36rem, 100vw" className="object-cover" /> : (
-                    <>
-                      <div className="flex justify-between gap-3 border-b-2 border-ink bg-paper px-5 py-3 text-xs font-bold uppercase tracking-widest"><span>{p.label}</span><span>Styled preview</span></div>
-                      <div aria-hidden="true" className="flex flex-1 items-center justify-center overflow-hidden p-6"><div className="flex h-56 w-full items-center justify-center"><Cover variant={i % 4} /></div></div>
-                      <p aria-hidden="true" className="border-t-2 border-ink bg-paper px-5 py-4 font-display text-2xl font-extrabold">{p.highlights[0]}</p>
-                    </>
-                  )}
-                </div>
-                <div className="flex flex-col p-7 md:p-10">
-                  <p className="mb-4 self-start bg-orange px-3 py-1 text-sm font-bold">Case 0{i + 1} / 0{projects.length}</p>
-                  <h3 className="font-display text-3xl font-extrabold leading-tight">{p.title}</h3>
-                  <p className="mt-5 text-sm font-bold uppercase tracking-widest text-blue">What I did</p>
-                  <p className="mt-2 leading-relaxed">{p.did}</p>
-                  <ul aria-label="Featured pieces" className="my-6 flex flex-wrap gap-2">{p.highlights.map((h) => <li key={h} className="border border-ink px-3 py-1 text-sm font-medium">{h}</li>)}</ul>
-                  <a href={p.href} {...ext} className={`${btn} mt-auto self-start border-blue bg-blue text-white hover:border-ink hover:bg-ink`}>View on Google Drive ↗<span className="sr-only">: {p.title} (opens in a new tab)</span></a>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <WorkShowcase projects={projects} />
         </Section>
 
         <Section id="tools" number="04" label="Tools" title="What I work with" tone="orange">
@@ -156,16 +167,31 @@ export default function Home() {
           ))}</div>
         </Section>
 
-        <Section id="contact" number="08" label="Contact" title="Let's connect and build your remarkable brand." tone="ink">
-          <a href={mailto} className="break-all font-display text-2xl font-extrabold text-orange underline underline-offset-8 sm:text-5xl">{links.email}</a>
-          <div className="mt-10 flex flex-wrap gap-4">
+        <Section
+          id="contact"
+          number="08"
+          label="Contact"
+          title="Let's connect and build your remarkable brand."
+          tone="ink"
+          aside={
+            <ul aria-label="Social profiles" className="contact-social-list">
+              {links.social.map((social) => (
+                <li key={social.label}>
+                  <a href={social.href} {...ext} className="social-link">
+                    <SocialMark platform={social.label} />
+                    <span>{social.label}</span>
+                    <span aria-hidden="true" className="ml-auto text-paper/50">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          }
+        >
+          <a href={mailto} className="break-all font-display text-2xl font-extrabold text-orange underline underline-offset-8 sm:text-3xl">{links.email}</a>
+          <div className="mt-10 flex flex-wrap items-start gap-4">
             <a href={mailto} className={`${btn} border-blue bg-blue text-white shadow-[6px_6px_0_#ffb800] hover:border-paper`}>Email me</a>
-            <a href={links.linkedin} {...ext} className={`${btn} border-paper hover:bg-paper hover:text-ink`}>LinkedIn ↗</a>
             <CopyEmail email={links.email} />
           </div>
-          {links.booking
-            ? <a href={links.booking} {...ext} className="mt-6 inline-block text-orange underline">Book a discovery call ↗</a>
-            : <p className="mt-6 inline-block bg-orange px-5 py-3 font-bold text-ink">{links.bookingPlaceholder}</p>}
           <ul className="mt-14 grid gap-5 md:grid-cols-3">{contactPoints.map((c) => <li key={c} className="border-t-4 border-blue pt-4 font-semibold">{c}</li>)}</ul>
         </Section>
       </main>
