@@ -7,7 +7,9 @@ import CopyEmail from "@/components/CopyEmail";
 import ScrollAtmosphere from "@/components/ScrollAtmosphere";
 import Section from "@/components/Section";
 import WorkShowcase from "@/components/WorkShowcase";
-import { about, contactPoints, education, experience, faqs, links, mailto, nav, profile, projects, services, steps, testimonials, tools } from "@/data/portfolio";
+import CursorField from "@/components/CursorField";
+import FaqAccordion from "@/components/FaqAccordion";
+import { about, aiAutomationTools, contactPoints, education, experience, faqs, links, mailto, nav, profile, projects, services, steps, testimonials, tools } from "@/data/portfolio";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 const serviceStyles = ["card-blue", "card-cream", "card-amber", "card-cream", "card-blue"];
@@ -88,12 +90,14 @@ export default function Home() {
         </section>
 
         <Section id="about" number="01" label="About me" title={about.title}>
-          <div className="grid gap-12 md:grid-cols-2">
-            <div className="space-y-6 text-lg leading-loose md:text-xl md:leading-loose">{about.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
-            <ol className="space-y-6">
-              {about.reasons.map((r, i) => <li key={r.title} className={`reveal flex gap-5 p-7 ${reasonStyles[i]}`}><span aria-hidden="true" className="font-display text-3xl font-medium">0{i + 1}</span><div><h3 className="font-display text-2xl font-extrabold">{r.title}</h3><p className="mt-1">{r.text}</p></div></li>)}
-            </ol>
-          </div>
+          <CursorField>
+            <div className="grid gap-12 md:grid-cols-2">
+              <div className="space-y-6 text-lg leading-loose md:text-xl md:leading-loose">{about.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
+              <ol className="space-y-6">
+                {about.reasons.map((r, i) => <li key={r.title} className={`reveal cursor-card flex gap-5 p-7 ${reasonStyles[i]}`}><span aria-hidden="true" className="font-display text-3xl font-medium">0{i + 1}</span><div><h3 className="font-display text-2xl font-extrabold">{r.title}</h3><p className="mt-1">{r.text}</p></div></li>)}
+              </ol>
+            </div>
+          </CursorField>
         </Section>
 
         <Section id="services" number="02" label="Services" title="What you walk away with" tone="ink">
@@ -110,10 +114,12 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          <h3 className="mb-6 mt-20 font-display text-3xl font-extrabold">How we work</h3>
-          <ol className="grid gap-8 md:grid-cols-3">{steps.map((s, i) => (
-            <li key={s.title} className="glass p-7"><span className="font-display text-5xl font-extrabold text-orange">0{i + 1}</span><h4 className="mt-3 text-xl font-bold">{s.title}</h4><p className="mt-2 text-paper/85">{s.text}</p></li>
-          ))}</ol>
+          <CursorField>
+            <h3 className="mb-6 mt-20 font-display text-3xl font-extrabold">How We Work</h3>
+            <ol className="grid gap-8 md:grid-cols-3">{steps.map((s, i) => (
+              <li key={s.title} className="glass cursor-card p-7"><span className="font-display text-5xl font-extrabold text-orange">0{i + 1}</span><h4 className="mt-3 text-xl font-bold">{s.title}</h4><p className="mt-2 text-paper/85">{s.text}</p></li>
+            ))}</ol>
+          </CursorField>
         </Section>
 
         <Section id="work" number="03" label="Work samples" title="Selected work">
@@ -133,14 +139,25 @@ export default function Home() {
               </div>
             ))}
           </div>
+          <div className="mt-12">
+            <h3 className="mb-6 font-display text-3xl font-extrabold">AI Automation</h3>
+            <ul className="grid gap-5 sm:grid-cols-3">
+              {aiAutomationTools.map((tool) => (
+                <li key={tool} className="ai-tool-card">
+                  <span aria-hidden="true" className="ai-tool-icon">{tool === "ChatGPT" ? "GPT" : tool[0]}</span>
+                  <span className="font-display text-xl font-bold">{tool}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Section>
 
         <Section id="experience" number="05" label="Experience" title="Work, organizations and training" tone="ink">
           <Timeline>
           <ol className="space-y-6">
             {experience.map((e) => (
-              <li key={e.role + e.org} className="reveal glass grid gap-4 p-7 md:grid-cols-[1fr_2fr] md:p-10">
-                <div><p className="font-display text-xl font-extrabold text-orange">{e.period}</p>{e.tag && <p className="pill-amber mt-3 inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide text-ink">{e.tag}</p>}</div>
+              <li key={e.role + e.org} className={`reveal glass experience-card grid gap-4 p-7 md:grid-cols-[1fr_2fr] md:p-10 ${e.period.endsWith("Present") ? "experience-current" : ""}`}>
+                <div><p className="font-display text-xl font-extrabold text-orange">{e.period}</p>{e.period.endsWith("Present") && <span className="present-badge">Present</span>}{e.tag && <p className="pill-amber mt-3 inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide text-ink">{e.tag}</p>}</div>
                 <div>
                   <h3 className="font-display text-2xl font-extrabold leading-snug">{e.role}</h3>
                   <p className="mt-1 font-semibold">{e.org}</p>
@@ -166,18 +183,7 @@ export default function Home() {
         </Section>
 
         <Section id="faq" number="07" label="FAQ" title="Questions clients usually ask" tone="blue">
-          <div className="grid items-start gap-4 lg:grid-cols-2 lg:gap-5">
-            {[faqs.slice(0, 3), faqs.slice(3)].map((column, c) => (
-              <div key={c} className="space-y-4 lg:space-y-5">
-                {column.map((f) => (
-                  <details key={f.q} className="light-card card-cream group !rounded-[1.75rem]">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-[1.75rem] p-5 text-lg font-semibold sm:px-7">{f.q}<span aria-hidden="true" className="pill-amber grid size-9 shrink-0 place-items-center rounded-full text-2xl group-open:rotate-45">+</span></summary>
-                    <p className="px-5 pb-6 leading-relaxed sm:px-7">{f.a}</p>
-                  </details>
-                ))}
-              </div>
-            ))}
-          </div>
+          <FaqAccordion faqs={faqs} />
         </Section>
 
         <Section

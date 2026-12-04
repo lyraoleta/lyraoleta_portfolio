@@ -104,9 +104,11 @@ export const projects: Project[] = [
 ];
 
 export const tools = [
-  { group: "Design", items: ["Canva", "Affinity", "Inkscape", "Figma"] },
+  { group: "Design", items: ["Canva", "Affinity", "Inkscape"] },
   { group: "Collaboration, social and productivity", items: ["Google Workspace", "Meta Business Suite"] },
 ];
+
+export const aiAutomationTools = ["Claude", "ChatGPT", "Gemini"];
 
 export type Role = { role: string; org: string; period: string; points: string[]; tag?: string; link?: { label: string; href: string } };
 
@@ -116,10 +118,10 @@ export const experience: Role[] = [
     link: { label: "View my WFH Cutie page", href: links.wfhCutie } },
   { role: "Social Media Manager & Layout Head", org: "Diwa Cinematiko Production, City College of Calamba", period: "June 2026 – Present", tag: "Organization",
     points: ["Lead visual layout and social media content production, keeping event branding and online updates cohesive and timely.", "Design key visuals, carousels, posts, banners and printables in Canva and Affinity.", "Manage Facebook visual direction and posting schedules, and collaborate with production and creative teammates."] },
-  { role: "Social Media Marketing Committee (Layout Artist)", org: "Diwa Cinematiko Production", period: "November 2025 – June 2026", tag: "Organization",
-    points: ["Designed promotional graphics, announcements and campaign visuals in Canva and Affinity aligned with the organization's visual style."] },
   { role: "Freelance Graphic Designer", org: "Independent", period: "June 2025 – Present", tag: "Freelance",
     points: ["Create brand identity assets, social media graphics, presentation decks, print materials and shirt designs.", "Design logos and visual guidelines in Canva, Affinity and Inkscape.", "Deliver organized, ready-to-use assets and revisions aligned with client goals and timelines."] },
+  { role: "Social Media Marketing Committee (Layout Artist)", org: "Diwa Cinematiko Production", period: "November 2025 – June 2026", tag: "Organization",
+    points: ["Designed promotional graphics, announcements and campaign visuals in Canva and Affinity aligned with the organization's visual style."] },
   { role: "Brand Graphic Designer", org: "RemoteVilla", period: "July 2025", tag: "Training project",
     points: ["Designed a 3-part logo system (main logo, winged gear brandmark and stylized wordmark) in Inkscape and Canva.", "Built a color and typography system pairing 5 warm brand colors with Poppins Bold and Arimo.", "Produced a realistic brand mockup and a 14-slide brand identity presentation."] },
 ];
@@ -140,7 +142,7 @@ export const testimonials = [1, 2, 3].map(() => ({
 export const faqs = [
   { q: "When are you available?", a: "I'm a full-time IT student with classes most days, so I work in flexible afternoon and asynchronous blocks (GMT+8). Real-time overlap is limited and depends on my class schedule. I typically reply within 24–48 hours, with some extra grace on heavy class days and Sunday resets." },
   { q: "Can we work across time zones?", a: "Yes. I'm based in Laguna, Philippines (GMT+8), and async updates work great across time zones." },
-  { q: "What tools and files will I get?", a: "I work with Canva, Affinity, Inkscape and Figma. You get clean exports such as PNG, JPG and PDF, plus editable source or brand kit files when they're part of the agreed scope." },
+  { q: "What tools and files will I get?", a: "I work with Canva, Affinity and Inkscape. You get clean exports such as PNG, JPG and PDF, plus editable source or brand kit files when they're part of the agreed scope." },
   { q: "How do we start?", a: "Email me your goals and scope. We confirm deliverables, timeline and terms, such as a 50% upfront deposit for project work and a typical 3–4 day turnaround buffer on standard tasks. A dedicated booking link is coming soon." },
   { q: "How do revisions and turnaround work?", a: "The flow is draft, revisions, then final delivery, with a typical 3–4 day turnaround buffer on standard tasks. Each scope includes up to 2 rounds of minor revisions. Additional revisions or scope changes are quoted separately." },
 ];

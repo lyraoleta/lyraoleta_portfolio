@@ -51,6 +51,8 @@ export default function HeroBackdrop() {
       <span className="wash wash-a" />
       <span className="wash wash-b" />
       <span className="wash wash-c" />
+      <span className="organic organic-a" />
+      <span className="organic organic-b" />
       <span className="cursor-aura" />
       <span className="parallax parallax-near"><span className="shape shape-ring" /></span>
       <span className="parallax parallax-far"><span className="shape shape-pebble" /></span>
