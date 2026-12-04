@@ -1,8 +1,10 @@
+import Aura from "@/components/Aura";
+
 const tones = {
-  paper: { section: "text-ink", tag: "bg-ink text-paper" },
-  ink: { section: "on-dark grid-lines bg-ink text-paper", tag: "bg-orange text-ink" },
-  blue: { section: "on-dark bg-blue text-white", tag: "bg-orange text-ink" },
-  orange: { section: "on-orange bg-orange text-ink", tag: "bg-ink text-paper" },
+  paper: { section: "tone-paper", tag: "pill-dark" },
+  ink: { section: "panel tone-ink on-dark", tag: "pill-amber" },
+  blue: { section: "panel tone-blue on-dark", tag: "pill-amber" },
+  amber: { section: "panel tone-amber on-amber", tag: "pill-dark" },
 };
 
 export default function Section({ id, number, label, title, tone = "paper", aside, children }: {
@@ -10,12 +12,13 @@ export default function Section({ id, number, label, title, tone = "paper", asid
 }) {
   const t = tones[tone];
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`border-b-2 border-ink ${t.section}`}>
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28">
-        <p className={`mb-6 inline-flex items-center gap-3 px-4 py-2 text-sm font-bold uppercase tracking-widest ${t.tag}`}>
-          <span>{number}</span><span aria-hidden="true">/</span><span>{label}</span>
+    <section id={id} aria-labelledby={`${id}-title`} className={`relative isolate ${t.section}`}>
+      <Aura />
+      <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 md:py-32">
+        <p className={`mb-6 inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold uppercase tracking-[0.18em] ${t.tag}`}>
+          <span>{number}</span><span aria-hidden="true">·</span><span>{label}</span>
         </p>
-        <h2 id={`${id}-title`} className="mb-14 max-w-4xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">{title}</h2>
+        <h2 id={`${id}-title`} className="mb-14 max-w-3xl font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl md:text-6xl">{title}</h2>
         {aside ? (
           <div className="section-aside-layout">
             <div className="section-aside-main">{children}</div>

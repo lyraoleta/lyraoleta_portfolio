@@ -1,39 +1,39 @@
 // Abstract, decorative cover art for each work card. Not a reproduction of the actual samples.
 export default function Cover({ variant }: { variant: number }) {
-  if (variant === 0)
-    return (
-      <div className="relative w-4/5">
-        <div className="absolute left-0 right-0 top-1/2 h-1 bg-white" />
-        <div className="relative flex items-center justify-between">
-          {["bg-orange", "bg-white", "bg-orange", "bg-white"].map((c, i) => (
-            <div key={i} className={`flex size-14 items-center justify-center rounded-full border-4 border-ink ${c} ${i % 2 ? "translate-y-10" : "-translate-y-10"}`}><span className="size-3 rounded-full bg-ink" /></div>
-          ))}
-        </div>
-      </div>
-    );
-  if (variant === 1)
-    return (
-      <div className="relative h-4/5 w-3/5">
-        <div className="absolute inset-y-2 left-0 w-2/3 -rotate-12 border-2 border-ink bg-blue" />
-        <div className="absolute inset-y-0 right-0 flex w-2/3 rotate-6 flex-col gap-3 border-2 border-ink bg-paper p-4 shadow-[8px_8px_0_#111317]">
-          <span className="h-1/2 bg-ink" /><span className="h-3 w-full bg-ink" /><span className="h-3 w-2/3 bg-blue" />
-        </div>
-      </div>
-    );
-  if (variant === 2)
-    return (
-      <div className="grid w-3/5 max-w-64 grid-cols-3 gap-2">
-        {["bg-blue", "bg-paper", "bg-orange", "bg-orange", "bg-blue", "bg-paper", "bg-paper", "bg-orange", "bg-blue"].map((c, i) => (
-          <span key={i} className={`flex aspect-square items-center justify-center ${c}`}><span className={`size-1/2 border-4 border-ink ${i % 2 ? "rounded-full" : "rotate-45"}`} /></span>
-        ))}
-      </div>
-    );
   return (
-    <div className="flex w-4/5 flex-col items-center gap-6">
-      <div className="flex items-end gap-4">
-        <span className="size-24 rounded-tl-full border-2 border-ink bg-blue" /><span className="size-24 rounded-full border-2 border-ink bg-orange" /><span className="size-24 border-2 border-ink bg-paper" />
-      </div>
-      <div className="flex h-10 w-full border-2 border-ink"><span className="flex-1 bg-blue" /><span className="flex-1 bg-orange" /><span className="flex-1 bg-paper" /><span className="flex-1 bg-ink" /></div>
-    </div>
+    <svg viewBox="0 0 400 280" className="h-full w-full max-w-md" fill="none">
+      {variant === 0 && (
+        <>
+          <path d="M30 170C90 60 150 60 200 140s110 90 170-30" stroke="#fff" strokeOpacity=".8" strokeWidth="3" strokeLinecap="round" />
+          {[[30, 170, 20], [125, 83, 30], [250, 183, 26], [370, 110, 22]].map(([x, y, r], i) => (
+            <g key={x}><circle cx={x} cy={y} r={r} fill={i % 2 ? "#ffb800" : "#f5f4f0"} /><circle cx={x} cy={y} r={r + 12} stroke="#fff" strokeOpacity=".3" /></g>
+          ))}
+        </>
+      )}
+      {variant === 1 && (
+        <>
+          <rect x="90" y="40" width="150" height="200" rx="30" transform="rotate(-11 165 140)" fill="#1d4ed8" fillOpacity=".85" />
+          <rect x="165" y="35" width="150" height="205" rx="30" transform="rotate(8 240 138)" fill="#f5f4f0" />
+          <circle cx="245" cy="105" r="42" fill="#ffb800" />
+          <path d="M195 175q45-20 90 12M190 200q35-12 70 8" stroke="#111317" strokeWidth="9" strokeLinecap="round" />
+        </>
+      )}
+      {variant === 2 && (
+        <>
+          {[0, 1, 2].flatMap((row) => [0, 1, 2].map((col) => (
+            <circle key={`${row}${col}`} cx={110 + col * 90} cy={55 + row * 85} r={(row + col) % 2 ? 32 : 39} fill={["#1d4ed8", "#ffb800", "#f5f4f0"][(row * 2 + col) % 3]} fillOpacity=".92" />
+          )))}
+          <path d="M60 220C150 130 250 260 350 70" stroke="#f5f4f0" strokeOpacity=".5" strokeWidth="2" />
+        </>
+      )}
+      {variant === 3 && (
+        <>
+          <path d="M85 165c-15-70 45-125 100-100s55 100 0 125-90 30-100-25Z" fill="#1d4ed8" />
+          <circle cx="240" cy="120" r="72" fill="#ffb800" fillOpacity=".9" />
+          <path d="M250 200c20-80 100-85 95-25s-70 75-95 25Z" fill="#111317" fillOpacity=".92" />
+          {["#1d4ed8", "#ffb800", "#f5f4f0", "#111317"].map((c, i) => <circle key={c} cx={140 + i * 40} cy="250" r="15" fill={c} stroke="#111317" strokeOpacity=".25" />)}
+        </>
+      )}
+    </svg>
   );
 }

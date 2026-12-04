@@ -81,9 +81,12 @@ export default function WorkShowcase({ projects }: { projects: Project[] }) {
             />
           ) : (
             <>
-              <div className="work-artwork-bar border-b-2"><span>{project.label}</span><span>Styled preview</span></div>
-              <div aria-hidden="true" className="flex h-72 items-center justify-center overflow-hidden p-6 md:h-auto md:flex-1"><div className="flex h-56 w-full items-center justify-center"><Cover variant={activeIndex % 4} /></div></div>
-              <p aria-hidden="true" className="border-t-2 border-ink bg-paper px-5 py-4 font-display text-2xl font-extrabold text-ink">{project.highlights[0]}</p>
+              <div className="flex flex-wrap justify-between gap-2"><span className="work-label">{project.label}</span><span className="work-label">Styled preview</span></div>
+              <div aria-hidden="true" className="relative flex h-60 items-center justify-center md:h-72">
+                <span className="halo !inset-[8%] opacity-60" />
+                <div className="float relative flex h-full w-full items-center justify-center"><Cover variant={activeIndex % 4} /></div>
+              </div>
+              <p aria-hidden="true" className="w-fit rounded-3xl bg-paper/95 px-5 py-3 font-display text-xl font-semibold text-ink">{project.highlights[0]}</p>
             </>
           )}
         </div>

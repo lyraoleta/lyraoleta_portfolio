@@ -47,7 +47,6 @@ export default function ScrollAtmosphere() {
 
   return (
     <>
-      <div aria-hidden="true" className="scroll-glow" />
       <div aria-hidden="true" className="scroll-progress" />
     </>
   );
