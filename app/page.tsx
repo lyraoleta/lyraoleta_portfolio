@@ -92,7 +92,7 @@ export default function Home() {
         <Section id="about" number="01" label="About me" title={about.title}>
           <CursorField>
             <div className="grid gap-12 md:grid-cols-2">
-              <div className="space-y-6 text-lg leading-loose md:text-xl md:leading-loose">{about.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
+              <div className="space-y-6 text-base leading-loose md:text-lg md:leading-loose">{about.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
               <ol className="space-y-6">
                 {about.reasons.map((r, i) => <li key={r.title} className={`reveal cursor-card flex gap-5 p-7 ${reasonStyles[i]}`}><span aria-hidden="true" className="font-display text-3xl font-medium">0{i + 1}</span><div><h3 className="font-display text-2xl font-extrabold">{r.title}</h3><p className="mt-1">{r.text}</p></div></li>)}
               </ol>
