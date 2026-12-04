@@ -42,10 +42,10 @@ export const nav = [
 ];
 
 export const about = {
-  title: "Your brand deserves to feel clear, consistent and distinctly yours.",
+  title: "Your brand deserves to feel clear, steady and distinctly yours.",
   paragraphs: [
-    "Good work deserves to be easy to recognize. I help small entrepreneurs shape their ideas into clear, consistent visuals—from social media design and information design to cohesive marketing materials—so your brand shows up with purpose wherever people meet it.",
-    "I'm Lyra Oleta, a Brand & Visual Communication Designer & Graphic Design Virtual Assistant. Alongside freelance and community multimedia projects, I'm completing a BS in Information Technology. I prepare organized, ready-to-use files and keep you updated along the way.",
+    "When you're wearing ten hats, visual consistency is usually the first thing to slip. I step in to shape your ideas into cohesive social graphics, clear information design and polished marketing materials that look like they belong together everywhere your audience finds you.",
+    "I'm Lyra Oleta, a Brand & Visual Communication Designer and Graphic Design Virtual Assistant working out of Laguna (GMT+8). Between completing my BS in Information Technology (2025–2029), taking on freelance and community multimedia work, and training through WFH Cutie, I focus on structured execution, neat file organization and steady communication so your handoffs feel effortless.",
   ],
   reasons: [
     { title: "Clarity first", text: "Layouts are structured for readability and a clear visual hierarchy." },
