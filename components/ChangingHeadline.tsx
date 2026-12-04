@@ -2,11 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const headlines = [
-  ["Your brand,", "clearly seen."],
-  ["Visuals that", "stay in sync."],
-  ["Design help", "saves you time."],
-];
+const headlines = ["consistent", "cohesive", "recognizable"];
 
 export default function ChangingHeadline() {
   const [index, setIndex] = useState(0);
@@ -36,10 +32,13 @@ export default function ChangingHeadline() {
 
   return (
     <h1 id="hero-title" className="hero-headline font-display font-semibold">
-      <span className="sr-only">Your brand, clearly seen.</span>
-      <span key={index} aria-hidden="true" className="hero-headline-visible">
-        <span>{headlines[index][0]}</span>{" "}
-        <em className="hero-headline-accent">{headlines[index][1]}</em>
+      <span className="sr-only">Make your brand visuals consistent.</span>
+      <span aria-hidden="true" className="hero-headline-visible">
+        Make your brand visuals{" "}
+        <span className="hero-headline-word-slot">
+          <span aria-hidden="true" className="hero-headline-word-measure">recognizable</span>
+          <span key={index} className="hero-headline-word">{headlines[index]}</span>
+        </span>.
       </span>
     </h1>
   );

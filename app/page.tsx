@@ -68,8 +68,7 @@ export default function Home() {
             <div className="enter">
               <p className="inline-flex items-center gap-2 rounded-full border border-orange/40 bg-orange/10 px-4 py-2 text-sm font-semibold text-orange"><span aria-hidden="true" className="size-2 rounded-full bg-orange" />{profile.name} · {profile.location} · {profile.timezone}</p>
               <ChangingHeadline />
-              <p className="mt-4 max-w-xl text-sm font-bold uppercase leading-relaxed tracking-[0.14em] text-paper/90">{profile.role}</p>
-              <p className="mt-6 max-w-xl text-xl leading-relaxed md:text-2xl">{profile.promise}</p>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed md:text-xl">Organized visuals, steady graphic support, and clean asset handoffs help busy founders and teams keep projects moving.</p>
               <div className="mt-9 flex flex-wrap gap-4">
                 <a href="#contact" className="btn btn-blue lift">Let's connect</a>
                 <a href="#work" className="btn btn-ghost">View work ↓</a>
