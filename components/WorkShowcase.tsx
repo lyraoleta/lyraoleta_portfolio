@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useState } from "react";
 import Cover from "@/components/Cover";
-import { freelanceWorkSummary } from "@/data/portfolio";
 import type { Project } from "@/data/portfolio";
 
 const cardThemes = ["work-card-artwork-1", "work-card-artwork-2", "work-card-artwork-3", "work-card-artwork-4"];
@@ -19,7 +18,7 @@ export default function WorkShowcase({ projects }: { projects: Project[] }) {
   return (
     <div className="work-showcase">
       <div className="work-intro">
-        <p>{freelanceWorkSummary}</p>
+        <p>Selected projects across information design, print, social campaigns and visual identity.</p>
         <p>Browse a category to find the kind of work you need.</p>
       </div>
 

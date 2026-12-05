@@ -149,7 +149,7 @@ export default function Home() {
                 <div>
                   <h3 className="font-display text-2xl font-extrabold leading-snug">{e.role}</h3>
                   <p className="mt-1 font-semibold">{e.org}</p>
-                  {e.points.length > 0 && <ul className="mt-4 list-disc space-y-2 pl-5 text-paper/85 marker:text-orange">{e.points.map((p) => <li key={p}>{p}</li>)}</ul>}
+                  <ul className="mt-4 list-disc space-y-2 pl-5 text-paper/85 marker:text-orange">{e.points.map((p) => <li key={p}>{p}</li>)}</ul>
                   {e.link && <a href={e.link.href} {...ext} className="mt-4 inline-block font-bold text-orange underline underline-offset-4">{e.link.label} ↗</a>}
                 </div>
               </li>
@@ -157,7 +157,7 @@ export default function Home() {
           </ol>
           </Timeline>
           <h3 className="mb-6 mt-16 font-display text-3xl font-extrabold">Education</h3>
-          <ul className="grid gap-6 md:grid-cols-2">{education.map((e) => <li key={e.title} className="card-cream p-7"><p className="font-display text-xl font-extrabold">{e.title}</p><p className="mt-1">{e.school}</p><p className="pill-amber mt-3 inline-block rounded-full px-3 py-1 text-sm font-bold">{e.period}</p>{e.highlight && <p className="mt-4 text-sm leading-relaxed">{e.highlight}</p>}</li>)}</ul>
+          <ul className="grid gap-6 md:grid-cols-2">{education.map((e) => <li key={e.title} className="card-cream p-7"><p className="font-display text-xl font-extrabold">{e.title}</p><p className="mt-1">{e.school}</p><p className="pill-amber mt-3 inline-block rounded-full px-3 py-1 text-sm font-bold">{e.period}</p></li>)}</ul>
         </Section>
 
         <Section id="testimonials" number="06" label="Testimonials" title="Kind words, coming soon">
@@ -195,15 +195,6 @@ export default function Home() {
           }
         >
           <a href={mailto} className="break-all font-display text-2xl font-extrabold text-orange underline underline-offset-8 sm:text-3xl">{links.email}</a>
-          <div className="mt-7 max-w-xl rounded-3xl border border-paper/15 bg-paper/5 p-6">
-            <h3 className="font-display text-xl font-bold">Helpful to include in your message</h3>
-            <ul className="mt-4 list-disc space-y-2 pl-5 text-paper/85 marker:text-orange">
-              <li>Project or organization</li>
-              <li>Requested deliverables and platforms</li>
-              <li>Target deadline or ideal start date</li>
-              <li>Relevant references, brand assets, or existing materials</li>
-            </ul>
-          </div>
           <div className="mt-10 flex flex-wrap items-start gap-4">
             <a href={mailto} className={"btn btn-blue lift"}>Email me</a>
             <CopyEmail email={links.email} />

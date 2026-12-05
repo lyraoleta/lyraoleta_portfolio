@@ -72,9 +72,6 @@ export type Project = {
   image?: string;
 };
 
-export const freelanceWorkSummary =
-  "Freelance Brand & Social Media Design · June 2025–Present: completed 10 client design projects across social media graphics, shirt designs, logos, and brand kits using Canva, Affinity, and Inkscape, with organized, ready-to-use file handoffs.";
-
 export const projects: Project[] = [
   {
     title: "Infographics & Information Design",
@@ -93,14 +90,14 @@ export const projects: Project[] = [
   {
     title: "Social Media Materials as Key Event Visuals",
     label: "Social and events",
-    did: "Created 5–10 posts per week—including event key visuals, carousels, standalone posts, banners, and printables—in Canva and Affinity. Managed Facebook visual direction and posting schedules from June 1 to December 5. During that period, posts reached 1,149,497 views (+64% versus the previous 188 days), with top posts reaching up to 63,181 views.",
+    did: "Created campaign pubmats, graduation tribute cards, officer feature feed grids, film festival key visuals and event banners for Diwa Cinematiko Productions.",
     highlights: ["Dekada ng Diwa", "Diwa ng Pelikultura", "Event banners"],
     href: "https://drive.google.com/file/d/1Jo3BoSAL3A7lozMkB9fIUJZkqPoAjv-V/view?usp=drive_link",
   },
   {
     title: "Visual & Brand Identity",
     label: "Brand identity",
-    did: "RemoteVilla (July 2025, training project): created a three-part logo suite—the main logo, winged gear brandmark, and stylized wordmark—in Inkscape and Canva. Developed five warm brand hex colors, a Poppins Bold / Arimo typography pairing, mockups, and a 14-slide brand identity guideline presentation. The wider portfolio also includes Banayad Productions, Kwento ng Calambeño, and Nachos-U.",
+    did: "Built brand identity kits with custom logo marks, concept breakdowns, color palettes and typography systems. RemoteVilla was a hands-on brand identity training project.",
     highlights: ["Banayad Productions", "Kwento ng Calambeño", "RemoteVilla", "Nachos-U"],
     href: "https://drive.google.com/file/d/11qiNOyeBswUs-3FH5Lx9mfhT2r9xLIYT/view?usp=drive_link",
   },
@@ -127,26 +124,22 @@ export const aiAutomationTools = [
 export type Role = { role: string; org: string; period: string; points: string[]; tag?: string; link?: { label: string; href: string } };
 
 export const experience: Role[] = [
-  { role: "Social Media Manager & Layout Head", org: "Diwa Cinematiko Production, City College of Calamba", period: "June 2026 – Present", tag: "Organization",
-    points: ["Lead visual layout and social media content production for Diwa Cinematiko Production.", "Create 5–10 posts per week, including event key visuals, carousels, standalone posts, banners, and printables using Canva and Affinity.", "Manage Facebook visual direction and posting schedules in collaboration with production and creative teammates."] },
-  { role: "Freelance Graphic Designer", org: "Independent", period: "June 2025 – Present", tag: "Freelance",
-    points: ["Completed 10 client design projects across social media graphics, shirt designs, logos, and brand kits using Canva, Affinity, and Inkscape.", "Prepare organized, ready-to-use file handoffs and revisions aligned with client goals and timelines."] },
   { role: "Virtual Assistant Trainee", org: "WFH Cutie", period: "December 2026 – Present", tag: "Training · Practice Work",
-    points: ["Hands-on virtual assistant training with practice clients, reviewed like real work.", "Training practice assignment: completed one practice client task for a YouTube content creator, approved by the client reviewer.", "Training practice exercise: designed two YouTube thumbnails for an A/B test in Canva."],
+    points: ["Hands-on virtual assistant training with practice clients, reviewed like real work.", "Practice Work: completed 1 practice client task for a YouTube content creator, approved by the client reviewer.", "Practice Work: designed 2 YouTube thumbnails for an A/B test in Canva."],
     link: { label: "View my WFH Cutie page", href: links.wfhCutie } },
-  { role: "Social Media Marketing Committee — Layout Artist", org: "Diwa Cinematiko Production", period: "November 2025 – June 2026", tag: "Organization",
+  { role: "Social Media Manager & Layout Head", org: "Diwa Cinematiko Production, City College of Calamba", period: "June 2026 – Present", tag: "Organization",
+    points: ["Lead visual layout and social media content production, keeping event branding and online updates cohesive and timely.", "Design key visuals, carousels, posts, banners and printables in Canva and Affinity.", "Manage Facebook visual direction and posting schedules, and collaborate with production and creative teammates."] },
+  { role: "Freelance Graphic Designer", org: "Independent", period: "June 2025 – Present", tag: "Freelance",
+    points: ["Create brand identity assets, social media graphics, presentation decks, print materials and shirt designs.", "Design logos and visual guidelines in Canva, Affinity and Inkscape.", "Deliver organized, ready-to-use assets and revisions aligned with client goals and timelines."] },
+  { role: "Social Media Marketing Committee (Layout Artist)", org: "Diwa Cinematiko Production", period: "November 2025 – June 2026", tag: "Organization",
     points: ["Designed promotional graphics, announcements and campaign visuals in Canva and Affinity aligned with the organization's visual style."] },
-  { role: "Event Layout Artist", org: "Mr. & Ms. CCC 2026", period: "May 2026", tag: "Event layout",
-    points: [] },
   { role: "Brand Graphic Designer", org: "RemoteVilla", period: "July 2025", tag: "Training project",
-    points: ["Designed a three-part logo suite (main logo, winged gear brandmark, and stylized wordmark) in Inkscape and Canva.", "Developed five warm brand hex colors and a Poppins Bold / Arimo typography pairing.", "Produced mockups and a 14-slide brand identity guideline presentation."] },
-  { role: "Magazine Layout Artist", org: "UPHSD The Scribe / Ang Eskriba", period: "July 2025", tag: "Layout",
-    points: [] },
+    points: ["Designed a 3-part logo system (main logo, winged gear brandmark and stylized wordmark) in Inkscape and Canva.", "Built a color and typography system pairing 5 warm brand colors with Poppins Bold and Arimo.", "Produced a realistic brand mockup and a 14-slide brand identity presentation."] },
 ];
 
 export const education = [
-  { title: "BS in Information Technology", school: "City College of Calamba", period: "August 2025 – May 2029", highlight: "Campus creative leadership: Social Media Manager & Layout Head, Diwa Cinematiko Production." },
-  { title: "Academic Track, STEM", school: "University of Perpetual Help System DALTA", period: "August 2023 – June 2025" },
+  { title: "BS in Information Technology", school: "City College of Calamba", period: "2025 – 2029" },
+  { title: "Academic Track, STEM", school: "University of Perpetual Help System DALTA", period: "2023 – 2025" },
 ];
 
 // Replace with real quotes (and remove `placeholder`) once you have permission to share them.
@@ -158,8 +151,8 @@ export const testimonials = [1, 2, 3].map(() => ({
 }));
 
 export const faqs = [
-  { q: "What is your availability for remote work?", a: "I'm based in Calamba, Laguna, Philippines (GMT+8), and available for remote work with 10–15 hours per week of overlap in Philippine time. My exact schedule varies with classes, so we can confirm meeting windows per project." },
-  { q: "Where are you based, and what languages do you work in?", a: "I'm based in Calamba, Laguna, Philippines (GMT+8). Filipino is my native language, and I use English at a professional working proficiency." },
+  { q: "When are you available?", a: "I'm a full-time IT student with classes most days, so I work in flexible afternoon and asynchronous blocks (GMT+8). Real-time overlap is limited and depends on my class schedule. I typically reply within 24–48 hours, with some extra grace on heavy class days and Sunday resets." },
+  { q: "Can we work across time zones?", a: "Yes. I'm based in Laguna, Philippines (GMT+8), and async updates work great across time zones." },
   { q: "What tools and files will I get?", a: "I work with Canva, Affinity and Inkscape. You get clean exports such as PNG, JPG and PDF, plus editable source or brand kit files when they're part of the agreed scope." },
   { q: "How do we start?", a: "Email me your goals and scope. We confirm deliverables, timeline and terms, such as a 50% upfront deposit for project work and a typical 3–4 day turnaround buffer on standard tasks. A dedicated booking link is coming soon." },
   { q: "How do revisions and turnaround work?", a: "The flow is draft, revisions, then final delivery, with a typical 3–4 day turnaround buffer on standard tasks. Each scope includes up to 2 rounds of minor revisions. Additional revisions or scope changes are quoted separately." },
