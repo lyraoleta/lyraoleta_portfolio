@@ -119,7 +119,7 @@ export default function Home() {
           </CursorField>
         </Section>
 
-        <Section id="work" number="03" label="Work samples" title="Selected work">
+        <Section id="work" number="03" label="Portfolio" title="A collection of visual work" tone="ink">
           <WorkShowcase projects={projects} />
         </Section>
 
