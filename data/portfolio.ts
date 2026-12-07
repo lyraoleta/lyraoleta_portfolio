@@ -322,7 +322,7 @@ export const testimonials = [
     context: "Freelance Design Client · Marigondon SK Cup 2025 Grand Opening Poster",
   },
   {
-    quote: "Lyra has a great eye for design and knows how to translate ideas into visuals that communicate a brand's personality and message. Her work helped shape how RemoteVilla presented itself, making its identity feel more cohesive, professional, and memorable. I highly recommend Lyra to anyone looking for a creative professional who is passionate about her craft and committed to delivering quality work. It was a pleasure working with her!",
+    quote: "Lyra knows how to translate ideas into visuals that communicate a brand's personality, making RemoteVilla's identity feel cohesive, professional, and memorable.",
     name: "Jen Pilapil",
     context: "Chief Executive Officer, RemoteVilla",
   },
