@@ -34,6 +34,8 @@ section[id] { scroll-margin-top: 5.5rem; }
 .card-amber { border-radius: 2rem; color: var(--color-ink); background: linear-gradient(145deg, #ffc533, #ffe29a); box-shadow: 0 24px 55px rgb(255 184 0 / 20%); }
 .card-cream { border-radius: 2rem; color: var(--color-ink); background: linear-gradient(145deg, #fffdf7, #f1ece0); box-shadow: 0 24px 55px rgb(0 0 0 / 16%); }
 .resume-detail-card { border: 1px solid rgb(245 244 240 / 12%); border-radius: 2rem; background: linear-gradient(145deg, #111317, #1a1f2d); color: var(--color-paper); box-shadow: 0 20px 48px rgb(17 19 23 / 24%); }
+.resume-detail-card-present { position: relative; overflow: hidden; }
+.resume-detail-card-present::before { position: absolute; top: 0; right: 0; left: 0; height: 3px; border-radius: 2rem 2rem 0 0; background: linear-gradient(90deg, #f87171, #fbbf24, #34d399, #60a5fa, #c084fc); content: ""; opacity: 0.65; }
 .pill-dark { color: var(--color-paper); background: linear-gradient(120deg, #111317, #2a3145); }
 .pill-amber { color: var(--color-ink); background: linear-gradient(120deg, #ffb800, #ffdc7d); }
 .btn { display: inline-block; border: 1px solid transparent; border-radius: 999px; padding: 0.9rem 1.9rem; font-weight: 700; }

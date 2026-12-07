@@ -24,6 +24,7 @@ function ResumeEntryCard({
   title,
   organization,
   headingLevel,
+  datePlacement = "side",
   subLabel,
   animated = false,
   children,
@@ -32,15 +33,17 @@ function ResumeEntryCard({
   title: string;
   organization: string;
   headingLevel: "h3" | "h4";
+  datePlacement?: "side" | "top";
   subLabel?: ReactNode;
   animated?: boolean;
   children: ReactNode;
 }) {
   const Heading = headingLevel;
+  const isPresent = /present/i.test(period);
 
   return (
-    <li className={`resume-detail-card grid gap-5 p-6 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8 md:p-8 ${animated ? "reveal" : ""}`}>
-      <p className="font-semibold text-orange md:pt-1">{period}</p>
+    <li className={`resume-detail-card grid gap-5 p-6 md:p-8 ${datePlacement === "side" ? "md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8" : ""} ${isPresent ? "resume-detail-card-present" : ""} ${animated ? "reveal" : ""}`}>
+      <p className="w-fit whitespace-nowrap rounded-full bg-orange px-3 py-1 text-sm font-bold text-ink">{period}</p>
       <div>
         <Heading className="font-display text-2xl font-extrabold leading-snug text-paper">{title}</Heading>
         <p className="mt-1 font-semibold text-paper/75">{organization}</p>
@@ -210,6 +213,7 @@ export default function Home() {
                 title={e.role}
                 organization={e.org}
                 headingLevel="h4"
+                datePlacement="top"
                 animated
               >
                 {e.points.map((point) => <p key={point}>{point}</p>)}
@@ -226,6 +230,7 @@ export default function Home() {
                 title={e.program}
                 organization={e.institution}
                 headingLevel="h4"
+                datePlacement="top"
               >
                 <p><span className="font-semibold text-orange">Activities:</span> {e.activities}</p>
                 <p><span className="font-semibold text-orange">Focus:</span> {e.focus}</p>
