@@ -1,8 +1,6 @@
-import Aura from "@/components/Aura";
-
 const tones = {
   paper: { section: "tone-paper", tag: "pill-dark" },
-  ink: { section: "panel tone-ink on-dark", tag: "pill-amber" },
+  ink: { section: "tone-ink on-dark", tag: "pill-amber" },
 };
 
 export function SectionHeading({ title, subtitle, description, tone = "paper", level = "h2", id, headerInMain = false }: {
@@ -63,7 +61,6 @@ export default function Section({ id, number, label, title, subtitle, descriptio
 
   return (
     <section id={id} aria-labelledby={`${id}-title`} className={`relative isolate scroll-mt-28 ${t.section}`}>
-      <Aura />
       <div className="mx-auto max-w-5xl px-6 py-28 sm:px-10 lg:px-12 md:py-36">
         {aside && headerInMain ? (
           <div className="section-aside-layout">

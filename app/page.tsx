@@ -1,6 +1,5 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import HeroBackdrop from "@/components/HeroBackdrop";
 import NavLinks from "@/components/NavLinks";
 import Timeline from "@/components/Timeline";
 import MotionToggle from "@/components/MotionToggle";
@@ -109,8 +108,7 @@ export default function Home() {
       <MotionToggle />
 
       <main id="main">
-        <section id="top" aria-labelledby="hero-title" className="panel tone-ink on-dark relative isolate scroll-mt-28">
-          <HeroBackdrop />
+        <section id="top" aria-labelledby="hero-title" className="tone-ink on-dark relative isolate scroll-mt-28">
           <div className="mx-auto grid max-w-5xl items-center gap-12 px-6 py-16 sm:px-10 lg:px-12 md:grid-cols-[1.2fr_1fr] md:py-24">
             <div className="enter">
               <p className="inline-flex max-w-full flex-wrap items-center justify-center gap-x-1.5 gap-y-1 rounded-full border border-orange/40 bg-orange/10 px-3 py-1.5 text-xs font-semibold text-orange">
@@ -126,9 +124,6 @@ export default function Home() {
               </div>
             </div>
             <div className="enter relative mx-auto mb-6 w-[calc(100%-1.5rem)] max-w-sm">
-              <span aria-hidden="true" className="halo" />
-              <span aria-hidden="true" className="blob -right-5 top-16 size-40 bg-gradient-to-br from-orange to-orange/20" />
-              <span aria-hidden="true" className="blob -left-6 bottom-10 size-36 bg-gradient-to-tr from-blue to-blue/30" />
               <div className="arch relative aspect-[4/5] overflow-hidden bg-blue p-0 shadow-2xl shadow-black/40 ring-1 ring-paper/30">
                 <Image src={profile.photo.src} alt={profile.photo.alt} fill priority sizes="(min-width: 768px) 28rem, 90vw" className="object-cover" />
               </div>
