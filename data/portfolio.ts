@@ -388,19 +388,19 @@ export const faqs = [
 export const steps = [
   {
     title: "Quick Brief & Scope",
-    text: "Share what you need, helpful links, and your channel (Email, Discord, or WhatsApp) so we align on scope and terms first.",
+    text: "Send a short message or inquiry note with what you need, helpful links, and your preferred channel (Email, Discord, or WhatsApp). We align on deliverables, timeline, and terms before starting.",
   },
   {
-    title: "Upfront Terms & Kickoff",
-    text: "A 50% upfront payment locks in your spot on my schedule once deliverables and timeline are set.",
+    title: "Upfron Terms & Kickoff",
+    text: "Once scope is agreed on, a 50% upfront payment reserves your spot on my schedule so work can begin cleanly.",
   },
   {
     title: "Drafts & Previews (~3 Days)",
-    text: "First drafts for standard tasks usually take ~3 days, shared via Loom or annotated previews for easy async feedback.",
+    text: "For standard scoped tasks, I aim for first drafts in around 3 days and share updates via Loom walkthroughs or annotated previews so async feedback is easy.",
   },
   {
-    title: "Revisions & Handoff",
-    text: "Includes up to 3 minor revision rounds, delivered in organized Google Drive folders, Canva links, or source files as agreed.",
+    title: "Revisions & Organized Handoff",
+    text: "Includes up to 3 rounds of minor revisions. Final files are delivered in neatly labeled Google Drive folders, Canva template links, and/or source files as agreed.",
   },
 ];
 
