@@ -94,7 +94,7 @@ footer { padding-bottom: 5rem; }
     .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
   }
   .lift { transition: translate 250ms ease, box-shadow 250ms ease; }
-  .lift:hover { translate: 0 -5px; }
+  .lift:hover:not(button):not(.btn) { translate: 0 -5px; }
   .glow-a { animation: drift-a 20s ease-in-out infinite alternate; }
   .glow-b { animation: drift-b 25s ease-in-out infinite alternate; }
   .shape-ring { animation: float 10s ease-in-out infinite; }
@@ -147,7 +147,7 @@ footer { padding-bottom: 5rem; }
 .work-filter[aria-pressed="true"] { border-color: var(--color-orange); background: var(--color-orange); color: var(--color-ink); }
 .work-filter span { color: inherit; font-size: 0.7rem; opacity: 0.7; }
 .work-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
-.work-card { display: flex; width: 100%; height: 100%; flex-direction: column; overflow: hidden; border: 1px solid rgb(245 244 240 / 12%); border-radius: 1.6rem; background: linear-gradient(150deg, rgb(245 244 240 / 8%), rgb(245 244 240 / 3%)); padding: 0; color: inherit; text-align: left; font: inherit; cursor: pointer; box-shadow: 0 20px 50px rgb(0 0 0 / 17%); transition: border-color 200ms ease, background-color 200ms ease, translate 200ms ease, box-shadow 200ms ease; }
+.work-card { display: flex; width: 100%; height: 100%; flex-direction: column; overflow: hidden; border: 1px solid rgb(245 244 240 / 12%); border-radius: 1.6rem; background: linear-gradient(150deg, rgb(245 244 240 / 8%), rgb(245 244 240 / 3%)); padding: 0; color: inherit; text-align: left; font: inherit; cursor: pointer; box-shadow: 0 20px 50px rgb(0 0 0 / 17%); }
 .work-card-artwork { position: relative; display: grid; aspect-ratio: 1.55; place-items: center; overflow: hidden; border-bottom: 1px solid rgb(245 244 240 / 10%); }
 .work-card-artwork-1 { background: radial-gradient(circle at 78% 16%, rgb(255 184 0 / 35%), transparent 36%), linear-gradient(145deg, #203b88, #111a38); }
 .work-card-artwork-2 { background: radial-gradient(circle at 24% 78%, rgb(29 78 216 / 28%), transparent 40%), linear-gradient(145deg, #725116, #282012); }
@@ -166,7 +166,7 @@ footer { padding-bottom: 5rem; }
 .work-card-highlights > span { border: 1px solid rgb(245 244 240 / 15%); border-radius: 999px; padding: 0.3rem 0.6rem; color: rgb(245 244 240 / 78%); font-size: 0.68rem; }
 .work-card-link { display: inline-flex; width: fit-content; align-items: center; gap: 0.45rem; margin-top: auto; color: var(--color-orange); font-size: 0.8125rem; font-weight: 700; }
 @media (hover: hover) {
-  .work-card:hover { translate: 0 -4px; border-color: rgb(255 184 0 / 80%); background-color: rgb(245 244 240 / 4%); box-shadow: 0 0 0 2px rgb(255 184 0 / 18%), 0 26px 56px rgb(0 0 0 / 26%); }
+  .work-card:hover { border-color: rgb(255 184 0 / 80%); background-color: rgb(245 244 240 / 4%); box-shadow: 0 0 0 2px rgb(255 184 0 / 18%), 0 26px 56px rgb(0 0 0 / 26%); }
 }
 .work-card:focus-visible, .work-filter:focus-visible, .work-modal button:focus-visible { outline: 3px solid var(--color-orange); outline-offset: 3px; }
 .work-modal { position: fixed; inset: 0; width: min(64rem, calc(100% - 2rem)); max-width: none; max-height: calc(100% - 2rem); margin: auto; overflow: auto; border: 1px solid rgb(245 244 240 / 16%); border-radius: 1.5rem; background: #17191f; padding: 0; color: var(--color-paper); box-shadow: 0 28px 90px rgb(0 0 0 / 55%); }
@@ -369,4 +369,23 @@ html[data-motion="paused"] .hero-headline-word { opacity: 1; filter: none; trans
 @media (prefers-reduced-motion: reduce) {
   .service-answer, .service-details-trigger span, .faq-answer-grid, .faq-icon-open, .cursor-field-glow, .interactive-card, .tool-pill, .tool-pill::before, .tool-pill::after { transition: none !important; }
   .interactive-card:is(:hover, :focus-visible, :focus-within) { translate: none; }
+}
+
+:is(button, .btn, .nav-link, .social-link) {
+  transition: all 200ms ease-out;
+}
+:is(button, .btn, .nav-link, .social-link):is(:hover, :focus-visible, :focus-within) {
+  translate: none;
+}
+:is(button, .btn, .nav-link, .social-link):active {
+  scale: 0.98;
+}
+html[data-motion="paused"] :is(button, .btn, .nav-link, .social-link) {
+  transition: none;
+}
+html[data-motion="paused"] :is(button, .btn, .nav-link, .social-link):active {
+  scale: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(button, .btn, .nav-link, .social-link):active { scale: 1; }
 }
