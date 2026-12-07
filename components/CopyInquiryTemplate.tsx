@@ -27,10 +27,10 @@ export default function CopyInquiryTemplate() {
 
   return (
     <div className="flex flex-col items-start gap-2">
-      <button type="button" onClick={copy} className="btn btn-ghost w-[12.5rem] cursor-pointer whitespace-nowrap !px-3 !py-2 text-center text-base">
+      <button type="button" onClick={copy} className="btn btn-ghost w-[12.5rem] cursor-pointer whitespace-nowrap !px-3 !py-2 text-center text-sm">
         {status === "copied" ? "Template copied!" : "Copy inquiry template"}
       </button>
-      {status === "error" && <span role="status" aria-live="polite" className="text-base text-orange">Couldn't copy the template. Please try again or copy it manually.</span>}
+      {status === "error" && <span role="status" aria-live="polite" className="text-xs text-orange">Couldn't copy the template. Please try again or copy it manually.</span>}
     </div>
   );
 }
