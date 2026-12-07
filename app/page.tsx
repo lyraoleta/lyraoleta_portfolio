@@ -43,7 +43,7 @@ function ResumeEntryCard({
 
   return (
     <li className={`resume-detail-card grid gap-5 p-6 md:p-8 ${datePlacement === "side" ? "md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8" : ""} ${isPresent ? "resume-detail-card-present" : ""} ${animated ? "reveal" : ""}`}>
-      <p className="w-fit whitespace-nowrap rounded-full bg-orange px-3 py-1 text-sm font-bold text-ink">{period}</p>
+      <p className="inline-flex w-fit shrink-0 self-start items-center rounded-full bg-[#ffb800] px-3 py-1 text-xs font-semibold leading-none whitespace-nowrap text-[#111317]">{period}</p>
       <div>
         <Heading className="font-display text-2xl font-extrabold leading-snug text-paper">{title}</Heading>
         <p className="mt-1 font-semibold text-paper/75">{organization}</p>
