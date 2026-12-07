@@ -160,7 +160,7 @@ export default function Home() {
         <Section id="services" number="02" label="Services" title={sectionHeadings.services.title} tone="ink">
           <ul className="grid gap-5 md:grid-cols-6">
             {services.map((s, i) => (
-              <li key={s.title} className={`glass interactive-card reveal lift flex flex-col p-7 ${i < 3 ? "md:col-span-2" : "md:col-span-3"}`}>
+              <li key={s.title} className={`glass ambient-outline interactive-card reveal lift flex flex-col p-7 ${i < 3 ? "md:col-span-2" : "md:col-span-3"}`}>
                 <span aria-hidden="true" className="mb-6 font-display text-4xl font-extrabold">0{i + 1}</span>
                 <h3 className="font-display text-xl font-extrabold leading-tight">{s.title}</h3>
                 <p className="mb-6 mt-3">{s.text}</p>
@@ -173,7 +173,7 @@ export default function Home() {
               <SectionHeading level="h3" title={sectionHeadings.howWeWork.title} description={sectionDescriptions.howWeWork} tone="ink" />
             </div>
             <ol className="workflow-steps grid gap-6 md:grid-cols-2 lg:grid-cols-4">{steps.map((s, i) => (
-              <li key={s.title} className="workflow-step glass interactive-card p-6">
+              <li key={s.title} className="workflow-step glass ambient-outline interactive-card p-6">
                 <span aria-hidden="true" className="workflow-step-number grid size-10 place-items-center rounded-full border border-orange/50 bg-ink font-display text-sm font-extrabold text-orange lg:mx-auto">0{i + 1}</span>
                 <h4 className="mt-4 font-display text-lg font-bold leading-snug">{s.title}</h4>
                 <p className="mt-3 leading-relaxed text-paper/85">{s.text}</p>
@@ -189,7 +189,7 @@ export default function Home() {
         <Section id="tools" number="04" label="Tools" title={sectionHeadings.tools.title} description={sectionDescriptions.tools} tone="ink">
           <div className="grid gap-6 xl:grid-cols-3">
             {[...tools, { group: "AI & Workflow", items: aiAutomationTools }].map((group) => (
-              <div key={group.group} className="glass flex h-full flex-col rounded-[1.75rem] p-6">
+              <div key={group.group} className="glass ambient-outline flex h-full flex-col rounded-[1.75rem] p-6">
                 <h3 className="mb-4 text-base font-bold">{group.group}</h3>
                 <ul className="flex flex-wrap gap-4">
                   {group.items.map((item) => (
