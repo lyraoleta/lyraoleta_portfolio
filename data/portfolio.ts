@@ -38,16 +38,16 @@ export const nav = [
 ];
 
 export const sectionHeadings = {
-  services: { title: "Services", subtitle: "Visuals, layouts, and VA support." },
-  portfolio: { title: "Portfolio", subtitle: "Shipped for real clients." },
-  tools: { title: "Tools", subtitle: "Built for speed and polish." },
-  howWeWork: { title: "How We Work", subtitle: "Clear steps. Zero guesswork." },
-  experience: { title: "Experience", subtitle: "Hands-on craft. Reliable follow-through." },
-  volunteerWork: { title: "Organizations & Volunteer", subtitle: "Led live. Shipped on schedule." },
-  education: { title: "Education", subtitle: "Tech-grounded. Systems-minded." },
-  testimonials: { title: "Testimonials", subtitle: "Words from real collaborators." },
-  faq: { title: "FAQ", subtitle: "Straight answers before we start." },
-  contact: { title: "Contact", subtitle: "Say hello. Start a scope." },
+  services: { title: "Visuals, layouts, and VA support." },
+  portfolio: { title: "Shipped for real clients." },
+  tools: { title: "Built for speed and polish." },
+  howWeWork: { title: "Clear steps. Zero guesswork." },
+  experience: { title: "Hands-on craft. Reliable follow-through." },
+  volunteerWork: { title: "Led live. Shipped on schedule." },
+  education: { title: "Tech-grounded. Systems-minded." },
+  testimonials: { title: "Words from real collaborators." },
+  faq: { title: "Straight answers before we start." },
+  contact: { title: "Say hello. Start a scope." },
 };
 
 export const sectionDescriptions = {
