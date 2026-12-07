@@ -21,10 +21,7 @@ export const links = {
   wfhCutie: "https://www.wfhcutie.com/lyraoleta",
   social: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/lyra-oleta/" },
-    { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61596682776863" },
-    { label: "Instagram", href: "https://www.instagram.com/lyraoleta/" },
-    { label: "Behance", href: "https://www.behance.net/oletalyra" },
-    { label: "Fiverr", href: "https://www.fiverr.com/s/7jXwGNE" },
+    { label: "OnlineJobs.ph", href: "https://v2.onlinejobs.ph/jobseekers/info/5565192" },
   ],
 };
 
