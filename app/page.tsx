@@ -81,7 +81,15 @@ function SocialMark({ platform }: { platform: string }) {
     return <span aria-hidden="true" className="social-mark bg-[#1769ff] text-xs font-extrabold text-white">Bē</span>;
   }
   if (platform === "OnlineJobs.ph") {
-    return <span aria-hidden="true" className="social-mark bg-orange text-xs font-extrabold text-ink">OJ</span>;
+    return (
+      <span aria-hidden="true" className="social-mark bg-orange text-ink">
+        <svg className="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M7 6V4.8A1.8 1.8 0 0 1 8.8 3h2.4A1.8 1.8 0 0 1 13 4.8V6" />
+          <rect x="3.5" y="6" width="13" height="11" rx="2" />
+          <path d="M3.8 10h4.4m3.6 0h4.4M8.2 12.8l1.3 1.3 2.5-2.7" />
+        </svg>
+      </span>
+    );
   }
   return <span aria-hidden="true" className="social-mark bg-[#1dbf73] text-xs font-extrabold text-white">fi</span>;
 }
@@ -169,7 +177,7 @@ export default function Home() {
 
         <Section id="tools" number="04" label="Tools" title="What I work with" description={sectionDescriptions.tools} tone="amber">
           <div className="grid gap-8 xl:grid-cols-3">
-            {[...tools, { group: "AI Automation", items: aiAutomationTools }].map((group) => (
+            {[...tools, { group: "AI & Workflow", items: aiAutomationTools }].map((group) => (
               <div key={group.group} className="flex h-full flex-col rounded-[2rem] bg-white/65 p-7 shadow-lg shadow-ink/5">
                 <h3 className="mb-5 text-lg font-bold">{group.group}</h3>
                 <ul className="flex flex-wrap gap-4">
@@ -273,11 +281,10 @@ export default function Home() {
               <h3 id="contact-aside-title" className="font-display text-sm font-bold uppercase tracking-[0.12em] text-orange">// HELPFUL TO INCLUDE IN YOUR NOTE</h3>
               <ul className="mt-6 space-y-4 text-sm leading-relaxed text-paper/80">
                 {[
-                  "What you're building or launching",
-                  "Needed deliverables (e.g., social media graphics, brand kit, layout, or VA support)",
-                  "Timeline or target deadline",
-                  "Preferred tools or Drive / brand links",
-                  "Preferred communication channel (e.g., email, WhatsApp, Discord, Slack)",
+                  "What you're working on or need help with",
+                  "Any rough timeline or pace you have in mind (flexible is fine)",
+                  "Links, files, or context you want to share (optional)",
+                  "How you prefer to keep in touch",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3">
                     <span aria-hidden="true" className="font-bold text-orange">✓</span>
@@ -287,7 +294,6 @@ export default function Home() {
               </ul>
               <div className="mt-7 border-t border-paper/10 pt-5">
                 <CopyInquiryTemplate />
-                <p className="mt-5 border-t border-paper/10 pt-4 text-xs leading-relaxed text-paper/65">Based in Calamba, Laguna (GMT+8) · Working in English &amp; Filipino</p>
               </div>
             </>
           }
