@@ -9,31 +9,25 @@
   --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
 }
 
-html { background: var(--color-paper); }
+html { background: var(--color-ink); }
 body {
   background:
-    radial-gradient(ellipse 70rem 40rem at 0% 30%, rgb(255 184 0 / 13%), transparent 70%),
-    radial-gradient(ellipse 60rem 45rem at 100% 62%, rgb(29 78 216 / 9%), transparent 70%),
-    linear-gradient(180deg, #f5f4f0, #faf4e6 45%, #f5f4f0);
+    radial-gradient(ellipse 70rem 40rem at 0% 30%, rgb(255 184 0 / 8%), transparent 70%),
+    radial-gradient(ellipse 60rem 45rem at 100% 62%, rgb(29 78 216 / 10%), transparent 70%),
+    #111317;
 }
 section[id] { scroll-margin-top: 7rem; }
 :focus-visible { outline: 3px solid var(--color-blue); outline-offset: 3px; }
 .on-dark :focus-visible { outline-color: var(--color-orange); }
 .on-amber :focus-visible { outline-color: var(--color-ink); }
-.light-card :focus-visible { outline-color: var(--color-blue); }
 a:not(.btn):not(.nav-link):hover { text-decoration: underline; text-decoration-color: var(--color-orange); text-underline-offset: 3px; }
 button:not(.work-card):hover:not(:disabled) { filter: brightness(1.06); }
 ::selection { color: #fff; background: var(--color-blue); }
 
 /* Surfaces */
 .panel { margin: 0.75rem; overflow: hidden; border: 1px solid rgb(245 244 240 / 8%); border-radius: 2.25rem; }
-.tone-paper { border-bottom: 1px solid rgb(17 19 23 / 8%); color: var(--color-ink); }
-.tone-ink { color: var(--color-paper); background: linear-gradient(150deg, #111317 10%, #1a1f2d 55%, #121520); }
+.tone-ink { --amber: 12%; --blue: 14%; color: var(--color-paper); background: #111317; }
 .glass { border: 1px solid rgb(245 244 240 / 14%); border-radius: 2rem; background: linear-gradient(150deg, rgb(245 244 240 / 9%), rgb(245 244 240 / 3%)); box-shadow: 0 24px 60px rgb(0 0 0 / 22%); }
-.soft-card { border: 1px solid rgb(17 19 23 / 7%); border-radius: 2rem; background: linear-gradient(150deg, #fff, #fdf9ee); box-shadow: 0 22px 55px rgb(60 48 20 / 10%); }
-.card-blue { border-radius: 2rem; color: #fff; background: linear-gradient(145deg, #2555dc, #1b388f); box-shadow: 0 24px 55px rgb(29 78 216 / 22%); }
-.card-amber { border-radius: 2rem; color: var(--color-ink); background: linear-gradient(145deg, #ffc533, #ffe29a); box-shadow: 0 24px 55px rgb(255 184 0 / 20%); }
-.card-cream { border-radius: 2rem; color: var(--color-ink); background: linear-gradient(145deg, #fffdf7, #f1ece0); box-shadow: 0 24px 55px rgb(0 0 0 / 16%); }
 .resume-detail-card { border: 1px solid rgb(245 244 240 / 12%); border-radius: 2rem; background: linear-gradient(145deg, #111317, #1a1f2d); color: var(--color-paper); box-shadow: 0 20px 48px rgb(17 19 23 / 24%); }
 .resume-detail-card-present { position: relative; overflow: hidden; }
 .resume-detail-card-present::before { position: absolute; top: 0; right: 0; left: 0; height: 3px; border-radius: 2rem 2rem 0 0; background: linear-gradient(90deg, #f87171, #fbbf24, #34d399, #60a5fa, #c084fc); content: ""; opacity: 0.65; }
@@ -57,8 +51,7 @@ button:not(.work-card):hover:not(:disabled) { filter: brightness(1.06); }
 .glow, .shape { position: absolute; display: block; }
 .glow { width: min(48rem, 100vw); aspect-ratio: 1; border-radius: 50%; }
 .glow-a { top: -14rem; left: -12rem; background: radial-gradient(closest-side, rgb(255 184 0 / var(--amber, 20%)), transparent); }
-.glow-b { right: -14rem; bottom: -16rem; background: radial-gradient(closest-side, rgb(64 112 255 / var(--blue, 15%)), transparent); }
-.tone-ink { --amber: 19%; --blue: 36%; }
+.glow-b { right: -14rem; bottom: -16rem; background: radial-gradient(closest-side, rgb(29 78 216 / var(--blue, 14%)), transparent); }
 .shape-ring { top: 12%; right: 44%; width: 5.5rem; height: 5.5rem; border: 1px solid rgb(255 214 110 / 45%); border-radius: 50%; box-shadow: 0 0 0 1.2rem rgb(255 184 0 / 5%); }
 .shape-pebble { bottom: 7%; left: 46%; width: 3.5rem; height: 3.5rem; border-radius: 62% 38% 55% 45% / 50% 60% 40% 50%; background: linear-gradient(140deg, rgb(99 140 255 / 75%), rgb(29 78 216 / 20%)); }
 .halo { position: absolute; inset: -12%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 184 0 / 55%), rgb(64 112 255 / 30%) 60%, transparent); }
@@ -276,7 +269,7 @@ footer { padding-bottom: 5rem; }
 .quote-item::after { position: absolute; z-index: 0; right: 12%; bottom: -1.1rem; left: 12%; height: 1.5rem; border-radius: 50%; background: rgb(17 19 23 / 30%); filter: blur(12px); content: ""; opacity: 0; }
 .quote-card { position: relative; z-index: 1; width: 100%; }
 @media (hover: hover) {
-  .quote-item:hover .quote-card { box-shadow: 0 26px 50px rgb(60 48 20 / 16%); }
+  .quote-item:hover .quote-card { box-shadow: 0 26px 50px rgb(0 0 0 / 32%); }
   .quote-item:hover::after { opacity: 1; }
 }
 

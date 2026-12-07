@@ -17,9 +17,6 @@ import ServiceDeliverables from "@/components/ServiceDeliverables";
 import { about, aiAutomationTools, education, experience, faqs, links, mailto, nav, profile, projects, sectionDescriptions, sectionHeadings, services, steps, testimonials, tools, volunteerWork } from "@/data/portfolio";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" };
-const serviceStyles = ["card-blue", "card-cream", "card-amber", "card-cream", "card-blue"];
-const reasonStyles = ["card-blue", "card-amber", "tone-ink rounded-[2rem]"];
-
 function ResumeEntryCard({
   period,
   title,
@@ -145,7 +142,7 @@ export default function Home() {
             <div className="grid gap-10 md:grid-cols-2">
               <div className="space-y-5 text-base leading-relaxed">{about.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
               <ol className="space-y-5">
-                {about.reasons.map((r, i) => <li key={r.title} className={`reveal cursor-card flex gap-4 p-6 ${reasonStyles[i]}`}><span aria-hidden="true" className="font-display text-2xl font-medium">0{i + 1}</span><div><h3 className="font-display text-xl font-extrabold">{r.title}</h3><p className="mt-1">{r.text}</p></div></li>)}
+                {about.reasons.map((r, i) => <li key={r.title} className="glass reveal cursor-card flex gap-4 p-6"><span aria-hidden="true" className="font-display text-2xl font-medium">0{i + 1}</span><div><h3 className="font-display text-xl font-extrabold">{r.title}</h3><p className="mt-1">{r.text}</p></div></li>)}
               </ol>
             </div>
           </CursorField>
@@ -154,7 +151,7 @@ export default function Home() {
         <Section id="services" number="02" label="Services" title={sectionHeadings.services.title} tone="ink">
           <ul className="grid gap-5 md:grid-cols-6">
             {services.map((s, i) => (
-              <li key={s.title} className={`reveal lift flex flex-col p-7 ${serviceStyles[i]} ${i < 3 ? "md:col-span-2" : "md:col-span-3"}`}>
+              <li key={s.title} className={`glass reveal lift flex flex-col p-7 ${i < 3 ? "md:col-span-2" : "md:col-span-3"}`}>
                 <span aria-hidden="true" className="mb-6 font-display text-4xl font-extrabold">0{i + 1}</span>
                 <h3 className="font-display text-xl font-extrabold leading-tight">{s.title}</h3>
                 <p className="mb-6 mt-3">{s.text}</p>
@@ -183,7 +180,7 @@ export default function Home() {
         <Section id="tools" number="04" label="Tools" title={sectionHeadings.tools.title} description={sectionDescriptions.tools} tone="ink">
           <div className="grid gap-6 xl:grid-cols-3">
             {[...tools, { group: "AI & Workflow", items: aiAutomationTools }].map((group) => (
-              <div key={group.group} className="flex h-full flex-col rounded-[1.75rem] bg-paper/95 p-6 text-ink shadow-lg shadow-ink/10">
+              <div key={group.group} className="glass flex h-full flex-col rounded-[1.75rem] p-6">
                 <h3 className="mb-4 text-base font-bold">{group.group}</h3>
                 <ul className="flex flex-wrap gap-4">
                   {group.items.map((item) => (
@@ -264,8 +261,8 @@ export default function Home() {
         <Section id="testimonials" number="06" label="Testimonials" title={sectionHeadings.testimonials.title} description={sectionDescriptions.testimonials}>
           <ul className="grid gap-6 md:grid-cols-3">{testimonials.map((t, i) => (
             <li key={i} className="quote-item">
-              <div className={`quote-card p-7 ${i === 1 ? "card-amber" : "soft-card"}`}>
-              <figure><span aria-hidden="true" className="font-display text-6xl font-extrabold leading-none text-blue">“</span><blockquote className="font-display text-lg font-extrabold">{t.quote}</blockquote><figcaption className="mt-5 flex items-center gap-3 border-t border-ink/15 pt-4"><span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-blue/10 text-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="size-5"><circle cx="12" cy="8" r="3.25" /><path strokeLinecap="round" strokeLinejoin="round" d="M5.5 20a6.5 6.5 0 0 1 13 0" /></svg></span><span><span className="font-bold">{t.name}</span><br />{t.context}</span></figcaption></figure>
+              <div className="glass quote-card p-7">
+              <figure><span aria-hidden="true" className="font-display text-6xl font-extrabold leading-none text-blue">“</span><blockquote className="font-display text-lg font-extrabold">{t.quote}</blockquote><figcaption className="mt-5 flex items-center gap-3 border-t border-paper/15 pt-4"><span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-blue/10 text-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="size-5"><circle cx="12" cy="8" r="3.25" /><path strokeLinecap="round" strokeLinejoin="round" d="M5.5 20a6.5 6.5 0 0 1 13 0" /></svg></span><span><span className="font-bold">{t.name}</span><br />{t.context}</span></figcaption></figure>
               </div>
             </li>
           ))}</ul>
@@ -323,7 +320,7 @@ export default function Home() {
           </ul>
         </Section>
       </main>
-      <footer className="px-6 pt-8 text-center text-sm text-ink/80">© {new Date().getFullYear()} {profile.name} · {profile.location} ({profile.timezone})</footer>
+      <footer className="px-6 pt-8 text-center text-sm text-paper/65">© {new Date().getFullYear()} {profile.name} · {profile.location} ({profile.timezone})</footer>
     </>
   );
 }

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
-      <body className="bg-paper font-sans text-ink antialiased">{children}</body>
+      <body className="bg-ink font-sans text-paper antialiased">{children}</body>
     </html>
   );
 }

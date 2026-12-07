@@ -1,11 +1,11 @@
 import Aura from "@/components/Aura";
 
 const tones = {
-  paper: { section: "tone-paper", tag: "pill-dark" },
+  paper: { section: "panel tone-ink on-dark", tag: "pill-amber" },
   ink: { section: "panel tone-ink on-dark", tag: "pill-amber" },
 };
 
-export function SectionHeading({ title, description, tone = "paper", level = "h2", id, headerInMain = false }: {
+export function SectionHeading({ title, description, tone = "ink", level = "h2", id, headerInMain = false }: {
   title: string;
   description?: string;
   tone?: keyof typeof tones;
@@ -15,7 +15,7 @@ export function SectionHeading({ title, description, tone = "paper", level = "h2
 }) {
   const Heading = level;
   const isMainHeading = level === "h2";
-  const descriptionColor = tone === "ink" ? "text-paper/80" : "text-ink/75";
+  const descriptionColor = "text-paper/80";
 
   return (
     <>
@@ -34,7 +34,7 @@ export function SectionHeading({ title, description, tone = "paper", level = "h2
   );
 }
 
-export default function Section({ id, number, label, title, description, tone = "paper", aside, headerInMain = false, children }: {
+export default function Section({ id, number, label, title, description, tone = "ink", aside, headerInMain = false, children }: {
   id: string; number: string; label: string; title: string; description?: string; tone?: keyof typeof tones; aside?: React.ReactNode; headerInMain?: boolean; children: React.ReactNode;
 }) {
   const t = tones[tone];
