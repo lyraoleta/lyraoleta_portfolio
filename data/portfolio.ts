@@ -321,8 +321,20 @@ export const volunteerWork: Role[] = [
 ];
 
 export const education = [
-  { title: "BS in Information Technology", school: "City College of Calamba", period: "2025 – 2029" },
-  { title: "Academic Track, STEM", school: "University of Perpetual Help System DALTA", period: "2023 – 2025" },
+  {
+    institution: "City College of Calamba",
+    program: "BS in Information Technology",
+    period: "Aug 2025 – May 2029",
+    activities: "CCC Peer Support Group (Events & Program Committee) · CCC Diwa Cinematiko Production (Social Media Manager & Layout Head)",
+    focus: "Combines structured problem-solving and technical habits with layout leadership and consistent event execution.",
+  },
+  {
+    institution: "University of Perpetual Help System DALTA",
+    program: "Academic Track, STEM",
+    period: "Aug 2023 – Jun 2025",
+    activities: "The Scribe / Ang Eskriba (Production Head, Staff Cartoonist & Layout Artist) · Supreme Student Council (Productions Committee) · UPHSD Guidance Center Peers' Facilitators (Creatives Committee)",
+    focus: "Built early project management, visual coordination, and deadline reliability across student publications, events, and committee work.",
+  },
 ];
 
 export const testimonials = [

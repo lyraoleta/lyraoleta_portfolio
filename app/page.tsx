@@ -170,7 +170,19 @@ export default function Home() {
           </ul>
 
           <h3 className="mb-6 mt-16 font-display text-3xl font-extrabold">Education</h3>
-          <ul className="grid gap-6 md:grid-cols-2">{education.map((e) => <li key={e.title} className="resume-detail-card p-7"><p className="font-display text-xl font-extrabold">{e.title}</p><p className="mt-1">{e.school}</p><p className="pill-amber mt-3 inline-block rounded-full px-3 py-1 text-sm font-bold">{e.period}</p></li>)}</ul>
+          <ul className="grid gap-6 md:grid-cols-2">
+            {education.map((e) => (
+              <li key={e.program} className="resume-detail-card flex h-full flex-col p-7">
+                <p className="text-sm font-bold uppercase tracking-wide text-blue">{e.institution}</p>
+                <h4 className="mt-2 font-display text-xl font-extrabold">{e.program}</h4>
+                <p className="pill-amber mt-3 inline-block w-fit rounded-full px-3 py-1 text-sm font-bold">{e.period}</p>
+                <p className="mt-5 text-sm font-bold uppercase tracking-wide text-blue">Activities</p>
+                <p className="mt-1 leading-relaxed text-ink/85">{e.activities}</p>
+                <p className="mt-5 text-sm font-bold uppercase tracking-wide text-blue">Focus</p>
+                <p className="mt-1 leading-relaxed text-ink/85">{e.focus}</p>
+              </li>
+            ))}
+          </ul>
         </Section>
 
         <Section id="testimonials" number="06" label="Testimonials" title="Kind words from clients">
