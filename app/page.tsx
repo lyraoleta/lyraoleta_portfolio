@@ -109,7 +109,7 @@ export default function Home() {
       <MotionToggle />
 
       <main id="main">
-        <section id="top" aria-labelledby="hero-title" className="panel tone-ink on-dark relative isolate scroll-mt-28">
+        <section id="top" aria-labelledby="hero-title" className="panel tone-ink on-dark relative isolate">
           <HeroBackdrop />
           <div className="mx-auto grid max-w-5xl items-center gap-12 px-6 py-16 sm:px-10 lg:px-12 md:grid-cols-[1.2fr_1fr] md:py-24">
             <div className="enter">
@@ -162,7 +162,7 @@ export default function Home() {
         <Section id="services" number="02" label="Services" title={sectionHeadings.services.title} tone="ink">
           <ul className="grid gap-5 md:grid-cols-6">
             {services.map((s, i) => (
-              <li key={s.title} className={`glass interactive-card reveal lift flex flex-col p-7 ${i < 3 ? "md:col-span-2" : "md:col-span-3"}`}>
+              <li key={s.title} className={`glass service-card reveal flex flex-col p-7 ${i < 3 ? "md:col-span-2" : "md:col-span-3"}`}>
                 <span aria-hidden="true" className="mb-6 font-display text-4xl font-extrabold">0{i + 1}</span>
                 <h3 className="font-display text-xl font-extrabold leading-tight">{s.title}</h3>
                 <p className="mb-6 mt-3">{s.text}</p>
@@ -191,7 +191,7 @@ export default function Home() {
         <Section id="tools" number="04" label="Tools" title={sectionHeadings.tools.title} description={sectionDescriptions.tools} tone="ink">
           <div className="grid gap-6 xl:grid-cols-3">
             {[...tools, { group: "AI & Workflow", items: aiAutomationTools }].map((group) => (
-              <div key={group.group} className="glass interactive-card no-hover-lift flex h-full flex-col rounded-[1.75rem] p-6">
+              <div key={group.group} className="glass tools-card flex h-full flex-col rounded-[1.75rem] p-6">
                 <h3 className="mb-4 text-base font-bold">{group.group}</h3>
                 <ul className="flex flex-wrap gap-4">
                   {group.items.map((item) => (

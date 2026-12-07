@@ -54,7 +54,7 @@ export default function Section({ id, number, label, title, description, tone = 
   );
 
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`relative isolate scroll-mt-28 ${t.section}`}>
+    <section id={id} aria-labelledby={`${id}-title`} className={`relative isolate ${t.section}`}>
       <Aura />
       <div className="mx-auto max-w-5xl px-6 py-28 sm:px-10 lg:px-12 md:py-36">
         {aside && headerInMain ? (
