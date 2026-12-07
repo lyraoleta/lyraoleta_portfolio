@@ -155,22 +155,22 @@ export default function Home() {
               </li>
             ))}
           </ol>
+          </Timeline>
+
           <h3 className="mb-6 mt-12 font-display text-2xl font-extrabold">Volunteer Work</h3>
-          <ol className="space-y-6">
+          <ul className="grid gap-6 md:grid-cols-2">
             {volunteerWork.map((e) => (
-              <li key={e.role + e.org} className="reveal glass experience-card grid gap-4 p-7 md:grid-cols-[1fr_2fr] md:p-10">
-                <div><p className="font-display text-xl font-extrabold text-orange">{e.period}</p></div>
-                <div>
-                  <h3 className="font-display text-2xl font-extrabold leading-snug">{e.role}</h3>
-                  <p className="mt-1 font-semibold">{e.org}</p>
-                  <ul className="mt-4 list-disc space-y-2 pl-5 text-paper/85 marker:text-orange">{e.points.map((p) => <li key={p}>{p}</li>)}</ul>
-                </div>
+              <li key={e.role + e.org} className="resume-detail-card p-7">
+                <p className="pill-amber inline-block rounded-full px-3 py-1 text-sm font-bold">{e.period}</p>
+                <h4 className="mt-4 font-display text-2xl font-extrabold leading-snug">{e.role}</h4>
+                <p className="mt-1 font-semibold">{e.org}</p>
+                {e.points.map((point) => <p key={point} className="mt-4 leading-relaxed text-ink/80">{point}</p>)}
               </li>
             ))}
-          </ol>
-          </Timeline>
+          </ul>
+
           <h3 className="mb-6 mt-16 font-display text-3xl font-extrabold">Education</h3>
-          <ul className="grid gap-6 md:grid-cols-2">{education.map((e) => <li key={e.title} className="card-cream p-7"><p className="font-display text-xl font-extrabold">{e.title}</p><p className="mt-1">{e.school}</p><p className="pill-amber mt-3 inline-block rounded-full px-3 py-1 text-sm font-bold">{e.period}</p></li>)}</ul>
+          <ul className="grid gap-6 md:grid-cols-2">{education.map((e) => <li key={e.title} className="resume-detail-card p-7"><p className="font-display text-xl font-extrabold">{e.title}</p><p className="mt-1">{e.school}</p><p className="pill-amber mt-3 inline-block rounded-full px-3 py-1 text-sm font-bold">{e.period}</p></li>)}</ul>
         </Section>
 
         <Section id="testimonials" number="06" label="Testimonials" title="Kind words from clients">
