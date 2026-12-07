@@ -39,7 +39,7 @@ export const nav = [
 
 export const sectionHeadings = {
   services: { title: "Visuals, layouts, and VA support." },
-  portfolio: { title: "Shipped for real clients." },
+  portfolio: { title: "Clean craft. Real results." },
   tools: { title: "Built for speed and polish." },
   howWeWork: { title: "Clear steps. Zero guesswork." },
   experience: { title: "Hands-on craft. Reliable follow-through." },
