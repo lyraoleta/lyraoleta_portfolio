@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import HeroBackdrop from "@/components/HeroBackdrop";
 import NavLinks from "@/components/NavLinks";
 import Timeline from "@/components/Timeline";
@@ -17,6 +18,35 @@ import { about, aiAutomationTools, contactPoints, education, experience, faqs, l
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 const serviceStyles = ["card-blue", "card-cream", "card-amber", "card-cream", "card-blue"];
 const reasonStyles = ["card-blue", "card-amber", "tone-ink rounded-[2rem]"];
+
+function ResumeEntryCard({
+  period,
+  title,
+  organization,
+  headingLevel,
+  subLabel,
+  animated = false,
+  children,
+}: {
+  period: string;
+  title: string;
+  organization: string;
+  headingLevel: "h3" | "h4";
+  subLabel?: ReactNode;
+  animated?: boolean;
+  children: ReactNode;
+}) {
+  const Heading = headingLevel;
+
+  return (
+    <li className={`resume-detail-card flex flex-col p-7 md:p-10 ${animated ? "reveal" : ""}`}>
+      <p className="pill-amber inline-block w-fit rounded-full px-3 py-1 text-sm font-bold">{period}</p>
+      <Heading className="mt-4 font-display text-2xl font-extrabold leading-snug text-ink">{title}</Heading>
+      <p className="mt-1 font-semibold text-ink">{organization}</p>
+      <div className="mt-4 space-y-3 text-ink/85">{subLabel}{children}</div>
+    </li>
+  );
+}
 
 function SocialMark({ platform }: { platform: string }) {
   if (platform === "LinkedIn") {
@@ -144,19 +174,27 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section id="experience" number="05" label="Experience" title="Work, organizations and training" tone="ink">
+        <Section id="experience" number="05" label="Experience" title="Work, Organizations, & Training" tone="ink">
           <Timeline>
           <ol className="space-y-6">
             {experience.map((e) => (
-              <li key={e.role + e.org} className={`reveal glass experience-card grid gap-4 p-7 md:grid-cols-[1fr_2fr] md:p-10 ${e.period.endsWith("Present") ? "experience-current" : ""}`}>
-                <div><p className="font-display text-xl font-extrabold text-orange">{e.period}</p>{e.period.endsWith("Present") && <span className="present-badge">Present</span>}{e.tag && <p className="pill-amber mt-3 inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide text-ink">{e.tag}</p>}</div>
-                <div>
-                  <h3 className="font-display text-2xl font-extrabold leading-snug">{e.role}</h3>
-                  <p className="mt-1 font-semibold">{e.org}</p>
-                  <ul className="mt-4 list-disc space-y-2 pl-5 text-paper/85 marker:text-orange">{e.points.map((p) => <li key={p}>{p}</li>)}</ul>
-                  {e.link && <a href={e.link.href} {...ext} className="mt-4 inline-block font-bold text-orange underline underline-offset-4">{e.link.label} ↗</a>}
-                </div>
-              </li>
+              <ResumeEntryCard
+                key={e.role + e.org}
+                period={e.period}
+                title={e.role}
+                organization={e.org}
+                headingLevel="h3"
+                subLabel={
+                  <>
+                    {e.tag && <p className="font-semibold text-blue">{e.tag}</p>}
+                    {e.period.endsWith("Present") && <p className="font-semibold text-blue">Present</p>}
+                  </>
+                }
+                animated
+              >
+                <ul className="list-disc space-y-2 pl-5 marker:text-orange">{e.points.map((point) => <li key={point}>{point}</li>)}</ul>
+                {e.link && <a href={e.link.href} {...ext} className="inline-block font-bold text-blue underline underline-offset-4">{e.link.label} ↗</a>}
+              </ResumeEntryCard>
             ))}
           </ol>
           </Timeline>
@@ -164,27 +202,32 @@ export default function Home() {
           <h3 className="mb-6 mt-12 font-display text-2xl font-extrabold">Volunteer Work</h3>
           <ul className="grid gap-6 md:grid-cols-2">
             {volunteerWork.map((e) => (
-              <li key={e.role + e.org} className="resume-detail-card p-7">
-                <p className="pill-amber inline-block rounded-full px-3 py-1 text-sm font-bold">{e.period}</p>
-                <h4 className="mt-4 font-display text-2xl font-extrabold leading-snug">{e.role}</h4>
-                <p className="mt-1 font-semibold">{e.org}</p>
-                {e.points.map((point) => <p key={point} className="mt-4 leading-relaxed text-ink/80">{point}</p>)}
-              </li>
+              <ResumeEntryCard
+                key={e.role + e.org}
+                period={e.period}
+                title={e.role}
+                organization={e.org}
+                headingLevel="h4"
+                animated
+              >
+                {e.points.map((point) => <p key={point}>{point}</p>)}
+              </ResumeEntryCard>
             ))}
           </ul>
 
           <h3 className="mb-6 mt-16 font-display text-3xl font-extrabold">Education</h3>
           <ul className="grid gap-6 md:grid-cols-2">
             {education.map((e) => (
-              <li key={e.program} className="resume-detail-card flex h-full flex-col p-7">
-                <p className="text-sm font-bold uppercase tracking-wide text-blue">{e.institution}</p>
-                <h4 className="mt-2 font-display text-xl font-extrabold">{e.program}</h4>
-                <p className="pill-amber mt-3 inline-block w-fit rounded-full px-3 py-1 text-sm font-bold">{e.period}</p>
-                <p className="mt-5 text-sm font-bold uppercase tracking-wide text-blue">Activities</p>
-                <p className="mt-1 leading-relaxed text-ink/85">{e.activities}</p>
-                <p className="mt-5 text-sm font-bold uppercase tracking-wide text-blue">Focus</p>
-                <p className="mt-1 leading-relaxed text-ink/85">{e.focus}</p>
-              </li>
+              <ResumeEntryCard
+                key={e.program}
+                period={e.period}
+                title={e.program}
+                organization={e.institution}
+                headingLevel="h4"
+              >
+                <p><span className="font-semibold text-blue">Activities:</span> {e.activities}</p>
+                <p><span className="font-semibold text-blue">Focus:</span> {e.focus}</p>
+              </ResumeEntryCard>
             ))}
           </ul>
         </Section>
