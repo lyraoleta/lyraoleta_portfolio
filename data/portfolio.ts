@@ -62,44 +62,212 @@ export const services = [
   { title: "Reliable design VA support", text: "Organized assets, async updates and steady help with your recurring design tasks.", items: ["Social media assets", "Posting schedules", "File organization"] },
 ];
 
+export type ProjectCategory =
+  | "Information design"
+  | "Print and apparel"
+  | "Social and events"
+  | "Brand identity";
+
 export type Project = {
   title: string;
-  label: string;
-  did: string;
-  highlights: string[];
-  href: string;
-  // Optional: add an image to /public/work/ and set e.g. "/work/infographics.jpg"
-  image?: string;
+  category: ProjectCategory;
+  coverImage: string;
+  galleryImages: string[];
+  context: string;
+  summary: string;
+  tools: string[];
+  outcome: string;
 };
 
 export const projects: Project[] = [
   {
-    title: "Infographics & Information Design",
-    label: "Information design",
-    did: "Created educational science infographics and a two-page cultural heritage feature and timeline for Barangay Canlubang, Calamba City, organizing information into clear visual hierarchy and diagrams.",
-    highlights: ["Super Cerebellum", "Gene-Rations!", "Barangay Canlubang feature"],
-    href: "https://drive.google.com/file/d/1hTDSwKA2a5mepsNP9zrysCEc7AqpMsr1/view?usp=drive_link",
+    title: "Barangay Canlubang — Cultural Heritage Feature & Timeline",
+    category: "Information design",
+    coverImage: "/works/info-canlubang-infographic-01-cover.png",
+    galleryImages: ["/works/info-canlubang-infographic-01-cover.png"],
+    context: "Academic output — Barangay Canlubang cultural heritage feature (Calamba City).",
+    summary: "A two-page community-history spread organizes heritage stories into a clear reading path with labeled sections, a timeline, and illustrated callouts. Designed for clear visual hierarchy and easy editorial scanning.",
+    tools: ["Canva", "Gemini"],
+    outcome: "Two-page cultural heritage feature and timeline.",
   },
   {
-    title: "Print & Marketing Collateral",
-    label: "Print and apparel",
-    did: "Designed event and production posters, plus apparel and merchandise concepts for organizations.",
-    highlights: ["Estudyante Diaries!", "Santa ng Kalsada", "Literature & Arts Club", "QOAS", "Diwa Cinematiko", "Vital Signs & Vibes"],
-    href: "https://drive.google.com/file/d/1lRxxaLZSZj-7zgHmt-7e3jLDbBUqrc6v/view?usp=drive_link",
+    title: "Super Cerebellum — Functions of the Cerebellum",
+    category: "Information design",
+    coverImage: "/works/info-cerebellum-infographic-01-cover.png",
+    galleryImages: ["/works/info-cerebellum-infographic-01-cover.png"],
+    context: "Freelance client commission — educational science infographic.",
+    summary: "Introduces the cerebellum and groups its functions into scannable sections supported by clear visual hierarchy and illustrations. Built to make complex neuroanatomy accessible at a glance.",
+    tools: ["Canva", "Gemini"],
+    outcome: "Educational science infographic.",
   },
   {
-    title: "Social Media Materials as Key Event Visuals",
-    label: "Social and events",
-    did: "Created campaign pubmats, graduation tribute cards, officer feature feed grids, film festival key visuals and event banners for Diwa Cinematiko Productions.",
-    highlights: ["Dekada ng Diwa", "Diwa ng Pelikultura", "Event banners"],
-    href: "https://drive.google.com/file/d/1Jo3BoSAL3A7lozMkB9fIUJZkqPoAjv-V/view?usp=drive_link",
+    title: "Gene-Rations! — Tracing Our Genetic Legacy",
+    category: "Information design",
+    coverImage: "/works/info-generations-infographic-01-cover.png",
+    galleryImages: ["/works/info-generations-infographic-01-cover.png"],
+    context: "Academic output — educational genetics infographic.",
+    summary: "A two-page infographic breaking inheritance concepts into structured sections and examples for a guided scan across the spread. Balances informative copy with clean visual pacing.",
+    tools: ["Canva", "Gemini"],
+    outcome: "Two-page genetics infographic.",
   },
   {
-    title: "Visual & Brand Identity",
-    label: "Brand identity",
-    did: "Built brand identity kits with custom logo marks, concept breakdowns, color palettes and typography systems. RemoteVilla was a hands-on brand identity training project.",
-    highlights: ["Banayad Productions", "Kwento ng Calambeño", "RemoteVilla", "Nachos-U"],
-    href: "https://drive.google.com/file/d/11qiNOyeBswUs-3FH5Lx9mfhT2r9xLIYT/view?usp=drive_link",
+    title: "Apatzild — Music Video Poster",
+    category: "Print and apparel",
+    coverImage: "/works/print-apatzild-poster-01-cover.png",
+    galleryImages: ["/works/print-apatzild-poster-01-cover.png"],
+    context: "Group 4 music-video project — graphic design.",
+    summary: "Centers the title and group portrait as the focal point while organizing music-video credits cleanly below. Structured for strong contrast and instant title legibility.",
+    tools: ["Canva", "Gemini"],
+    outcome: "Music-video poster artwork.",
+  },
+  {
+    title: "Diwa Cinematiko — Officer Committee Shirt",
+    category: "Print and apparel",
+    coverImage: "/works/print-diwacinematikoofficercommittee-tshirt-01-cover.png",
+    galleryImages: ["/works/print-diwacinematikoofficercommittee-tshirt-01-cover.png"],
+    context: "Diwa Cinematiko Production (DCP) — officer committee apparel design.",
+    summary: "Carries DCP identity across front and back placements, pairing officer designation with film-inspired graphic elements. Designed for clean print separation and balanced apparel proportions.",
+    tools: ["Inkscape", "Affinity"],
+    outcome: "Two-sided officer committee shirt design mockup.",
+  },
+  {
+    title: "Estudyante Diaries! — Poster",
+    category: "Print and apparel",
+    coverImage: "/works/print-estudyantediaries-poster-01-cover.png",
+    galleryImages: ["/works/print-estudyantediaries-poster-01-cover.png"],
+    context: "Academic output — poster design.",
+    summary: "Brings the title and student portraits forward using vibrant shapes and contrasting typography for an energetic composition. Built to draw attention in both print and digital feeds.",
+    tools: ["Canva", "Gemini"],
+    outcome: "Poster artwork for Estudyante Diaries!.",
+  },
+  {
+    title: "Literary & Arts Club — Shirt Design",
+    category: "Print and apparel",
+    coverImage: "/works/print-literaryandartsclub-tshirt-01-cover.png",
+    galleryImages: ["/works/print-literaryandartsclub-tshirt-01-cover.png"],
+    context: "Organization work — Literary & Arts Club shirt design.",
+    summary: "Pairs club identity with an art-and-reading illustration across a two-sided layout, coordinating mark placement and supporting graphics for cohesive apparel presentation.",
+    tools: ["Inkscape", "Affinity"],
+    outcome: "Two-sided Literary & Arts Club shirt design mockup.",
+  },
+  {
+    title: "Queen of All Saints — Shirt Design",
+    category: "Print and apparel",
+    coverImage: "/works/print-queenofallsaints-tshirt-01-cover.png",
+    galleryImages: ["/works/print-queenofallsaints-tshirt-01-cover.png"],
+    context: "Apparel design — Queen of All Saints shirt concept.",
+    summary: "Uses a prominent illustrated back graphic paired with a restrained front mark, balancing scale and legibility across both sides of the shirt mockup.",
+    tools: ["Inkscape", "Affinity"],
+    outcome: "Two-sided shirt design mockup.",
+  },
+  {
+    title: "Santa ng Kalsada — Film Poster",
+    category: "Print and apparel",
+    coverImage: "/works/print-santangkalsada-poster-01-cover.png",
+    galleryImages: ["/works/print-santangkalsada-poster-01-cover.png"],
+    context: "Banayad Productions (student/independent film production group) — film poster design.",
+    summary: "Gives the film title a bold typographic presence over a high-contrast red field with production credits organized below. Crafted to convey dramatic mood and clear hierarchy.",
+    tools: ["Canva", "Gemini"],
+    outcome: "Film poster artwork for Banayad Productions.",
+  },
+  {
+    title: "Vital Signs & Vibes — Shirt Design",
+    category: "Print and apparel",
+    coverImage: "/works/print-vitalsignsandvibes-tshirt-01-cover.png",
+    galleryImages: ["/works/print-vitalsignsandvibes-tshirt-01-cover.png"],
+    context: "Freelance client commission — apparel design.",
+    summary: "Combines the title with a pulse-line illustration across a front-and-back mockup, keeping graphic lines crisp and readable on apparel.",
+    tools: ["Inkscape", "Affinity"],
+    outcome: "Two-sided shirt design mockup.",
+  },
+  {
+    title: "Diwa Cinematiko — 2026 Key Visuals & Batch Officers",
+    category: "Social and events",
+    coverImage: "/works/social-dcp-key-visuals-01-cover.png",
+    galleryImages: [
+      "/works/social-dcp-key-visuals-01-cover.png",
+      "/works/social-dcp-key-visuals-01-batchofficers-2026.png",
+    ],
+    context: "Diwa Cinematiko Production — Social Media Manager & Layout Head.",
+    summary: "Establishes a cohesive visual direction across DCP event key visuals and batch officer features while supporting a consistent 5–10 posts/week publishing cadence.",
+    tools: ["Canva", "Gemini"],
+    outcome: "Cohesive key visual and officer feature assets for DCP.",
+  },
+  {
+    title: "Diwa Cinematiko — Creative Shot (2026)",
+    category: "Social and events",
+    coverImage: "/works/social-dcp-key-visuals-01-creativeshot-2026.png",
+    galleryImages: ["/works/social-dcp-key-visuals-01-creativeshot-2026.png"],
+    context: "Diwa Cinematiko Production — Social Media Manager & Layout Head.",
+    summary: "Designed event promotional artwork for Creative Shot with bold display type, clean framing, and visual cues aligned with DCP's social feed.",
+    tools: ["Canva", "Gemini"],
+    outcome: "Creative Shot 2026 event social graphic.",
+  },
+  {
+    title: "Diwa Cinematiko — Film Festival (2026)",
+    category: "Social and events",
+    coverImage: "/works/social-dcp-key-visuals-01-filmfestival-2026.png",
+    galleryImages: ["/works/social-dcp-key-visuals-01-filmfestival-2026.png"],
+    context: "Diwa Cinematiko Production — Social Media Manager & Layout Head.",
+    summary: "Created festival key art highlighting event identity, focal contrast, and clear hierarchy for film festival announcements and promotion.",
+    tools: ["Canva", "Gemini"],
+    outcome: "Film Festival 2026 key graphic.",
+  },
+  {
+    title: "Diwa Cinematiko — Graduates Tribute (2026)",
+    category: "Social and events",
+    coverImage: "/works/social-dcp-key-visuals-01-graduates-2026.png",
+    galleryImages: ["/works/social-dcp-key-visuals-01-graduates-2026.png"],
+    context: "Diwa Cinematiko Production — Social Media Manager & Layout Head.",
+    summary: "Produced congratulatory graduate tribute visuals using consistent framing, lighting, and typography to celebrate outgoing members cleanly.",
+    tools: ["Canva", "Gemini"],
+    outcome: "Graduates 2026 tribute graphic.",
+  },
+  {
+    title: "Diwa Cinematiko — Qualifiers (2026)",
+    category: "Social and events",
+    coverImage: "/works/social-dcp-key-visuals-01-qualifers-2026.png",
+    galleryImages: ["/works/social-dcp-key-visuals-01-qualifers-2026.png"],
+    context: "Diwa Cinematiko Production — Social Media Manager & Layout Head.",
+    summary: "Structured announcement and milestone visuals for the 2026 qualifiers stage so key details stand out immediately in social feeds.",
+    tools: ["Canva", "Gemini"],
+    outcome: "Qualifiers 2026 campaign graphic.",
+  },
+  {
+    title: "Diwa Cinematiko — Standalone Social Graphics",
+    category: "Social and events",
+    coverImage: "/works/social-dcp-standalone-01-cover.png",
+    galleryImages: ["/works/social-dcp-standalone-01-cover.png"],
+    context: "Diwa Cinematiko Production — social media design & layout.",
+    summary: "Showcases standalone social media announcements and seasonal/event graphics adapted to each topic's visual mood while keeping DCP's brand identity recognizable.",
+    tools: ["Canva", "Gemini"],
+    outcome: "Standalone event and seasonal social media graphics.",
+  },
+  {
+    title: "Banayad Productions — Brand Identity",
+    category: "Brand identity",
+    coverImage: "/works/brand-banayad-01-cover.png",
+    galleryImages: [
+      "/works/brand-banayad-01-cover.png",
+      "/works/brand-banayad-02-guidelines-deck.png",
+    ],
+    context: "Banayad Productions (student/independent film production group) — brand identity.",
+    summary: "Built a cohesive identity system centered on a wordmark and emblem paired with a brand guidelines deck to keep visual usage consistent across productions.",
+    tools: ["Inkscape", "Affinity"],
+    outcome: "Brand identity system and brand guidelines deck.",
+  },
+  {
+    title: "RemoteVilla — Brand Identity System",
+    category: "Brand identity",
+    coverImage: "/works/brand-remotevilla-01-cover.png",
+    galleryImages: [
+      "/works/brand-remotevilla-01-cover.png",
+      "/works/brand-remotevilla-02-guidelines-deck.png",
+    ],
+    context: "Client project (RemoteVilla, July 2025) — Brand Graphic Designer.",
+    summary: "Developed a complete brand identity system featuring a three-part logo suite, a five-color warm palette, Poppins Bold and Arimo typography, realistic mockups, and a 14-slide brand guideline presentation.",
+    tools: ["Inkscape", "Affinity", "Canva"],
+    outcome: "Three-part logo suite, brand mockups, and 14-slide brand identity guideline presentation.",
   },
 ];
 

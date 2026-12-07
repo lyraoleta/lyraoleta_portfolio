@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1584" height="396" viewBox="0 0 1584 396" fill="none">
+  <defs>
+    <linearGradient id="background" x1="72" y1="30" x2="1500" y2="430" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111317"/>
+      <stop offset=".58" stop-color="#151b2a"/>
+      <stop offset="1" stop-color="#172b5a"/>
+    </linearGradient>
+    <radialGradient id="blue-glow" cx="0" cy="0" r="1" gradientTransform="matrix(-600 350 -310 -532 1410 34)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1D4ED8" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="amber-glow" cx="0" cy="0" r="1" gradientTransform="matrix(300 290 -255 264 1260 42)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB800" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#FFB800" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="orb" x1="1074" y1="31" x2="1442" y2="393" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1D4ED8" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#111317" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="1112" y1="350" x2="1511" y2="69" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB800" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#FFB800" stop-opacity=".08"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" stroke="#F5F4F0" stroke-opacity=".055"/>
+    </pattern>
+  </defs>
+
+  <rect width="1584" height="396" fill="url(#background)"/>
+  <rect width="1584" height="396" fill="url(#blue-glow)"/>
+  <rect width="1584" height="396" fill="url(#amber-glow)"/>
+  <path d="M0 0H1584V396H0z" fill="url(#grid)" opacity=".42"/>
+
+  <circle cx="1285" cy="195" r="211" fill="url(#orb)" stroke="#F5F4F0" stroke-opacity=".1"/>
+  <circle cx="1285" cy="195" r="166" stroke="#FFB800" stroke-opacity=".48" stroke-width="1.5"/>
+  <circle cx="1285" cy="195" r="137" stroke="#F5F4F0" stroke-opacity=".12"/>
+  <path d="M1103 306c78-150 181-227 310-233 64-3 116 10 171 38" stroke="url(#accent)" stroke-width="2"/>
+  <path d="M1095 342c102-122 208-180 318-172 53 4 99 20 146 48" stroke="#F5F4F0" stroke-opacity=".25"/>
+  <circle cx="1460" cy="76" r="6" fill="#FFB800"/>
+  <circle cx="1104" cy="304" r="5" fill="#F5F4F0" fill-opacity=".72"/>
+  <circle cx="1448" cy="254" r="4" fill="#FFB800" fill-opacity=".78"/>
+
+  <path d="M390 139H454" stroke="#FFB800" stroke-width="4" stroke-linecap="round"/>
+  <text x="390" y="221" fill="#F5F4F0" font-family="Arial, Helvetica, sans-serif" font-size="82" font-weight="800" letter-spacing="-3.5">Lyra Oleta</text>
+  <text x="394" y="272" fill="#FFB800" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="600" letter-spacing=".15">Brand &amp; Social Media Design VA</text>
+  <path d="M394 309H695" stroke="#F5F4F0" stroke-opacity=".32"/>
+  <circle cx="710" cy="309" r="3" fill="#1D4ED8"/>
+</svg>

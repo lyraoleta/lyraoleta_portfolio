@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="800" viewBox="0 0 1240 800" fill="none">
+  <defs>
+    <linearGradient id="base" x1="86" y1="50" x2="1140" y2="780" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111317"/>
+      <stop offset=".52" stop-color="#191D29"/>
+      <stop offset="1" stop-color="#10141D"/>
+    </linearGradient>
+    <radialGradient id="amberGlow" cx="0" cy="0" r="1" gradientTransform="matrix(393 0 0 290 145 85)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB800" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#FFB800" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blueGlow" cx="0" cy="0" r="1" gradientTransform="matrix(475 0 0 365 1134 727)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1D4ED8" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="softGlow" cx="0" cy="0" r="1" gradientTransform="matrix(280 0 0 220 650 374)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F4F0" stop-opacity=".035"/>
+      <stop offset="1" stop-color="#F5F4F0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="amberRibbon" x1="38" y1="63" x2="584" y2="433" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB800" stop-opacity=".25"/>
+      <stop offset=".55" stop-color="#FFB800" stop-opacity=".035"/>
+      <stop offset="1" stop-color="#FFB800" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="blueRibbon" x1="1244" y1="764" x2="782" y2="422" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4070FF" stop-opacity=".26"/>
+      <stop offset=".58" stop-color="#4070FF" stop-opacity=".045"/>
+      <stop offset="1" stop-color="#4070FF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="arc" x1="59" y1="583" x2="359" y2="726" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F4F0" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#F5F4F0" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#F5F4F0" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <path fill="url(#base)" d="M0 0h1240v800H0z"/>
+  <path fill="url(#amberGlow)" d="M0 0h1240v800H0z"/>
+  <path fill="url(#blueGlow)" d="M0 0h1240v800H0z"/>
+  <path fill="url(#softGlow)" d="M0 0h1240v800H0z"/>
+
+  <path d="M-94 36C63 12 111 120 207 189c94 67 193 68 324 129 80 37 136 89 179 143-112-80-233-80-348-119C202 285 77 236-94 291V36Z" fill="url(#amberRibbon)"/>
+  <path d="M1330 829c-139-69-214-158-322-218-102-56-206-70-318-146 140 29 244 21 370 69 143 54 246 141 393 156l-123 139Z" fill="url(#blueRibbon)"/>
+
+  <circle cx="115" cy="105" r="172" stroke="#FFB800" stroke-opacity=".12"/>
+  <circle cx="115" cy="105" r="206" stroke="#FFB800" stroke-opacity=".055"/>
+  <circle cx="115" cy="105" r="240" stroke="#F5F4F0" stroke-opacity=".035"/>
+  <circle cx="1115" cy="715" r="190" stroke="#4070FF" stroke-opacity=".13"/>
+  <circle cx="1115" cy="715" r="226" stroke="#4070FF" stroke-opacity=".065"/>
+  <circle cx="1115" cy="715" r="262" stroke="#F5F4F0" stroke-opacity=".035"/>
+
+  <path d="M55 666c80-71 177-83 281-30" stroke="url(#arc)" stroke-width="1.2"/>
+  <path d="M883 137c92-43 186-28 264 31" stroke="#F5F4F0" stroke-opacity=".08" stroke-width="1.2"/>
+  <path d="M947 161c61-27 123-18 175 21" stroke="#FFB800" stroke-opacity=".18" stroke-width="1.2"/>
+
+  <circle cx="287" cy="118" r="2" fill="#F5F4F0" fill-opacity=".4"/>
+  <circle cx="323" cy="151" r="1.5" fill="#FFB800" fill-opacity=".65"/>
+  <circle cx="269" cy="179" r="1.5" fill="#F5F4F0" fill-opacity=".28"/>
+  <circle cx="1018" cy="602" r="2" fill="#F5F4F0" fill-opacity=".34"/>
+  <circle cx="1052" cy="568" r="1.5" fill="#4070FF" fill-opacity=".7"/>
+  <circle cx="1080" cy="627" r="1.5" fill="#F5F4F0" fill-opacity=".28"/>
+  <circle cx="176" cy="651" r="1.5" fill="#FFB800" fill-opacity=".48"/>
+  <circle cx="1104" cy="196" r="1.5" fill="#F5F4F0" fill-opacity=".32"/>
+
+  <path d="M0 0h1240v800H0z" stroke="#F5F4F0" stroke-opacity=".035" stroke-width="2"/>
+</svg>
