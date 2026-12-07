@@ -160,7 +160,7 @@ export default function Home() {
         <Section id="services" number="02" label="Services" title={sectionHeadings.services.title} tone="ink">
           <ul className="grid gap-5 md:grid-cols-6">
             {services.map((s, i) => (
-              <li key={s.title} className={`glass reveal flex flex-col p-7 ${i < 3 ? "md:col-span-2" : "md:col-span-3"}`}>
+              <li key={s.title} className={`glass interactive-card reveal lift flex flex-col p-7 ${i < 3 ? "md:col-span-2" : "md:col-span-3"}`}>
                 <span aria-hidden="true" className="mb-6 font-display text-4xl font-extrabold">0{i + 1}</span>
                 <h3 className="font-display text-xl font-extrabold leading-tight">{s.title}</h3>
                 <p className="mb-6 mt-3">{s.text}</p>
@@ -193,7 +193,7 @@ export default function Home() {
                 <h3 className="mb-4 text-base font-bold">{group.group}</h3>
                 <ul className="flex flex-wrap gap-4">
                   {group.items.map((item) => (
-                    <li key={item.name} className="pill-dark flex items-center gap-3 rounded-full py-1.5 pl-1.5 pr-5 text-base font-semibold">
+                    <li key={item.name} className="tool-pill pill-dark flex items-center gap-3 rounded-full py-1.5 pl-1.5 pr-5 text-base font-semibold">
                       <span aria-hidden="true" className="tool-icon-shell"><BrandIcon name={item.icon} /></span>{item.name}
                     </li>
                   ))}
