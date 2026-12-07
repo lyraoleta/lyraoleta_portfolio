@@ -12,7 +12,7 @@ import FaqAccordion from "@/components/FaqAccordion";
 import BrandIcon from "@/components/BrandIcon";
 import ChangingHeadline from "@/components/ChangingHeadline";
 import ServiceDeliverables from "@/components/ServiceDeliverables";
-import { about, aiAutomationTools, contactPoints, education, experience, faqs, links, mailto, nav, profile, projects, services, steps, testimonials, tools } from "@/data/portfolio";
+import { about, aiAutomationTools, contactPoints, education, experience, faqs, links, mailto, nav, profile, projects, services, steps, testimonials, tools, volunteerWork } from "@/data/portfolio";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 const serviceStyles = ["card-blue", "card-cream", "card-amber", "card-cream", "card-blue"];
@@ -151,6 +151,19 @@ export default function Home() {
                   <p className="mt-1 font-semibold">{e.org}</p>
                   <ul className="mt-4 list-disc space-y-2 pl-5 text-paper/85 marker:text-orange">{e.points.map((p) => <li key={p}>{p}</li>)}</ul>
                   {e.link && <a href={e.link.href} {...ext} className="mt-4 inline-block font-bold text-orange underline underline-offset-4">{e.link.label} ↗</a>}
+                </div>
+              </li>
+            ))}
+          </ol>
+          <h3 className="mb-6 mt-12 font-display text-2xl font-extrabold">Volunteer Work</h3>
+          <ol className="space-y-6">
+            {volunteerWork.map((e) => (
+              <li key={e.role + e.org} className="reveal glass experience-card grid gap-4 p-7 md:grid-cols-[1fr_2fr] md:p-10">
+                <div><p className="font-display text-xl font-extrabold text-orange">{e.period}</p></div>
+                <div>
+                  <h3 className="font-display text-2xl font-extrabold leading-snug">{e.role}</h3>
+                  <p className="mt-1 font-semibold">{e.org}</p>
+                  <ul className="mt-4 list-disc space-y-2 pl-5 text-paper/85 marker:text-orange">{e.points.map((p) => <li key={p}>{p}</li>)}</ul>
                 </div>
               </li>
             ))}

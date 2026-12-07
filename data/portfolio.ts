@@ -305,6 +305,21 @@ export const experience: Role[] = [
     points: ["Designed a 3-part logo system (main logo, winged gear brandmark and stylized wordmark) in Inkscape and Canva.", "Built a color and typography system pairing 5 warm brand colors with Poppins Bold and Arimo.", "Produced a realistic brand mockup and a 14-slide brand identity presentation."] },
 ];
 
+export const volunteerWork: Role[] = [
+  {
+    role: "Layout Artist",
+    org: "Mr. & Ms. CCC 2026",
+    period: "May 2026",
+    points: ["On the event team, producing real-time event announcements and ranked award graphics for the Facebook page during live events."],
+  },
+  {
+    role: "Layout Artist",
+    org: "UPHSD The Scribe / Ang Eskriba",
+    period: "Jul 2025",
+    points: ["For UPHSD Calamba's publication, creating structured layouts and consistent print visuals for a school release and physical magazine."],
+  },
+];
+
 export const education = [
   { title: "BS in Information Technology", school: "City College of Calamba", period: "2025 – 2029" },
   { title: "Academic Track, STEM", school: "University of Perpetual Help System DALTA", period: "2023 – 2025" },
