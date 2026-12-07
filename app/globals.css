@@ -85,6 +85,21 @@ html[data-motion="paused"] .capability-marquee-track { animation-play-state: pau
 .motion-toggle { position: fixed; z-index: 50; right: 1rem; bottom: 1rem; display: none; cursor: pointer; border: 1px solid rgb(245 244 240 / 25%); border-radius: 999px; background: rgb(17 19 23 / 92%); padding: 0.45rem 0.8rem; color: var(--color-paper); font-size: 0.6875rem; font-weight: 700; box-shadow: 0 10px 28px rgb(0 0 0 / 22%); }
 .scroll-progress { position: fixed; z-index: 60; top: 0; right: 0; left: 0; height: 3px; transform: scaleX(var(--scroll-progress, 0)); transform-origin: left; background: linear-gradient(90deg, var(--color-blue), #5679e7 65%, var(--color-orange)); }
 footer { padding-bottom: 5rem; }
+.footer-name {
+  background-image: linear-gradient(rgb(245 244 240 / 14%), rgb(245 244 240 / 14%));
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(3.5rem, 17vw, 15rem);
+  -webkit-text-fill-color: transparent;
+}
+.footer-name::after { content: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .footer-name[data-pointer="on"] {
+    background-image:
+      radial-gradient(circle 82px at var(--spotlight-x, 50%) var(--spotlight-y, 50%), #ffb800 0%, #1d4ed8 48%, transparent 100%),
+      linear-gradient(rgb(245 244 240 / 14%), rgb(245 244 240 / 14%));
+  }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }

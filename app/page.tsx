@@ -326,7 +326,17 @@ export default function Home() {
           </ul>
         </Section>
       </main>
-      <footer className="px-6 pt-8 text-center text-sm text-paper/65">© {new Date().getFullYear()} {profile.name} · {profile.location} ({profile.timezone})</footer>
+      <footer className="px-6 pt-10 text-sm text-paper/65">
+        <div className="mx-auto max-w-5xl">
+          <p data-spotlight="" className="footer-name text-center font-display font-extrabold uppercase leading-[0.82] tracking-[-0.09em]">
+            {profile.name}
+          </p>
+          <div className="mt-8 flex flex-col gap-3 border-t border-paper/15 pt-5 text-[0.625rem] font-semibold uppercase tracking-[0.12em] sm:flex-row sm:items-start sm:justify-between">
+            <p className="shrink-0">© 2026 LYRA OLETA · GMT+8</p>
+            <p className="max-w-3xl sm:text-right">BRAND IDENTITY · SOCIAL MEDIA · INFORMATION DESIGN · MARKETING MATERIALS · VA SUPPORT</p>
+          </div>
+        </div>
+      </footer>
     </>
   );
 }
