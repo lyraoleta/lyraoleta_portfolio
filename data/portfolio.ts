@@ -29,10 +29,10 @@ export const mailto = `mailto:${links.email}?subject=${encodeURIComponent(links.
 
 export const nav = [
   { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
   { label: "Work", href: "#work" },
-  { label: "Tools", href: "#tools" },
+  { label: "Services", href: "#services" },
   { label: "Experience", href: "#experience" },
+  { label: "Tools", href: "#tools" },
   { label: "Testimonials", href: "#testimonials" },
   { label: "FAQ", href: "#faq" },
 ];

@@ -158,7 +158,11 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section id="services" number="02" label="Services" title={sectionHeadings.services.title} tone="ink">
+        <Section id="work" number="02" label="Portfolio" title={sectionHeadings.portfolio.title} description={sectionDescriptions.portfolio} tone="ink">
+          <WorkShowcase projects={projects} />
+        </Section>
+
+        <Section id="services" number="03" label="Services" title={sectionHeadings.services.title} tone="ink">
           <ul className="grid gap-5 md:grid-cols-6">
             {services.map((s, i) => (
               <li key={s.title} data-scroll-reveal="" data-spotlight="" className={`glass interactive-card lift flex flex-col p-7 ${i < 3 ? "md:col-span-2" : "md:col-span-3"}`}>
@@ -181,28 +185,7 @@ export default function Home() {
           ))}</ol>
         </Section>
 
-        <Section id="work" number="03" label="Portfolio" title={sectionHeadings.portfolio.title} description={sectionDescriptions.portfolio} tone="ink">
-          <WorkShowcase projects={projects} />
-        </Section>
-
-        <Section id="tools" number="04" label="Tools" title={sectionHeadings.tools.title} description={sectionDescriptions.tools} tone="ink">
-          <div className="grid gap-6 xl:grid-cols-3">
-            {[...tools, { group: "AI & Workflow", items: aiAutomationTools }].map((group) => (
-              <div key={group.group} data-scroll-reveal="" data-spotlight="" className="glass interactive-card no-hover-lift flex h-full flex-col rounded-[1.75rem] p-6">
-                <h3 className="mb-4 text-base font-bold">{group.group}</h3>
-                <ul className="flex flex-wrap gap-4">
-                  {group.items.map((item) => (
-                    <li key={item.name} className="tool-pill pill-dark flex items-center gap-3 rounded-full py-1.5 pl-1.5 pr-5 text-base font-semibold">
-                      <span aria-hidden="true" className="tool-icon-shell"><BrandIcon name={item.icon} /></span>{item.name}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </Section>
-
-        <Section id="experience" number="05" label="Experience" title={sectionHeadings.experience.title} description={sectionDescriptions.experience} tone="ink">
+        <Section id="experience" number="04" label="Experience" title={sectionHeadings.experience.title} description={sectionDescriptions.experience} tone="ink">
           <Timeline>
           <ol className="space-y-6">
             {experience.map((e) => (
@@ -262,6 +245,23 @@ export default function Home() {
               </ResumeEntryCard>
             ))}
           </ul>
+        </Section>
+
+        <Section id="tools" number="05" label="Tools" title={sectionHeadings.tools.title} description={sectionDescriptions.tools} tone="ink">
+          <div className="grid gap-6 xl:grid-cols-3">
+            {[...tools, { group: "AI & Workflow", items: aiAutomationTools }].map((group) => (
+              <div key={group.group} data-scroll-reveal="" data-spotlight="" className="glass interactive-card no-hover-lift flex h-full flex-col rounded-[1.75rem] p-6">
+                <h3 className="mb-4 text-base font-bold">{group.group}</h3>
+                <ul className="flex flex-wrap gap-4">
+                  {group.items.map((item) => (
+                    <li key={item.name} className="tool-pill pill-dark flex items-center gap-3 rounded-full py-1.5 pl-1.5 pr-5 text-base font-semibold">
+                      <span aria-hidden="true" className="tool-icon-shell"><BrandIcon name={item.icon} /></span>{item.name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </Section>
 
         <Section id="testimonials" number="06" label="Testimonials" title={sectionHeadings.testimonials.title} description={sectionDescriptions.testimonials}>
