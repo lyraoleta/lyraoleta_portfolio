@@ -13,7 +13,7 @@ import FaqAccordion from "@/components/FaqAccordion";
 import BrandIcon from "@/components/BrandIcon";
 import ChangingHeadline from "@/components/ChangingHeadline";
 import ServiceDeliverables from "@/components/ServiceDeliverables";
-import { about, aiAutomationTools, contactPoints, education, experience, faqs, links, mailto, nav, profile, projects, services, steps, testimonials, tools, volunteerWork } from "@/data/portfolio";
+import { about, aiAutomationTools, contactPoints, education, experience, faqs, links, mailto, nav, profile, projects, sectionDescriptions, services, steps, testimonials, tools, volunteerWork } from "@/data/portfolio";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 const serviceStyles = ["card-blue", "card-cream", "card-amber", "card-cream", "card-blue"];
@@ -151,18 +151,19 @@ export default function Home() {
             ))}
           </ul>
           <CursorField>
-            <h3 className="mb-6 mt-20 font-display text-3xl font-extrabold">How We Work</h3>
+            <h3 className="mb-2 mt-20 font-display text-3xl font-extrabold">How We Work</h3>
+            <p className="mb-6 max-w-3xl text-base leading-relaxed text-paper/80">{sectionDescriptions.howWeWork}</p>
             <ol className="grid gap-8 md:grid-cols-3">{steps.map((s, i) => (
               <li key={s.title} className="glass cursor-card p-7"><span className="font-display text-5xl font-extrabold text-orange">0{i + 1}</span><h4 className="mt-3 text-xl font-bold">{s.title}</h4><p className="mt-2 text-paper/85">{s.text}</p></li>
             ))}</ol>
           </CursorField>
         </Section>
 
-        <Section id="work" number="03" label="Portfolio" title="A collection of visual work" tone="ink">
+        <Section id="work" number="03" label="Portfolio" title="A collection of visual work" description={sectionDescriptions.portfolio} tone="ink">
           <WorkShowcase projects={projects} />
         </Section>
 
-        <Section id="tools" number="04" label="Tools" title="What I work with" tone="amber">
+        <Section id="tools" number="04" label="Tools" title="What I work with" description={sectionDescriptions.tools} tone="amber">
           <div className="grid gap-8 xl:grid-cols-3">
             {[...tools, { group: "AI Automation", items: aiAutomationTools }].map((group) => (
               <div key={group.group} className="flex h-full flex-col rounded-[2rem] bg-white/65 p-7 shadow-lg shadow-ink/5">
@@ -179,7 +180,7 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section id="experience" number="05" label="Experience" title="Work, Organizations, & Training" tone="ink">
+        <Section id="experience" number="05" label="Experience" title="Work, Organizations, & Training" description={sectionDescriptions.experience} tone="ink">
           <Timeline>
           <ol className="space-y-6">
             {experience.map((e) => (
@@ -204,7 +205,8 @@ export default function Home() {
           </ol>
           </Timeline>
 
-          <h3 className="mb-6 mt-12 font-display text-2xl font-extrabold">Volunteer Work</h3>
+          <h3 className="mb-2 mt-12 font-display text-2xl font-extrabold">Volunteer Work</h3>
+          <p className="mb-4 max-w-3xl text-base leading-relaxed text-paper/80">{sectionDescriptions.volunteerWork}</p>
           <ul className="grid gap-6 md:grid-cols-2">
             {volunteerWork.map((e) => (
               <ResumeEntryCard
@@ -221,7 +223,8 @@ export default function Home() {
             ))}
           </ul>
 
-          <h3 className="mb-6 mt-16 font-display text-3xl font-extrabold">Education</h3>
+          <h3 className="mb-2 mt-16 font-display text-3xl font-extrabold">Education</h3>
+          <p className="mb-4 max-w-3xl text-base leading-relaxed text-paper/80">{sectionDescriptions.education}</p>
           <ul className="grid gap-6 md:grid-cols-2">
             {education.map((e) => (
               <ResumeEntryCard
@@ -239,7 +242,7 @@ export default function Home() {
           </ul>
         </Section>
 
-        <Section id="testimonials" number="06" label="Testimonials" title="Kind words from clients">
+        <Section id="testimonials" number="06" label="Testimonials" title="Kind words from clients" description={sectionDescriptions.testimonials}>
           <ul className="grid gap-7 md:grid-cols-3">{testimonials.map((t, i) => (
             <li key={i} className="quote-item">
               <div className={`quote-card p-8 ${i === 1 ? "card-amber" : "soft-card"}`}>
@@ -249,7 +252,7 @@ export default function Home() {
           ))}</ul>
         </Section>
 
-        <Section id="faq" number="07" label="FAQ" title="Questions clients usually ask" tone="blue">
+        <Section id="faq" number="07" label="FAQ" title="Questions clients usually ask" description={sectionDescriptions.faq} tone="blue">
           <FaqAccordion faqs={faqs} />
         </Section>
 
@@ -258,6 +261,7 @@ export default function Home() {
           number="08"
           label="Contact"
           title="Let's connect and build your remarkable brand."
+          description={sectionDescriptions.contact}
           tone="ink"
           aside={
             <ul aria-label="Social profiles" className="contact-social-list">

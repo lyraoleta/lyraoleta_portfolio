@@ -41,6 +41,18 @@ export const nav = [
   { label: "Contact", href: "#contact" },
 ];
 
+export const sectionDescriptions = {
+  tools: "Here is the toolkit I rely on day to day for visual design, social media workflows, and AI-assisted production centered on quality and efficient applications.",
+  howWeWork: "I keep collaboration clear and low-friction by starting with scope alignment, steady check-ins, structured availability, and reliable delivery around my college schedule.",
+  portfolio: "A curated look at my visual communication, brand identity, print or apparel, and social media work, sorted by category so you can quickly find what fits your needs.",
+  experience: "A mix of freelance design, virtual assistant training and practice work, and organization leadership that shows how I plan, stay organized, and follow through.",
+  volunteerWork: "Event, publication, and community roles where I practiced real-time updates, layout consistency, and teamwork when deadlines got tight.",
+  education: "My background in academics, along with the student organizations and leadership roles that shaped how I manage tasks, coordinate with teams, and show up on time.",
+  testimonials: "Kind notes from people I have worked with sharing what it is like to collaborate with me on communication, visual quality, and dependability.",
+  faq: "Quick answers to common questions about my availability, time zone overlap, languages, and how we can get a project moving.",
+  contact: "Reach out from Calamba, Laguna (GMT+8) in English or Filipino whenever you want to talk through your goals, timeline, and what you need made.",
+};
+
 export const about = {
   title: "Your brand deserves to feel clear, steady and distinctly yours.",
   paragraphs: [
