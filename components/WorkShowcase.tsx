@@ -72,7 +72,7 @@ export default function WorkShowcase({ projects }: { projects: Project[] }) {
           <li key={project.title}>
             <button
               type="button"
-              className="work-card"
+              className="work-card interactive-card"
               aria-haspopup="dialog"
               aria-label={`View project details: ${project.title}`}
               onClick={() => {
