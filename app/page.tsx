@@ -164,7 +164,7 @@ export default function Home() {
           <ul className="grid gap-7 md:grid-cols-3">{testimonials.map((t, i) => (
             <li key={i} className="quote-item">
               <div className={`quote-card p-8 ${i === 1 ? "card-amber" : "soft-card"}`}>
-              <figure><span aria-hidden="true" className="font-display text-7xl font-extrabold leading-none text-blue">“</span><blockquote className="font-display text-xl font-extrabold">{t.quote}</blockquote><figcaption className="mt-6 border-t border-ink/15 pt-4">{t.name}<br />{t.context}</figcaption></figure>
+              <figure><span aria-hidden="true" className="font-display text-7xl font-extrabold leading-none text-blue">“</span><blockquote className="font-display text-xl font-extrabold">{t.quote}</blockquote><figcaption className="mt-6 flex items-center gap-3 border-t border-ink/15 pt-4"><span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-full bg-blue/10 text-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="size-6"><circle cx="12" cy="8" r="3.25" /><path strokeLinecap="round" strokeLinejoin="round" d="M5.5 20a6.5 6.5 0 0 1 13 0" /></svg></span><span><span className="font-bold">{t.name}</span><br />{t.context}</span></figcaption></figure>
               </div>
             </li>
           ))}</ul>
