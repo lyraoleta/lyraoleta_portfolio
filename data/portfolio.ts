@@ -77,10 +77,10 @@ export const about = {
 
 export const services = [
   { title: "A brand that looks like one brand", text: "Logo marks, color palettes, typography and visual guidelines that keep you consistent everywhere.", items: ["Logo systems", "Brand kits", "Visual guidelines"] },
-  { title: "Campaigns ready to post", text: "Cohesive social graphics and event visuals your audience can understand at a glance.", items: ["Pubmats and carousels", "Key visuals and banners", "Thumbnails"] },
-  { title: "Complex information made clear", text: "Infographics and presentations that organize details into an easy reading path.", items: ["Infographics", "Timelines and diagrams", "Presentation decks"] },
+  { title: "Campaigns ready to post", text: "Cohesive social graphics and event visuals your audience can understand at a glance.", items: ["Pubmats and carousels", "Key visuals and banners"] },
+  { title: "Complex information made clear", text: "Infographics and presentations that organize details into an easy reading path.", items: ["Infographics", "Timelines and diagrams"] },
   { title: "Print and merch you can hand out", text: "Posters, marketing materials and shirt designs prepared around your event or organization.", items: ["Posters", "Print collateral", "Shirt design concepts"] },
-  { title: "Reliable design VA support", text: "Organized assets, async updates and steady help with your recurring design tasks.", items: ["Social media assets", "Posting schedules", "File organization"] },
+  { title: "Reliable design VA support", text: "Organized assets, async updates and steady help with your recurring design tasks.", items: ["Social media assets", "File organization"] },
 ];
 
 export type ProjectCategory =
