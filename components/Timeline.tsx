@@ -7,12 +7,10 @@ export default function Timeline({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const root = document.documentElement;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     function update() {
       frame = 0;
-      if (root.dataset.motion === "paused") return;
       const box = el!.getBoundingClientRect();
       const travelled = window.innerHeight * 0.5 - box.top;
       const progress = Math.min(1, Math.max(0, travelled / box.height));
@@ -20,15 +18,6 @@ export default function Timeline({ children }: { children: React.ReactNode }) {
       el!.style.setProperty("--spin", reduce.matches ? "0deg" : `${Math.round(progress * box.height * 0.6)}deg`);
     }
     function schedule() { if (!frame) frame = requestAnimationFrame(update); }
-    const motionObserver = new MutationObserver(() => {
-      if (root.dataset.motion === "paused") {
-        if (frame) window.cancelAnimationFrame(frame);
-        frame = 0;
-      } else {
-        schedule();
-      }
-    });
-    motionObserver.observe(root, { attributes: true, attributeFilter: ["data-motion"] });
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     const observer = new ResizeObserver(schedule);
@@ -38,7 +27,6 @@ export default function Timeline({ children }: { children: React.ReactNode }) {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       observer.disconnect();
-      motionObserver.disconnect();
       reduce.removeEventListener("change", schedule);
     };
   }, []);

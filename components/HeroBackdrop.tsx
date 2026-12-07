@@ -15,10 +15,6 @@ export default function HeroBackdrop() {
     let seen = false;
 
     function paint() {
-      if (!allowed.matches || document.documentElement.dataset.motion === "paused") {
-        frame = 0;
-        return;
-      }
       x += (targetX - x) * 0.08;
       y += (targetY - y) * 0.08;
       const box = hero!.getBoundingClientRect();
