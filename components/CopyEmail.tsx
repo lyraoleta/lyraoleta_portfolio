@@ -2,21 +2,21 @@
 import { useState } from "react";
 
 export default function CopyEmail({ email }: { email: string }) {
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState<"copied" | "error" | "">("");
   async function copy() {
     try {
       await navigator.clipboard.writeText(email);
-      setStatus("Email copied.");
+      setStatus("copied");
     } catch {
-      setStatus("Couldn't copy. Please select the address and copy it.");
+      setStatus("error");
     }
   }
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <button type="button" onClick={copy} className="email-copy cursor-pointer btn btn-ghost">
-        {status === "Email copied." ? "Email copied ✓" : "Copy my email instead"}
+    <div className="flex flex-col items-start gap-2">
+      <button type="button" onClick={copy} className="email-copy btn btn-ghost w-[14.5rem] cursor-pointer whitespace-nowrap text-center">
+        {status === "copied" ? "Copied!" : "Copy my email instead"}
       </button>
-      <span role="status" aria-live="polite" className="basis-full text-xs text-orange">{status}</span>
+      {status === "error" && <span role="status" aria-live="polite" className="text-xs text-orange">Couldn't copy. Please select the address and copy it.</span>}
     </div>
   );
 }

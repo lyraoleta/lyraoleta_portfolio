@@ -5,6 +5,7 @@ import NavLinks from "@/components/NavLinks";
 import Timeline from "@/components/Timeline";
 import MotionToggle from "@/components/MotionToggle";
 import CopyEmail from "@/components/CopyEmail";
+import CopyInquiryTemplate from "@/components/CopyInquiryTemplate";
 import ScrollAtmosphere from "@/components/ScrollAtmosphere";
 import Section from "@/components/Section";
 import WorkShowcase from "@/components/WorkShowcase";
@@ -13,7 +14,7 @@ import FaqAccordion from "@/components/FaqAccordion";
 import BrandIcon from "@/components/BrandIcon";
 import ChangingHeadline from "@/components/ChangingHeadline";
 import ServiceDeliverables from "@/components/ServiceDeliverables";
-import { about, aiAutomationTools, contactPoints, education, experience, faqs, links, mailto, nav, profile, projects, sectionDescriptions, services, steps, testimonials, tools, volunteerWork } from "@/data/portfolio";
+import { about, aiAutomationTools, education, experience, faqs, links, mailto, nav, profile, projects, sectionDescriptions, services, steps, testimonials, tools, volunteerWork } from "@/data/portfolio";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 const serviceStyles = ["card-blue", "card-cream", "card-amber", "card-cream", "card-blue"];
@@ -78,6 +79,9 @@ function SocialMark({ platform }: { platform: string }) {
   }
   if (platform === "Behance") {
     return <span aria-hidden="true" className="social-mark bg-[#1769ff] text-xs font-extrabold text-white">Bē</span>;
+  }
+  if (platform === "OnlineJobs.ph") {
+    return <span aria-hidden="true" className="social-mark bg-orange text-xs font-extrabold text-ink">OJ</span>;
   }
   return <span aria-hidden="true" className="social-mark bg-[#1dbf73] text-xs font-extrabold text-white">fi</span>;
 }
@@ -263,26 +267,47 @@ export default function Home() {
           title="Let's connect and build your remarkable brand."
           description={sectionDescriptions.contact}
           tone="ink"
+          headerInMain
           aside={
-            <ul aria-label="Social profiles" className="contact-social-list">
-              {links.social.map((social) => (
-                <li key={social.label}>
-                  <a href={social.href} {...ext} className="social-link">
-                    <SocialMark platform={social.label} />
-                    <span>{social.label}</span>
-                    <span aria-hidden="true" className="ml-auto text-paper/50">↗</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <>
+              <h3 id="contact-aside-title" className="font-display text-sm font-bold uppercase tracking-[0.12em] text-orange">// HELPFUL TO INCLUDE IN YOUR NOTE</h3>
+              <ul className="mt-6 space-y-4 text-sm leading-relaxed text-paper/80">
+                {[
+                  "What you're building or launching",
+                  "Needed deliverables (e.g., social media graphics, brand kit, layout, or VA support)",
+                  "Timeline or target deadline",
+                  "Preferred tools or Drive / brand links",
+                  "Preferred communication channel (e.g., email, WhatsApp, Discord, Slack)",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <span aria-hidden="true" className="font-bold text-orange">✓</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-7 border-t border-paper/10 pt-5">
+                <CopyInquiryTemplate />
+                <p className="mt-5 border-t border-paper/10 pt-4 text-xs leading-relaxed text-paper/65">Based in Calamba, Laguna (GMT+8) · Working in English &amp; Filipino</p>
+              </div>
+            </>
           }
         >
           <a href={mailto} className="break-all font-display text-2xl font-extrabold text-orange underline underline-offset-8 sm:text-3xl">{links.email}</a>
-          <div className="mt-10 flex flex-wrap items-start gap-4">
-            <a href={mailto} className={"btn btn-blue lift"}>Email me</a>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a href={`mailto:${links.email}`} className="btn btn-blue lift">Email me</a>
             <CopyEmail email={links.email} />
           </div>
-          <ul className="mt-12 grid gap-4 sm:grid-cols-3">{contactPoints.map((c) => <li key={c} className="glass p-5 text-sm font-semibold">{c}</li>)}</ul>
+          <ul aria-label="Social profiles" className="contact-social-list mt-8">
+            {links.social.map((social) => (
+              <li key={social.label}>
+                <a href={social.href} {...ext} className="social-link">
+                  <SocialMark platform={social.label} />
+                  <span>{social.label}</span>
+                  <span aria-hidden="true" className="text-paper/50">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </Section>
       </main>
       <footer className="px-5 pt-8 text-center text-sm text-ink/80">© {new Date().getFullYear()} {profile.name} · {profile.location} ({profile.timezone})</footer>

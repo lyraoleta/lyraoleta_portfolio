@@ -21,10 +21,8 @@ export const links = {
   wfhCutie: "https://www.wfhcutie.com/lyraoleta",
   social: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/lyra-oleta/" },
-    { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61596682776863" },
-    { label: "Instagram", href: "https://www.instagram.com/lyraoleta/" },
     { label: "Behance", href: "https://www.behance.net/oletalyra" },
-    { label: "Fiverr", href: "https://www.fiverr.com/s/7jXwGNE" },
+    { label: "OnlineJobs.ph", href: "https://v2.onlinejobs.ph/jobseekers/info/5565192" },
   ],
 };
 
@@ -50,7 +48,7 @@ export const sectionDescriptions = {
   education: "My background in academics, along with the student organizations and leadership roles that shaped how I manage tasks, coordinate with teams, and show up on time.",
   testimonials: "Kind notes from people I have worked with sharing what it is like to collaborate with me on communication, visual quality, and dependability.",
   faq: "Quick answers to common questions about my availability, time zone overlap, languages, and how we can get a project moving.",
-  contact: "Reach out from Calamba, Laguna (GMT+8) in English or Filipino whenever you want to talk through your goals, timeline, and what you need made.",
+  contact: "I'm based in Calamba, Laguna (GMT+8), available for 10–15 hours per week of remote overlap, and work in English and Filipino. Reach out whenever you'd like to talk through your goals, timeline, and what you need made.",
 };
 
 export const about = {
@@ -382,11 +380,3 @@ export const steps = [
   { title: "Design and deliver", text: "Draft, revisions, then final delivery." },
 ];
 
-export const contactPoints = [
-  "Replies typically within 24–48 hours",
-  "Async-friendly, based in GMT+8",
-  "Up to 2 rounds of minor revisions per scope",
-  "Based in Calamba, Laguna (GMT+8)",
-  "10–15 hours/week available for remote collaboration alongside university studies",
-  "Working languages: English and Filipino",
-];
