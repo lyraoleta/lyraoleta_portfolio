@@ -376,6 +376,9 @@ html[data-motion="paused"] .hero-headline-word { opacity: 1; filter: none; trans
 :is(button, .btn, .nav-link, .social-link):is(:hover, :focus-visible, :focus-within) {
   translate: none;
 }
+:is(button, .btn, .nav-link, .social-link):hover:not(:disabled) {
+  translate: 0 -3px;
+}
 :is(button, .btn, .nav-link, .social-link):active {
   scale: 0.98;
 }
