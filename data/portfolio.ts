@@ -391,7 +391,7 @@ export const steps = [
     text: "Send a short message or inquiry note with what you need, helpful links, and your preferred channel (Email, Discord, or WhatsApp). We align on deliverables, timeline, and terms before starting.",
   },
   {
-    title: "Upfron Terms & Kickoff",
+    title: "Upfront Terms & Kickoff",
     text: "Once scope is agreed on, a 50% upfront payment reserves your spot on my schedule so work can begin cleanly.",
   },
   {

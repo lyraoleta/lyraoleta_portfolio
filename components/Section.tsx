@@ -60,7 +60,7 @@ export default function Section({ id, number, label, title, description, tone = 
         {aside && headerInMain ? (
           <div className="section-aside-layout">
             <div className="section-aside-main">{sectionHeader}{children}</div>
-            <aside className="section-aside" aria-labelledby={`${id}-aside-title`}>{aside}</aside>
+            <aside data-spotlight="" className="section-aside" aria-labelledby={`${id}-aside-title`}>{aside}</aside>
           </div>
         ) : (
           <>
@@ -68,7 +68,7 @@ export default function Section({ id, number, label, title, description, tone = 
             {aside ? (
               <div className="section-aside-layout">
                 <div className="section-aside-main">{children}</div>
-                <aside className="section-aside" aria-labelledby={`${id}-aside-title`}>{aside}</aside>
+                <aside data-spotlight="" className="section-aside" aria-labelledby={`${id}-aside-title`}>{aside}</aside>
               </div>
             ) : children}
           </>

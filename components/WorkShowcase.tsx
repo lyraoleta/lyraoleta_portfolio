@@ -72,6 +72,7 @@ export default function WorkShowcase({ projects }: { projects: Project[] }) {
           <li key={project.title} data-scroll-reveal="">
             <button
               type="button"
+              data-spotlight=""
               className="work-card interactive-card"
               aria-haspopup="dialog"
               aria-label={`View project details: ${project.title}`}
