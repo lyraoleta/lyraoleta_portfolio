@@ -66,7 +66,11 @@ export default function Home() {
           <HeroBackdrop />
           <div className="mx-auto grid max-w-6xl items-center gap-16 px-5 py-16 sm:px-8 md:grid-cols-[1.2fr_1fr] md:py-24">
             <div className="enter">
-              <p className="inline-flex items-center gap-2 rounded-full border border-orange/40 bg-orange/10 px-4 py-2 text-sm font-semibold text-orange"><span aria-hidden="true" className="size-2 rounded-full bg-orange" />{profile.name} · {profile.location} · {profile.timezone}</p>
+              <p className="inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-orange/40 bg-orange/10 px-4 py-2 text-sm font-semibold text-orange">
+                <span className="inline-flex items-center gap-2 whitespace-nowrap"><span aria-hidden="true" className="size-2 rounded-full bg-orange" />{profile.name}</span>
+                <span className="whitespace-nowrap">{profile.location} · {profile.timezone}</span>
+                <span className="whitespace-nowrap">10–15 hrs/week available</span>
+              </p>
               <ChangingHeadline />
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-base md:text-lg">I'm Lyra Oleta. From social graphics and infographics to print and event visuals, I handle recurring design work and organized file handoffs so your team isn't stuck chasing assets—keeping your visuals moving smoothly with design tools, Google Workspace, Meta Business Suite, and AI workflows.</p>
               <div className="mt-9 flex flex-wrap gap-4">
