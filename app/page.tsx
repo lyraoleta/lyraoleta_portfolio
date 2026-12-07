@@ -165,8 +165,12 @@ export default function Home() {
           <CursorField>
             <h3 className="mb-3 mt-20 font-display text-3xl font-extrabold">How We Work</h3>
             <p className="mb-6 max-w-3xl text-base leading-relaxed text-paper/80 md:text-lg">{sectionDescriptions.howWeWork}</p>
-            <ol className="grid gap-8 md:grid-cols-3">{steps.map((s, i) => (
-              <li key={s.title} className="glass cursor-card p-7"><span className="font-display text-5xl font-extrabold text-orange">0{i + 1}</span><h4 className="mt-3 text-xl font-bold">{s.title}</h4><p className="mt-2 text-paper/85">{s.text}</p></li>
+            <ol className="workflow-steps grid gap-6 md:grid-cols-2 lg:grid-cols-4">{steps.map((s, i) => (
+              <li key={s.title} className="workflow-step glass cursor-card p-7">
+                <span aria-hidden="true" className="workflow-step-number grid size-10 place-items-center rounded-full border border-orange/50 bg-ink font-display text-sm font-extrabold text-orange lg:mx-auto">0{i + 1}</span>
+                <h4 className="mt-5 font-display text-xl font-bold leading-snug">{s.title}</h4>
+                <p className="mt-3 leading-relaxed text-paper/85">{s.text}</p>
+              </li>
             ))}</ol>
           </CursorField>
         </Section>
