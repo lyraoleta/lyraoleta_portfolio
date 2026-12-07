@@ -43,7 +43,7 @@ function ResumeEntryCard({
   const isPresent = /present/i.test(period);
 
   return (
-    <li className={`resume-detail-card grid gap-5 p-6 md:p-8 ${datePlacement === "side" ? "md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8" : ""} ${isPresent ? "resume-detail-card-present" : ""} ${animated ? "reveal" : ""}`}>
+    <li className={`resume-detail-card grid gap-5 p-5 md:p-7 ${datePlacement === "side" ? "md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8" : ""} ${isPresent ? "resume-detail-card-present" : ""} ${animated ? "reveal" : ""}`}>
       <p className="inline-flex w-fit shrink-0 self-start items-center rounded-full bg-[#ffb800] px-3 py-1 text-xs font-semibold leading-none whitespace-nowrap text-[#111317]">{period}</p>
       <div>
         <Heading className="font-display text-2xl font-extrabold leading-snug text-paper">{title}</Heading>
@@ -99,10 +99,10 @@ export default function Home() {
     <>
       <ScrollAtmosphere />
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:p-3">Skip to content</a>
-      <header className="sticky top-0 z-40 px-2 pt-2 md:px-4">
-        <div className="on-dark mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 rounded-[2rem] border border-paper/10 bg-ink/95 px-5 py-2.5 text-paper shadow-xl shadow-ink/15 min-[1100px]:rounded-full">
-          <a href="#top" className="font-display text-xl font-semibold">{profile.name}<span className="text-orange" aria-hidden="true">.</span></a>
-          <a href="#contact" className="btn btn-blue !px-5 !py-2 text-sm min-[1100px]:order-last max-[1099px]:ml-auto">Let's connect</a>
+      <header className="sticky top-0 z-40 px-3 pt-3 md:px-8">
+        <div className="on-dark mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-5 rounded-[1.75rem] border border-paper/10 bg-ink/95 px-4 py-2 text-paper shadow-xl shadow-ink/15 min-[1100px]:rounded-full">
+          <a href="#top" className="font-display text-lg font-semibold">{profile.name}<span className="text-orange" aria-hidden="true">.</span></a>
+          <a href="#contact" className="btn btn-blue min-h-10 !px-4 !py-2 text-sm min-[1100px]:order-last max-[1099px]:ml-auto">Let's connect</a>
           <NavLinks items={nav} />
         </div>
       </header>
@@ -111,52 +111,52 @@ export default function Home() {
       <main id="main">
         <section id="top" aria-labelledby="hero-title" className="panel tone-ink on-dark relative isolate">
           <HeroBackdrop />
-          <div className="mx-auto grid max-w-6xl items-center gap-16 px-5 py-16 sm:px-8 md:grid-cols-[1.2fr_1fr] md:py-24">
+          <div className="mx-auto grid max-w-5xl items-center gap-12 px-6 py-16 sm:px-10 lg:px-12 md:grid-cols-[1.2fr_1fr] md:py-24">
             <div className="enter">
-              <p className="inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-orange/40 bg-orange/10 px-4 py-2 text-sm font-semibold text-orange">
+              <p className="inline-flex max-w-full flex-wrap items-center justify-center gap-x-1.5 gap-y-1 rounded-full border border-orange/40 bg-orange/10 px-3 py-1.5 text-xs font-semibold text-orange">
                 <span className="inline-flex items-center gap-2 whitespace-nowrap"><span aria-hidden="true" className="size-2 rounded-full bg-orange" />{profile.name}</span>
                 <span className="whitespace-nowrap">{profile.location} · {profile.timezone}</span>
                 <span className="whitespace-nowrap">10–15 hrs/week available</span>
               </p>
               <ChangingHeadline />
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-base md:text-lg">I'm Lyra Oleta. From social graphics and infographics to print and event visuals, I handle recurring design work and organized file handoffs so your team isn't stuck chasing assets—keeping your visuals moving smoothly with design tools, Google Workspace, Meta Business Suite, and AI workflows.</p>
-              <div className="mt-9 flex flex-wrap gap-4">
+              <p className="mt-5 max-w-lg text-base leading-relaxed">I'm Lyra Oleta. From social graphics and infographics to print and event visuals, I handle recurring design work and organized file handoffs so your team isn't stuck chasing assets—keeping your visuals moving smoothly with design tools, Google Workspace, Meta Business Suite, and AI workflows.</p>
+              <div className="mt-7 flex flex-wrap gap-3">
                 <a href="#contact" className="btn btn-blue lift">Let's connect</a>
                 <a href="#work" className="btn btn-ghost">View work ↓</a>
               </div>
             </div>
-            <div className="enter relative mx-auto mb-6 w-[calc(100%-1.5rem)] max-w-md">
+            <div className="enter relative mx-auto mb-6 w-[calc(100%-1.5rem)] max-w-sm">
               <span aria-hidden="true" className="halo" />
               <span aria-hidden="true" className="blob -right-5 top-16 size-40 bg-gradient-to-br from-orange to-orange/20" />
               <span aria-hidden="true" className="blob -left-6 bottom-10 size-36 bg-gradient-to-tr from-blue to-blue/30" />
               <div className="arch relative aspect-[4/5] overflow-hidden bg-blue p-0 shadow-2xl shadow-black/40 ring-1 ring-paper/30">
                 <Image src={profile.photo.src} alt={profile.photo.alt} fill priority sizes="(min-width: 768px) 28rem, 90vw" className="object-cover" />
               </div>
-              <p aria-hidden="true" className="float absolute -bottom-4 -left-3 rounded-full bg-paper px-6 py-3 font-display font-semibold text-ink shadow-xl">Brand + Visual + VA</p>
+              <p aria-hidden="true" className="float absolute -bottom-4 -left-3 rounded-full bg-paper px-5 py-2 font-display text-sm font-semibold text-ink shadow-xl">Brand + Visual + VA</p>
             </div>
           </div>
-          <ul aria-label="Focus areas" className="mx-auto flex max-w-5xl flex-wrap justify-center gap-3 px-5 pb-12">
-            {["Brand identity", "Social media design", "Information design", "Marketing materials", "Design VA support"].map((x) => <li key={x} className="pill-amber rounded-full px-5 py-2 text-sm font-bold">{x}</li>)}
+          <ul aria-label="Focus areas" className="mx-auto flex max-w-5xl flex-wrap justify-center gap-2.5 px-6 pb-10">
+            {["Brand identity", "Social media design", "Information design", "Marketing materials", "Design VA support"].map((x) => <li key={x} className="pill-amber rounded-full px-4 py-1.5 text-xs font-bold">{x}</li>)}
           </ul>
         </section>
 
         <Section id="about" number="01" label="About me" title={about.title}>
           <CursorField>
-            <div className="grid gap-12 md:grid-cols-2">
-              <div className="space-y-6 text-base leading-loose md:text-lg md:leading-loose">{about.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
-              <ol className="space-y-6">
-                {about.reasons.map((r, i) => <li key={r.title} className={`reveal cursor-card flex gap-5 p-7 ${reasonStyles[i]}`}><span aria-hidden="true" className="font-display text-3xl font-medium">0{i + 1}</span><div><h3 className="font-display text-2xl font-extrabold">{r.title}</h3><p className="mt-1">{r.text}</p></div></li>)}
+            <div className="grid gap-10 md:grid-cols-2">
+              <div className="space-y-5 text-base leading-relaxed">{about.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
+              <ol className="space-y-5">
+                {about.reasons.map((r, i) => <li key={r.title} className={`reveal cursor-card flex gap-4 p-6 ${reasonStyles[i]}`}><span aria-hidden="true" className="font-display text-2xl font-medium">0{i + 1}</span><div><h3 className="font-display text-xl font-extrabold">{r.title}</h3><p className="mt-1">{r.text}</p></div></li>)}
               </ol>
             </div>
           </CursorField>
         </Section>
 
         <Section id="services" number="02" label="Services" title="What you walk away with" tone="ink">
-          <ul className="grid gap-6 md:grid-cols-6">
+          <ul className="grid gap-5 md:grid-cols-6">
             {services.map((s, i) => (
-              <li key={s.title} className={`reveal lift flex flex-col p-8 ${serviceStyles[i]} ${i < 3 ? "md:col-span-2" : "md:col-span-3"}`}>
-                <span aria-hidden="true" className="mb-8 font-display text-5xl font-extrabold">0{i + 1}</span>
-                <h3 className="font-display text-2xl font-extrabold leading-tight">{s.title}</h3>
+              <li key={s.title} className={`reveal lift flex flex-col p-7 ${serviceStyles[i]} ${i < 3 ? "md:col-span-2" : "md:col-span-3"}`}>
+                <span aria-hidden="true" className="mb-6 font-display text-4xl font-extrabold">0{i + 1}</span>
+                <h3 className="font-display text-xl font-extrabold leading-tight">{s.title}</h3>
                 <p className="mb-6 mt-3">{s.text}</p>
                 <ServiceDeliverables id={`service-${i}`} items={s.items} />
               </li>
@@ -164,11 +164,11 @@ export default function Home() {
           </ul>
           <CursorField>
             <h3 className="mb-3 mt-20 font-display text-3xl font-extrabold">How We Work</h3>
-            <p className="mb-6 max-w-3xl text-base leading-relaxed text-paper/80 md:text-lg">{sectionDescriptions.howWeWork}</p>
+            <p className="mb-6 max-w-3xl text-base leading-relaxed text-paper/80">{sectionDescriptions.howWeWork}</p>
             <ol className="workflow-steps grid gap-6 md:grid-cols-2 lg:grid-cols-4">{steps.map((s, i) => (
-              <li key={s.title} className="workflow-step glass cursor-card p-7">
+              <li key={s.title} className="workflow-step glass cursor-card p-6">
                 <span aria-hidden="true" className="workflow-step-number grid size-10 place-items-center rounded-full border border-orange/50 bg-ink font-display text-sm font-extrabold text-orange lg:mx-auto">0{i + 1}</span>
-                <h4 className="mt-5 font-display text-xl font-bold leading-snug">{s.title}</h4>
+                <h4 className="mt-4 font-display text-lg font-bold leading-snug">{s.title}</h4>
                 <p className="mt-3 leading-relaxed text-paper/85">{s.text}</p>
               </li>
             ))}</ol>
@@ -180,13 +180,13 @@ export default function Home() {
         </Section>
 
         <Section id="tools" number="04" label="Tools" title="What I work with" description={sectionDescriptions.tools} tone="amber">
-          <div className="grid gap-8 xl:grid-cols-3">
+          <div className="grid gap-6 xl:grid-cols-3">
             {[...tools, { group: "AI & Workflow", items: aiAutomationTools }].map((group) => (
-              <div key={group.group} className="flex h-full flex-col rounded-[2rem] bg-white/65 p-7 shadow-lg shadow-ink/5">
-                <h3 className="mb-5 text-lg font-bold">{group.group}</h3>
+              <div key={group.group} className="flex h-full flex-col rounded-[2rem] bg-white/65 p-6 shadow-lg shadow-ink/5">
+                <h3 className="mb-4 text-base font-bold">{group.group}</h3>
                 <ul className="flex flex-wrap gap-4">
                   {group.items.map((item) => (
-                    <li key={item.name} className="tool-pill pill-dark flex items-center gap-3 rounded-full py-2 pl-2 pr-6 text-lg font-semibold">
+                    <li key={item.name} className="tool-pill pill-dark flex items-center gap-3 rounded-full py-1.5 pl-1.5 pr-5 text-base font-semibold">
                       <span aria-hidden="true" className="tool-icon-shell"><BrandIcon name={item.icon} /></span>{item.name}
                     </li>
                   ))}
@@ -222,8 +222,8 @@ export default function Home() {
           </Timeline>
 
           <h3 className="mb-3 mt-12 font-display text-2xl font-extrabold">Volunteer Work</h3>
-          <p className="mb-6 max-w-3xl text-base leading-relaxed text-paper/80 md:text-lg">{sectionDescriptions.volunteerWork}</p>
-          <ul className="grid gap-6 md:grid-cols-2">
+          <p className="mb-6 max-w-3xl text-base leading-relaxed text-paper/80">{sectionDescriptions.volunteerWork}</p>
+          <ul className="grid gap-5 md:grid-cols-2">
             {volunteerWork.map((e) => (
               <ResumeEntryCard
                 key={e.role + e.org}
@@ -240,8 +240,8 @@ export default function Home() {
           </ul>
 
           <h3 className="mb-3 mt-16 font-display text-3xl font-extrabold">Education</h3>
-          <p className="mb-6 max-w-3xl text-base leading-relaxed text-paper/80 md:text-lg">{sectionDescriptions.education}</p>
-          <ul className="grid gap-6 md:grid-cols-2">
+          <p className="mb-6 max-w-3xl text-base leading-relaxed text-paper/80">{sectionDescriptions.education}</p>
+          <ul className="grid gap-5 md:grid-cols-2">
             {education.map((e) => (
               <ResumeEntryCard
                 key={e.program}
@@ -259,10 +259,10 @@ export default function Home() {
         </Section>
 
         <Section id="testimonials" number="06" label="Testimonials" title="Kind words from clients" description={sectionDescriptions.testimonials}>
-          <ul className="grid gap-7 md:grid-cols-3">{testimonials.map((t, i) => (
+          <ul className="grid gap-6 md:grid-cols-3">{testimonials.map((t, i) => (
             <li key={i} className="quote-item">
-              <div className={`quote-card p-8 ${i === 1 ? "card-amber" : "soft-card"}`}>
-              <figure><span aria-hidden="true" className="font-display text-7xl font-extrabold leading-none text-blue">“</span><blockquote className="font-display text-xl font-extrabold">{t.quote}</blockquote><figcaption className="mt-6 flex items-center gap-3 border-t border-ink/15 pt-4"><span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-full bg-blue/10 text-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="size-6"><circle cx="12" cy="8" r="3.25" /><path strokeLinecap="round" strokeLinejoin="round" d="M5.5 20a6.5 6.5 0 0 1 13 0" /></svg></span><span><span className="font-bold">{t.name}</span><br />{t.context}</span></figcaption></figure>
+              <div className={`quote-card p-7 ${i === 1 ? "card-amber" : "soft-card"}`}>
+              <figure><span aria-hidden="true" className="font-display text-6xl font-extrabold leading-none text-blue">“</span><blockquote className="font-display text-lg font-extrabold">{t.quote}</blockquote><figcaption className="mt-5 flex items-center gap-3 border-t border-ink/15 pt-4"><span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-blue/10 text-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="size-5"><circle cx="12" cy="8" r="3.25" /><path strokeLinecap="round" strokeLinejoin="round" d="M5.5 20a6.5 6.5 0 0 1 13 0" /></svg></span><span><span className="font-bold">{t.name}</span><br />{t.context}</span></figcaption></figure>
               </div>
             </li>
           ))}</ul>
@@ -302,7 +302,7 @@ export default function Home() {
             </>
           }
         >
-          <a href={mailto} className="break-all font-display text-2xl font-extrabold text-orange underline underline-offset-8 sm:text-3xl">{links.email}</a>
+          <a href={mailto} className="break-all font-display text-xl font-extrabold text-orange underline underline-offset-8 sm:text-2xl">{links.email}</a>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a href={`mailto:${links.email}`} className="btn btn-blue lift">Email me</a>
             <CopyEmail email={links.email} />
@@ -320,7 +320,7 @@ export default function Home() {
           </ul>
         </Section>
       </main>
-      <footer className="px-5 pt-8 text-center text-sm text-ink/80">© {new Date().getFullYear()} {profile.name} · {profile.location} ({profile.timezone})</footer>
+      <footer className="px-6 pt-8 text-center text-sm text-ink/80">© {new Date().getFullYear()} {profile.name} · {profile.location} ({profile.timezone})</footer>
     </>
   );
 }

@@ -14,18 +14,18 @@ export default function Section({ id, number, label, title, description, tone = 
   const descriptionColor = tone === "ink" || tone === "blue" ? "text-paper/80" : "text-ink/75";
   const sectionHeader = (
     <>
-      <p className={`mb-6 inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold uppercase tracking-[0.18em] ${t.tag}`}>
+      <p className={`mb-5 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] ${t.tag}`}>
         <span>{number}</span><span aria-hidden="true">·</span><span>{label}</span>
       </p>
-      <h2 id={`${id}-title`} className={`${description ? "mb-4" : "mb-14"} max-w-3xl font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl md:text-6xl`}>{title}</h2>
-      {description && <p className={`${headerInMain ? "mb-8" : "mb-14"} max-w-3xl text-base leading-relaxed md:text-lg ${descriptionColor}`}>{description}</p>}
+      <h2 id={`${id}-title`} className={`${description ? "mb-4" : "mb-14"} max-w-3xl font-display text-3xl font-semibold leading-[1.1] tracking-tight sm:text-4xl md:text-5xl`}>{title}</h2>
+      {description && <p className={`${headerInMain ? "mb-8" : "mb-14"} max-w-3xl text-base leading-relaxed ${descriptionColor}`}>{description}</p>}
     </>
   );
 
   return (
     <section id={id} aria-labelledby={`${id}-title`} className={`relative isolate ${t.section}`}>
       <Aura />
-      <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 md:py-32">
+      <div className="mx-auto max-w-5xl px-6 py-28 sm:px-10 lg:px-12 md:py-36">
         {aside && headerInMain ? (
           <div className="section-aside-layout">
             <div className="section-aside-main">{sectionHeader}{children}</div>
