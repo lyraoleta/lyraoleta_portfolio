@@ -173,10 +173,10 @@ export default function Home() {
               <SectionHeading level="h3" title={sectionHeadings.howWeWork.title} description={sectionDescriptions.howWeWork} tone="ink" />
             </div>
             <ol className="workflow-steps grid gap-6 md:grid-cols-2 lg:grid-cols-4">{steps.map((s, i) => (
-              <li key={s.title} className="workflow-step glass p-6">
+              <li key={s.title} className="workflow-step glass p-5">
                 <span aria-hidden="true" className="workflow-step-number grid size-10 place-items-center rounded-full border border-orange/50 bg-ink font-display text-sm font-extrabold text-orange lg:mx-auto">0{i + 1}</span>
-                <h4 className="mt-4 font-display text-lg font-bold leading-snug">{s.title}</h4>
-                <p className="mt-3 leading-relaxed text-paper/85">{s.text}</p>
+                <h4 className="mt-4 font-display text-base font-bold leading-snug">{s.title}</h4>
+                <p className="mt-3 text-[13px] leading-relaxed text-paper/85">{s.text}</p>
               </li>
             ))}</ol>
           </CursorField>
