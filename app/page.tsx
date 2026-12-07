@@ -328,7 +328,7 @@ export default function Home() {
       </main>
       <footer className="px-6 pt-10 text-sm text-paper/65">
         <div className="mx-auto max-w-5xl">
-          <p data-spotlight="" className="footer-name text-center font-display font-extrabold uppercase leading-[0.82] tracking-[-0.09em]">
+          <p data-spotlight="" className="footer-name whitespace-nowrap text-center font-display font-extrabold uppercase leading-[0.82] tracking-[-0.09em]">
             {profile.name}
           </p>
           <div className="mt-8 flex flex-col gap-3 border-t border-paper/15 pt-5 text-[0.625rem] font-semibold uppercase tracking-[0.12em] sm:flex-row sm:items-start sm:justify-between">
