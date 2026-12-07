@@ -39,9 +39,11 @@ html[data-motion="paused"] .interactive-card:is(:hover, :focus-visible, :focus-w
 .resume-detail-card-present { position: relative; overflow: hidden; }
 .resume-detail-card-present::before { position: absolute; top: 0; right: 0; left: 0; height: 3px; border-radius: 2rem 2rem 0 0; background: linear-gradient(90deg, #1d4ed8, #ffb800); content: ""; opacity: 0.8; }
 .workflow-steps { position: relative; }
-.workflow-step-number { position: relative; z-index: 3; }
+.workflow-step { position: relative; }
+.workflow-step::before { display: none; }
+.workflow-step-number { position: relative; z-index: 2; }
 @media (min-width: 1024px) {
-  .workflow-steps::before { position: absolute; z-index: 2; top: 3rem; right: calc((100% - 4.5rem) / 8); left: calc((100% - 4.5rem) / 8); height: 1px; background: linear-gradient(90deg, rgb(255 184 0 / 24%), rgb(245 244 240 / 20%), rgb(255 184 0 / 24%)); content: ""; pointer-events: none; }
+  .workflow-step::before { position: absolute; z-index: 1; top: calc(1.5rem + 1.25rem); left: calc(-0.75rem - 1px); display: block; width: calc(100% + 1.5rem + 2px); height: 1px; translate: 0 -50%; background: linear-gradient(90deg, rgb(255 184 0 / 24%), rgb(245 244 240 / 20%), rgb(255 184 0 / 24%)); content: ""; pointer-events: none; }
 }
 .pill-dark { color: var(--color-paper); background: linear-gradient(120deg, #111317, #2a3145); }
 .pill-amber { color: var(--color-ink); background: linear-gradient(120deg, #ffb800, #ffdc7d); }
