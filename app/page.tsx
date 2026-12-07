@@ -133,17 +133,18 @@ export default function Home() {
               <p aria-hidden="true" className="float absolute -bottom-4 -left-3 rounded-full bg-paper px-5 py-2 font-display text-sm font-semibold text-ink shadow-xl">Brand + Visual + VA</p>
             </div>
           </div>
-          <div className="capability-marquee mx-auto max-w-5xl overflow-x-hidden px-6 pb-10">
-            <div className="capability-marquee-track">
-              <ul aria-label="Focus areas" className="capability-marquee-list">
-                {capabilities.map((capability) => <li key={capability} className="capability-marquee-item"><span className="pill-amber rounded-full px-4 py-1.5 text-xs font-bold whitespace-nowrap">{capability}</span></li>)}
-              </ul>
-              <ul aria-hidden="true" className="capability-marquee-list">
-                {capabilities.map((capability) => <li key={capability} className="capability-marquee-item"><span className="pill-amber rounded-full px-4 py-1.5 text-xs font-bold whitespace-nowrap">{capability}</span></li>)}
-              </ul>
-            </div>
-          </div>
         </section>
+
+        <div className="capability-marquee w-full overflow-x-hidden border-y border-paper/10 py-4 sm:py-5">
+          <div className="capability-marquee-track">
+            <ul aria-label="Focus areas" className="capability-marquee-list">
+              {capabilities.map((capability) => <li key={capability} className="capability-marquee-item"><span className="pill-amber rounded-full px-5 py-2 text-sm font-bold whitespace-nowrap">{capability}</span></li>)}
+            </ul>
+            <ul aria-hidden="true" className="capability-marquee-list">
+              {capabilities.map((capability) => <li key={capability} className="capability-marquee-item"><span className="pill-amber rounded-full px-5 py-2 text-sm font-bold whitespace-nowrap">{capability}</span></li>)}
+            </ul>
+          </div>
+        </div>
 
         <Section id="about" number="01" label="About me" title={about.title}>
           <CursorField>

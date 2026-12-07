@@ -43,13 +43,13 @@ html[data-motion="paused"] .interactive-card:is(:hover, :focus-visible, :focus-w
 .pill-dark { color: var(--color-paper); background: linear-gradient(120deg, #111317, #2a3145); }
 .pill-amber { color: var(--color-ink); background: linear-gradient(120deg, #ffb800, #ffdc7d); }
 .capability-marquee { position: relative; }
-.capability-marquee::before, .capability-marquee::after { position: absolute; z-index: 1; top: 0; bottom: 0; width: clamp(2rem, 8vw, 5rem); content: ""; pointer-events: none; }
+.capability-marquee::before, .capability-marquee::after { position: absolute; z-index: 1; top: 0; bottom: 0; width: clamp(2.5rem, 8vw, 5rem); content: ""; pointer-events: none; }
 .capability-marquee::before { left: 0; background: linear-gradient(90deg, #111317, transparent); }
 .capability-marquee::after { right: 0; background: linear-gradient(270deg, #111317, transparent); }
 .capability-marquee-track { display: flex; width: max-content; will-change: transform; }
 .capability-marquee-list { display: flex; flex: 0 0 auto; align-items: center; }
-.capability-marquee-item { display: flex; flex: 0 0 auto; align-items: center; gap: 0.75rem; }
-.capability-marquee-item::after { margin-right: 0.75rem; color: var(--color-orange); content: "✦"; font-size: 0.75rem; }
+.capability-marquee-item { display: flex; flex: 0 0 auto; align-items: center; gap: 1rem; }
+.capability-marquee-item::after { margin-right: 1rem; color: var(--color-orange); content: "✦"; font-size: 0.875rem; }
 .capability-marquee-item:nth-child(even)::after { color: var(--color-blue); content: "◆"; }
 @media (prefers-reduced-motion: no-preference) {
   .capability-marquee-track { animation: capability-marquee-scroll 34s linear infinite; }
