@@ -35,7 +35,7 @@ html[data-motion="paused"] .interactive-card { transition: none; }
 html[data-motion="paused"] .interactive-card:is(:hover, :focus-visible, :focus-within) { translate: none; }
 .resume-detail-card { border: 1px solid rgb(245 244 240 / 12%); border-radius: 2rem; background: linear-gradient(145deg, #111317, #1a1f2d); color: var(--color-paper); box-shadow: 0 20px 48px rgb(17 19 23 / 24%); }
 .resume-detail-card-present { position: relative; overflow: hidden; }
-.resume-detail-card-present::before { position: absolute; top: 0; right: 0; left: 0; height: 3px; border-radius: 2rem 2rem 0 0; background: linear-gradient(90deg, #f87171, #fbbf24, #34d399, #60a5fa, #c084fc); content: ""; opacity: 0.65; }
+.resume-detail-card-present::before { position: absolute; top: 0; right: 0; left: 0; height: 3px; border-radius: 2rem 2rem 0 0; background: linear-gradient(90deg, #1d4ed8, #ffb800); content: ""; opacity: 0.8; }
 .workflow-steps { position: relative; }
 .workflow-step-number { position: relative; z-index: 3; }
 @media (min-width: 1024px) {
