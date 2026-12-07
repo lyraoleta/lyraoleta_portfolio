@@ -3,15 +3,13 @@ import Aura from "@/components/Aura";
 const tones = {
   paper: { section: "tone-paper", tag: "pill-dark" },
   ink: { section: "panel tone-ink on-dark", tag: "pill-amber" },
-  blue: { section: "panel tone-blue on-dark", tag: "pill-amber" },
-  amber: { section: "panel tone-amber on-amber", tag: "pill-dark" },
 };
 
 export default function Section({ id, number, label, title, description, tone = "paper", aside, headerInMain = false, children }: {
   id: string; number: string; label: string; title: string; description?: string; tone?: keyof typeof tones; aside?: React.ReactNode; headerInMain?: boolean; children: React.ReactNode;
 }) {
   const t = tones[tone];
-  const descriptionColor = tone === "ink" || tone === "blue" ? "text-paper/80" : "text-ink/75";
+  const descriptionColor = tone === "ink" ? "text-paper/80" : "text-ink/75";
   const sectionHeader = (
     <>
       <p className={`mb-5 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] ${t.tag}`}>
@@ -23,7 +21,7 @@ export default function Section({ id, number, label, title, description, tone = 
   );
 
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`relative isolate ${t.section}`}>
+    <section id={id} aria-labelledby={`${id}-title`} className={`relative isolate scroll-mt-28 ${t.section}`}>
       <Aura />
       <div className="mx-auto max-w-5xl px-6 py-28 sm:px-10 lg:px-12 md:py-36">
         {aside && headerInMain ? (

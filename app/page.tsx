@@ -109,7 +109,7 @@ export default function Home() {
       <MotionToggle />
 
       <main id="main">
-        <section id="top" aria-labelledby="hero-title" className="panel tone-ink on-dark relative isolate">
+        <section id="top" aria-labelledby="hero-title" className="panel tone-ink on-dark relative isolate scroll-mt-28">
           <HeroBackdrop />
           <div className="mx-auto grid max-w-5xl items-center gap-12 px-6 py-16 sm:px-10 lg:px-12 md:grid-cols-[1.2fr_1fr] md:py-24">
             <div className="enter">
@@ -179,10 +179,10 @@ export default function Home() {
           <WorkShowcase projects={projects} />
         </Section>
 
-        <Section id="tools" number="04" label="Tools" title="What I work with" description={sectionDescriptions.tools} tone="amber">
+        <Section id="tools" number="04" label="Tools" title="What I work with" description={sectionDescriptions.tools} tone="ink">
           <div className="grid gap-6 xl:grid-cols-3">
             {[...tools, { group: "AI & Workflow", items: aiAutomationTools }].map((group) => (
-              <div key={group.group} className="flex h-full flex-col rounded-[2rem] bg-white/65 p-6 shadow-lg shadow-ink/5">
+              <div key={group.group} className="flex h-full flex-col rounded-[1.75rem] bg-paper/95 p-6 text-ink shadow-lg shadow-ink/10">
                 <h3 className="mb-4 text-base font-bold">{group.group}</h3>
                 <ul className="flex flex-wrap gap-4">
                   {group.items.map((item) => (
@@ -268,7 +268,7 @@ export default function Home() {
           ))}</ul>
         </Section>
 
-        <Section id="faq" number="07" label="FAQ" title="Questions clients usually ask" description={sectionDescriptions.faq} tone="blue">
+        <Section id="faq" number="07" label="FAQ" title="Questions clients usually ask" description={sectionDescriptions.faq} tone="ink">
           <FaqAccordion faqs={faqs} />
         </Section>
 

@@ -4,7 +4,10 @@ import { useEffect, useRef, useState } from "react";
 export default function NavLinks({ items }: { items: { label: string; href: string }[] }) {
   const [active, setActive] = useState("");
   const [pill, setPill] = useState({ x: 0, width: 0 });
+  const [menuOpen, setMenuOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const lockUntil = useRef(0);
 
   useEffect(() => {
@@ -61,6 +64,28 @@ export default function NavLinks({ items }: { items: { label: string; href: stri
   }, [items]);
 
   useEffect(() => {
+    if (!menuOpen) return;
+
+    function closeOnOutside(event: PointerEvent) {
+      if (event.target instanceof Node && !menuRef.current?.contains(event.target)) setMenuOpen(false);
+    }
+
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    }
+
+    document.addEventListener("pointerdown", closeOnOutside);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutside);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [menuOpen]);
+
+  useEffect(() => {
     const nav = navRef.current;
     if (!nav) return;
     function place() {
@@ -77,14 +102,29 @@ export default function NavLinks({ items }: { items: { label: string; href: stri
     observer.observe(nav);
     document.fonts?.ready.then(place);
     return () => observer.disconnect();
-  }, [active]);
+  }, [active, menuOpen]);
 
   return (
-    <nav ref={navRef} aria-label="Main" className="nav-links">
-      <span aria-hidden="true" className="nav-pill" style={{ transform: `translateX(${pill.x}px)`, width: pill.width, opacity: pill.width ? 1 : 0 }} />
-      {items.map((n) => (
-        <a key={n.href} href={n.href} aria-current={active === n.href ? "location" : undefined} className="nav-link">{n.label}</a>
-      ))}
-    </nav>
+    <div ref={menuRef} className="nav-container">
+      <button
+        ref={menuButtonRef}
+        type="button"
+        className="nav-menu-button"
+        aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={menuOpen}
+        aria-controls="primary-navigation"
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="size-5">
+          {menuOpen ? <path d="m6 6 12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+        </svg>
+      </button>
+      <nav id="primary-navigation" ref={navRef} aria-label="Main" className="nav-links" data-open={menuOpen}>
+        <span aria-hidden="true" className="nav-pill" style={{ transform: `translateX(${pill.x}px)`, width: pill.width, opacity: pill.width ? 1 : 0 }} />
+        {items.map((n) => (
+          <a key={n.href} href={n.href} aria-current={active === n.href ? "location" : undefined} className="nav-link" onClick={() => setMenuOpen(false)}>{n.label}</a>
+        ))}
+      </nav>
+    </div>
   );
 }
