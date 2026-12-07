@@ -7,14 +7,14 @@ import MotionToggle from "@/components/MotionToggle";
 import CopyEmail from "@/components/CopyEmail";
 import CopyInquiryTemplate from "@/components/CopyInquiryTemplate";
 import ScrollAtmosphere from "@/components/ScrollAtmosphere";
-import Section from "@/components/Section";
+import Section, { SectionHeading } from "@/components/Section";
 import WorkShowcase from "@/components/WorkShowcase";
 import CursorField from "@/components/CursorField";
 import FaqAccordion from "@/components/FaqAccordion";
 import BrandIcon from "@/components/BrandIcon";
 import ChangingHeadline from "@/components/ChangingHeadline";
 import ServiceDeliverables from "@/components/ServiceDeliverables";
-import { about, aiAutomationTools, education, experience, faqs, links, mailto, nav, profile, projects, sectionDescriptions, services, steps, testimonials, tools, volunteerWork } from "@/data/portfolio";
+import { about, aiAutomationTools, education, experience, faqs, links, mailto, nav, profile, projects, sectionDescriptions, sectionHeadings, services, steps, testimonials, tools, volunteerWork } from "@/data/portfolio";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 const serviceStyles = ["card-blue", "card-cream", "card-amber", "card-cream", "card-blue"];
@@ -151,7 +151,7 @@ export default function Home() {
           </CursorField>
         </Section>
 
-        <Section id="services" number="02" label="Services" title="What you walk away with" tone="ink">
+        <Section id="services" number="02" label="Services" title={sectionHeadings.services.title} subtitle={sectionHeadings.services.subtitle} tone="ink">
           <ul className="grid gap-5 md:grid-cols-6">
             {services.map((s, i) => (
               <li key={s.title} className={`reveal lift flex flex-col p-7 ${serviceStyles[i]} ${i < 3 ? "md:col-span-2" : "md:col-span-3"}`}>
@@ -163,8 +163,9 @@ export default function Home() {
             ))}
           </ul>
           <CursorField>
-            <h3 className="mb-3 mt-20 font-display text-3xl font-extrabold">How We Work</h3>
-            <p className="mb-6 max-w-3xl text-base leading-relaxed text-paper/80">{sectionDescriptions.howWeWork}</p>
+            <div className="mt-20">
+              <SectionHeading level="h3" title={sectionHeadings.howWeWork.title} subtitle={sectionHeadings.howWeWork.subtitle} description={sectionDescriptions.howWeWork} tone="ink" />
+            </div>
             <ol className="workflow-steps grid gap-6 md:grid-cols-2 lg:grid-cols-4">{steps.map((s, i) => (
               <li key={s.title} className="workflow-step glass cursor-card p-6">
                 <span aria-hidden="true" className="workflow-step-number grid size-10 place-items-center rounded-full border border-orange/50 bg-ink font-display text-sm font-extrabold text-orange lg:mx-auto">0{i + 1}</span>
@@ -175,11 +176,11 @@ export default function Home() {
           </CursorField>
         </Section>
 
-        <Section id="work" number="03" label="Portfolio" title="A collection of visual work" description={sectionDescriptions.portfolio} tone="ink">
+        <Section id="work" number="03" label="Portfolio" title={sectionHeadings.portfolio.title} subtitle={sectionHeadings.portfolio.subtitle} description={sectionDescriptions.portfolio} tone="ink">
           <WorkShowcase projects={projects} />
         </Section>
 
-        <Section id="tools" number="04" label="Tools" title="What I work with" description={sectionDescriptions.tools} tone="ink">
+        <Section id="tools" number="04" label="Tools" title={sectionHeadings.tools.title} subtitle={sectionHeadings.tools.subtitle} description={sectionDescriptions.tools} tone="ink">
           <div className="grid gap-6 xl:grid-cols-3">
             {[...tools, { group: "AI & Workflow", items: aiAutomationTools }].map((group) => (
               <div key={group.group} className="flex h-full flex-col rounded-[1.75rem] bg-paper/95 p-6 text-ink shadow-lg shadow-ink/10">
@@ -196,7 +197,7 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section id="experience" number="05" label="Experience" title="Work, Organizations, & Training" description={sectionDescriptions.experience} tone="ink">
+        <Section id="experience" number="05" label="Experience" title={sectionHeadings.experience.title} subtitle={sectionHeadings.experience.subtitle} description={sectionDescriptions.experience} tone="ink">
           <Timeline>
           <ol className="space-y-6">
             {experience.map((e) => (
@@ -221,8 +222,9 @@ export default function Home() {
           </ol>
           </Timeline>
 
-          <h3 className="mb-3 mt-12 font-display text-2xl font-extrabold">Volunteer Work</h3>
-          <p className="mb-6 max-w-3xl text-base leading-relaxed text-paper/80">{sectionDescriptions.volunteerWork}</p>
+          <div className="mt-12">
+            <SectionHeading level="h3" title={sectionHeadings.volunteerWork.title} subtitle={sectionHeadings.volunteerWork.subtitle} description={sectionDescriptions.volunteerWork} tone="ink" />
+          </div>
           <ul className="grid gap-5 md:grid-cols-2">
             {volunteerWork.map((e) => (
               <ResumeEntryCard
@@ -239,8 +241,9 @@ export default function Home() {
             ))}
           </ul>
 
-          <h3 className="mb-3 mt-16 font-display text-3xl font-extrabold">Education</h3>
-          <p className="mb-6 max-w-3xl text-base leading-relaxed text-paper/80">{sectionDescriptions.education}</p>
+          <div className="mt-16">
+            <SectionHeading level="h3" title={sectionHeadings.education.title} subtitle={sectionHeadings.education.subtitle} description={sectionDescriptions.education} tone="ink" />
+          </div>
           <ul className="grid gap-5 md:grid-cols-2">
             {education.map((e) => (
               <ResumeEntryCard
@@ -258,7 +261,7 @@ export default function Home() {
           </ul>
         </Section>
 
-        <Section id="testimonials" number="06" label="Testimonials" title="Kind words from clients" description={sectionDescriptions.testimonials}>
+        <Section id="testimonials" number="06" label="Testimonials" title={sectionHeadings.testimonials.title} subtitle={sectionHeadings.testimonials.subtitle} description={sectionDescriptions.testimonials}>
           <ul className="grid gap-6 md:grid-cols-3">{testimonials.map((t, i) => (
             <li key={i} className="quote-item">
               <div className={`quote-card p-7 ${i === 1 ? "card-amber" : "soft-card"}`}>
@@ -268,7 +271,7 @@ export default function Home() {
           ))}</ul>
         </Section>
 
-        <Section id="faq" number="07" label="FAQ" title="Questions clients usually ask" description={sectionDescriptions.faq} tone="ink">
+        <Section id="faq" number="07" label="FAQ" title={sectionHeadings.faq.title} subtitle={sectionHeadings.faq.subtitle} description={sectionDescriptions.faq} tone="ink">
           <FaqAccordion faqs={faqs} />
         </Section>
 
@@ -276,7 +279,8 @@ export default function Home() {
           id="contact"
           number="08"
           label="Contact"
-          title="Let's connect and build your remarkable brand."
+          title={sectionHeadings.contact.title}
+          subtitle={sectionHeadings.contact.subtitle}
           description={sectionDescriptions.contact}
           tone="ink"
           headerInMain
