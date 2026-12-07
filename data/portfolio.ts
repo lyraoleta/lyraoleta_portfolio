@@ -310,13 +310,23 @@ export const education = [
   { title: "Academic Track, STEM", school: "University of Perpetual Help System DALTA", period: "2023 – 2025" },
 ];
 
-// Replace with real quotes (and remove `placeholder`) once you have permission to share them.
-export const testimonials = [1, 2, 3].map(() => ({
-  placeholder: true,
-  quote: "[Placeholder — Client Testimonial]",
-  name: "[Client name]",
-  context: "[Role / project]",
-}));
+export const testimonials = [
+  {
+    quote: "Thanks so much! I'll probably ask for another design tomorrow—I'm still looking for other design ideas.",
+    name: "Matt Flores",
+    context: "Freelance Design Client · Vital Signs & Vibes T-Shirt",
+  },
+  {
+    quote: "Super happy with the design. The execution is so good—clean, creative, and exactly what I was hoping for.",
+    name: "Bff Chum Purom",
+    context: "Freelance Design Client · Marigondon SK Cup 2025 Grand Opening Poster",
+  },
+  {
+    quote: "Lyra has a great eye for design and knows how to translate ideas into visuals that communicate a brand's personality and message. Her work helped shape how RemoteVilla presented itself, making its identity feel more cohesive, professional, and memorable. I highly recommend Lyra to anyone looking for a creative professional who is passionate about her craft and committed to delivering quality work. It was a pleasure working with her!",
+    name: "Jen Pilapil",
+    context: "Chief Executive Officer, RemoteVilla",
+  },
+];
 
 export const faqs = [
   { q: "When are you available?", a: "I'm a full-time IT student with classes most days, so I work in flexible afternoon and asynchronous blocks (GMT+8). Real-time overlap is limited and depends on my class schedule. I typically reply within 24–48 hours, with some extra grace on heavy class days and Sunday resets." },

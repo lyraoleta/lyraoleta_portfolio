@@ -160,10 +160,10 @@ export default function Home() {
           <ul className="grid gap-6 md:grid-cols-2">{education.map((e) => <li key={e.title} className="card-cream p-7"><p className="font-display text-xl font-extrabold">{e.title}</p><p className="mt-1">{e.school}</p><p className="pill-amber mt-3 inline-block rounded-full px-3 py-1 text-sm font-bold">{e.period}</p></li>)}</ul>
         </Section>
 
-        <Section id="testimonials" number="06" label="Testimonials" title="Kind words, coming soon">
+        <Section id="testimonials" number="06" label="Testimonials" title="Kind words from clients">
           <ul className="grid gap-7 md:grid-cols-3">{testimonials.map((t, i) => (
             <li key={i} className="quote-item">
-              <div className={`quote-card p-8 ${i === 1 ? "card-amber" : "soft-card"} ${t.placeholder ? "!border-2 !border-dashed !border-ink/25" : ""}`}>
+              <div className={`quote-card p-8 ${i === 1 ? "card-amber" : "soft-card"}`}>
               <figure><span aria-hidden="true" className="font-display text-7xl font-extrabold leading-none text-blue">“</span><blockquote className="font-display text-xl font-extrabold">{t.quote}</blockquote><figcaption className="mt-6 border-t border-ink/15 pt-4">{t.name}<br />{t.context}</figcaption></figure>
               </div>
             </li>
