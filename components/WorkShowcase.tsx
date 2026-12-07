@@ -41,11 +41,6 @@ export default function WorkShowcase({ projects }: { projects: Project[] }) {
 
   return (
     <div className="work-showcase">
-      <div className="work-intro">
-        <p>Selected projects across information design, print, social campaigns and visual identity.</p>
-        <p>Browse a category to find the kind of work you need.</p>
-      </div>
-
       <div className="work-filters" role="group" aria-label="Filter work by category">
         {filterCategories.map((category) => {
           const count = category === "All"
