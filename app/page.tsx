@@ -39,11 +39,13 @@ function ResumeEntryCard({
   const Heading = headingLevel;
 
   return (
-    <li className={`resume-detail-card flex flex-col p-7 md:p-10 ${animated ? "reveal" : ""}`}>
-      <p className="pill-amber inline-block w-fit rounded-full px-3 py-1 text-sm font-bold">{period}</p>
-      <Heading className="mt-4 font-display text-2xl font-extrabold leading-snug text-ink">{title}</Heading>
-      <p className="mt-1 font-semibold text-ink">{organization}</p>
-      <div className="mt-4 space-y-3 text-ink/85">{subLabel}{children}</div>
+    <li className={`resume-detail-card grid gap-5 p-6 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8 md:p-8 ${animated ? "reveal" : ""}`}>
+      <p className="font-semibold text-orange md:pt-1">{period}</p>
+      <div>
+        <Heading className="font-display text-2xl font-extrabold leading-snug text-paper">{title}</Heading>
+        <p className="mt-1 font-semibold text-paper/75">{organization}</p>
+        <div className="mt-4 space-y-3 text-paper/85">{subLabel}{children}</div>
+      </div>
     </li>
   );
 }
@@ -186,14 +188,14 @@ export default function Home() {
                 headingLevel="h3"
                 subLabel={
                   <>
-                    {e.tag && <p className="font-semibold text-blue">{e.tag}</p>}
-                    {e.period.endsWith("Present") && <p className="font-semibold text-blue">Present</p>}
+                    {e.tag && <p className="font-semibold text-orange">{e.tag}</p>}
+                    {e.period.endsWith("Present") && <p className="font-semibold text-orange">Present</p>}
                   </>
                 }
                 animated
               >
                 <ul className="list-disc space-y-2 pl-5 marker:text-orange">{e.points.map((point) => <li key={point}>{point}</li>)}</ul>
-                {e.link && <a href={e.link.href} {...ext} className="inline-block font-bold text-blue underline underline-offset-4">{e.link.label} ↗</a>}
+                {e.link && <a href={e.link.href} {...ext} className="inline-block font-bold text-orange underline underline-offset-4">{e.link.label} ↗</a>}
               </ResumeEntryCard>
             ))}
           </ol>
@@ -225,8 +227,8 @@ export default function Home() {
                 organization={e.institution}
                 headingLevel="h4"
               >
-                <p><span className="font-semibold text-blue">Activities:</span> {e.activities}</p>
-                <p><span className="font-semibold text-blue">Focus:</span> {e.focus}</p>
+                <p><span className="font-semibold text-orange">Activities:</span> {e.activities}</p>
+                <p><span className="font-semibold text-orange">Focus:</span> {e.focus}</p>
               </ResumeEntryCard>
             ))}
           </ul>
