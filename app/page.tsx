@@ -151,8 +151,8 @@ export default function Home() {
             ))}
           </ul>
           <CursorField>
-            <h3 className="mb-2 mt-20 font-display text-3xl font-extrabold">How We Work</h3>
-            <p className="mb-6 max-w-3xl text-base leading-relaxed text-paper/80">{sectionDescriptions.howWeWork}</p>
+            <h3 className="mb-3 mt-20 font-display text-3xl font-extrabold">How We Work</h3>
+            <p className="mb-6 max-w-3xl text-base leading-relaxed text-paper/80 md:text-lg">{sectionDescriptions.howWeWork}</p>
             <ol className="grid gap-8 md:grid-cols-3">{steps.map((s, i) => (
               <li key={s.title} className="glass cursor-card p-7"><span className="font-display text-5xl font-extrabold text-orange">0{i + 1}</span><h4 className="mt-3 text-xl font-bold">{s.title}</h4><p className="mt-2 text-paper/85">{s.text}</p></li>
             ))}</ol>
@@ -205,8 +205,8 @@ export default function Home() {
           </ol>
           </Timeline>
 
-          <h3 className="mb-2 mt-12 font-display text-2xl font-extrabold">Volunteer Work</h3>
-          <p className="mb-4 max-w-3xl text-base leading-relaxed text-paper/80">{sectionDescriptions.volunteerWork}</p>
+          <h3 className="mb-3 mt-12 font-display text-2xl font-extrabold">Volunteer Work</h3>
+          <p className="mb-6 max-w-3xl text-base leading-relaxed text-paper/80 md:text-lg">{sectionDescriptions.volunteerWork}</p>
           <ul className="grid gap-6 md:grid-cols-2">
             {volunteerWork.map((e) => (
               <ResumeEntryCard
@@ -223,8 +223,8 @@ export default function Home() {
             ))}
           </ul>
 
-          <h3 className="mb-2 mt-16 font-display text-3xl font-extrabold">Education</h3>
-          <p className="mb-4 max-w-3xl text-base leading-relaxed text-paper/80">{sectionDescriptions.education}</p>
+          <h3 className="mb-3 mt-16 font-display text-3xl font-extrabold">Education</h3>
+          <p className="mb-6 max-w-3xl text-base leading-relaxed text-paper/80 md:text-lg">{sectionDescriptions.education}</p>
           <ul className="grid gap-6 md:grid-cols-2">
             {education.map((e) => (
               <ResumeEntryCard
