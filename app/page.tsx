@@ -26,6 +26,7 @@ function ResumeEntryCard({
   datePlacement = "side",
   subLabel,
   animated = false,
+  interactive = false,
   children,
 }: {
   period: string;
@@ -35,13 +36,14 @@ function ResumeEntryCard({
   datePlacement?: "side" | "top";
   subLabel?: ReactNode;
   animated?: boolean;
+  interactive?: boolean;
   children: ReactNode;
 }) {
   const Heading = headingLevel;
   const isPresent = /present/i.test(period);
 
   return (
-    <li className={`resume-detail-card interactive-card grid gap-5 p-5 md:p-7 ${datePlacement === "side" ? "md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8" : ""} ${isPresent ? "resume-detail-card-present" : ""} ${animated ? "reveal" : ""}`}>
+    <li className={`resume-detail-card interactive-card ${interactive ? "" : "no-hover-lift"} grid gap-5 p-5 md:p-7 ${datePlacement === "side" ? "md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8" : ""} ${isPresent ? "resume-detail-card-present" : ""} ${animated ? "reveal" : ""}`}>
       <p className="inline-flex w-fit shrink-0 self-start items-center rounded-full bg-[#ffb800] px-3 py-1 text-xs font-semibold leading-none whitespace-nowrap text-[#111317]">{period}</p>
       <div>
         <Heading className="font-display text-2xl font-extrabold leading-snug text-paper">{title}</Heading>
@@ -151,7 +153,7 @@ export default function Home() {
             <div className="grid gap-10 md:grid-cols-2">
               <div className="space-y-5 text-base leading-relaxed">{about.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
               <ol className="space-y-5">
-                {about.reasons.map((r, i) => <li key={r.title} className="glass interactive-card reveal flex gap-4 p-6"><span aria-hidden="true" className="font-display text-2xl font-medium">0{i + 1}</span><div><h3 className="font-display text-xl font-extrabold">{r.title}</h3><p className="mt-1">{r.text}</p></div></li>)}
+                {about.reasons.map((r, i) => <li key={r.title} className="glass interactive-card no-hover-lift reveal flex gap-4 p-6"><span aria-hidden="true" className="font-display text-2xl font-medium">0{i + 1}</span><div><h3 className="font-display text-xl font-extrabold">{r.title}</h3><p className="mt-1">{r.text}</p></div></li>)}
               </ol>
             </div>
           </CursorField>
@@ -173,7 +175,7 @@ export default function Home() {
               <SectionHeading level="h3" title={sectionHeadings.howWeWork.title} description={sectionDescriptions.howWeWork} tone="ink" />
             </div>
             <ol className="workflow-steps grid gap-6 md:grid-cols-2 lg:grid-cols-4">{steps.map((s, i) => (
-              <li key={s.title} className="workflow-step glass interactive-card p-6">
+              <li key={s.title} className="workflow-step glass interactive-card no-hover-lift p-6">
                 <span aria-hidden="true" className="workflow-step-number grid size-10 place-items-center rounded-full border border-orange/50 bg-ink font-display text-sm font-extrabold text-orange lg:mx-auto">0{i + 1}</span>
                 <h4 className="mt-4 font-display text-lg font-bold leading-snug">{s.title}</h4>
                 <p className="mt-3 leading-relaxed text-paper/85">{s.text}</p>
@@ -189,7 +191,7 @@ export default function Home() {
         <Section id="tools" number="04" label="Tools" title={sectionHeadings.tools.title} description={sectionDescriptions.tools} tone="ink">
           <div className="grid gap-6 xl:grid-cols-3">
             {[...tools, { group: "AI & Workflow", items: aiAutomationTools }].map((group) => (
-              <div key={group.group} className="glass interactive-card flex h-full flex-col rounded-[1.75rem] p-6">
+              <div key={group.group} className="glass interactive-card no-hover-lift flex h-full flex-col rounded-[1.75rem] p-6">
                 <h3 className="mb-4 text-base font-bold">{group.group}</h3>
                 <ul className="flex flex-wrap gap-4">
                   {group.items.map((item) => (
@@ -213,6 +215,7 @@ export default function Home() {
                 title={e.role}
                 organization={e.org}
                 headingLevel="h3"
+                interactive={Boolean(e.link)}
                 subLabel={
                   <>
                     {e.tag && <p className="font-semibold text-orange">{e.tag}</p>}
@@ -270,7 +273,7 @@ export default function Home() {
         <Section id="testimonials" number="06" label="Testimonials" title={sectionHeadings.testimonials.title} description={sectionDescriptions.testimonials}>
           <ul className="grid gap-6 md:grid-cols-3">{testimonials.map((t, i) => (
             <li key={i} className="quote-item">
-              <div className="glass interactive-card quote-card p-7">
+              <div className="glass interactive-card no-hover-lift quote-card p-7">
               <figure><span aria-hidden="true" className="font-display text-6xl font-extrabold leading-none text-blue">“</span><blockquote className="font-display text-lg font-extrabold">{t.quote}</blockquote><figcaption className="mt-5 flex items-center gap-3 border-t border-paper/15 pt-4"><span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-blue/10 text-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="size-5"><circle cx="12" cy="8" r="3.25" /><path strokeLinecap="round" strokeLinejoin="round" d="M5.5 20a6.5 6.5 0 0 1 13 0" /></svg></span><span><span className="font-bold">{t.name}</span><br />{t.context}</span></figcaption></figure>
               </div>
             </li>

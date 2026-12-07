@@ -30,6 +30,7 @@ button:not(.work-card):hover:not(:disabled) { filter: brightness(1.06); }
 .glass { border: 1px solid rgb(245 244 240 / 14%); border-radius: 2rem; background: linear-gradient(150deg, rgb(245 244 240 / 9%), rgb(245 244 240 / 3%)); box-shadow: 0 24px 60px rgb(0 0 0 / 22%); }
 .interactive-card { border-color: rgb(245 244 240 / 14%); transition: border-color 220ms ease, box-shadow 220ms ease, translate 220ms ease, background-color 220ms ease; }
 .interactive-card:is(:hover, :focus-visible, :focus-within) { border-color: rgb(255 184 0 / 80%); box-shadow: 0 0 0 2px rgb(255 184 0 / 18%), 0 18px 48px rgb(255 184 0 / 14%); translate: 0 -3px; }
+.no-hover-lift.interactive-card:hover:not(:focus-visible):not(:focus-within) { translate: none; }
 html[data-motion="paused"] .interactive-card { transition: none; }
 html[data-motion="paused"] .interactive-card:is(:hover, :focus-visible, :focus-within) { translate: none; }
 .resume-detail-card { border: 1px solid rgb(245 244 240 / 12%); border-radius: 2rem; background: linear-gradient(145deg, #111317, #1a1f2d); color: var(--color-paper); box-shadow: 0 20px 48px rgb(17 19 23 / 24%); }
@@ -323,15 +324,13 @@ footer { padding-bottom: 5rem; }
     .cursor-field-glow { transition: opacity 300ms ease, transform 220ms ease-out; }
   }
   .nav-pill { transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1), width 420ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 200ms ease; }
-  .tool-pill { transition: translate 250ms ease, box-shadow 250ms ease; }
+  .tool-pill { transition: box-shadow 250ms ease; }
   .tool-pill::before, .tool-pill::after { transition: opacity 300ms ease; }
-  .tool-pill:hover { translate: 0 -3px; }
   .quote-item { animation: bob 7s ease-in-out infinite; }
   .quote-item:nth-child(2) { animation-delay: -2.3s; }
   .quote-item:nth-child(3) { animation-delay: -4.6s; }
   .quote-item:hover, .quote-item:focus-within { animation-play-state: paused; }
-  .quote-card { transition: border-color 220ms ease, translate 300ms ease, box-shadow 300ms ease; }
-  @media (hover: hover) { .quote-item:hover .quote-card { translate: 0 -4px; } }
+  .quote-card { transition: border-color 220ms ease, box-shadow 300ms ease; }
   .quote-item::after { transition: opacity 300ms ease; }
   .wash-a { animation: roam-a 19s ease-in-out infinite alternate; }
   .wash-b { animation: roam-b 23s ease-in-out infinite alternate; }
