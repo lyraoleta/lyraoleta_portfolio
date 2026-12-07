@@ -103,7 +103,7 @@ export default function Home() {
       <header className="sticky top-0 z-40 px-3 pt-3 md:px-8">
         <div className="on-dark mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-5 rounded-[1.75rem] border border-paper/10 bg-ink/95 px-4 py-2 text-paper shadow-xl shadow-ink/15 min-[1100px]:rounded-full">
           <a href="#top" className="font-display text-lg font-semibold">{profile.name}<span className="text-orange" aria-hidden="true">.</span></a>
-          <a href="#contact" className="btn btn-blue min-h-10 !px-4 !py-2 text-sm min-[1100px]:order-last max-[1099px]:ml-auto">Let's connect</a>
+          <a href="#contact" className="btn btn-blue min-h-10 !px-4 !py-2 text-base min-[1100px]:order-last max-[1099px]:ml-auto">Let's connect</a>
           <NavLinks items={nav} />
         </div>
       </header>
@@ -133,7 +133,7 @@ export default function Home() {
               <div className="arch relative aspect-[4/5] overflow-hidden bg-blue p-0 shadow-2xl shadow-black/40 ring-1 ring-paper/30">
                 <Image src={profile.photo.src} alt={profile.photo.alt} fill priority sizes="(min-width: 768px) 28rem, 90vw" className="object-cover" />
               </div>
-              <p aria-hidden="true" className="float absolute -bottom-4 -left-3 rounded-full bg-paper px-5 py-2 font-display text-sm font-semibold text-ink shadow-xl">Brand + Visual + VA</p>
+              <p aria-hidden="true" className="float absolute -bottom-4 -left-3 rounded-full bg-paper px-5 py-2 font-display text-base font-semibold text-ink shadow-xl">Brand + Visual + VA</p>
             </div>
           </div>
         </section>
@@ -141,10 +141,10 @@ export default function Home() {
         <div className="capability-marquee w-full overflow-x-hidden border-y border-paper/10 py-4 sm:py-5">
           <div className="capability-marquee-track">
             <ul aria-label="Focus areas" className="capability-marquee-list">
-              {capabilities.map((capability) => <li key={capability} className="capability-marquee-item"><span className="pill-amber rounded-full px-5 py-2 text-sm font-bold whitespace-nowrap">{capability}</span></li>)}
+              {capabilities.map((capability) => <li key={capability} className="capability-marquee-item"><span className="pill-amber rounded-full px-5 py-2 text-base font-bold whitespace-nowrap">{capability}</span></li>)}
             </ul>
             <ul aria-hidden="true" className="capability-marquee-list">
-              {capabilities.map((capability) => <li key={capability} className="capability-marquee-item"><span className="pill-amber rounded-full px-5 py-2 text-sm font-bold whitespace-nowrap">{capability}</span></li>)}
+              {capabilities.map((capability) => <li key={capability} className="capability-marquee-item"><span className="pill-amber rounded-full px-5 py-2 text-base font-bold whitespace-nowrap">{capability}</span></li>)}
             </ul>
           </div>
         </div>
@@ -289,7 +289,7 @@ export default function Home() {
           aside={
             <>
               <h3 id="contact-aside-title" className="font-display text-sm font-bold uppercase tracking-[0.12em] text-orange">// HELPFUL TO INCLUDE IN YOUR NOTE</h3>
-              <ul className="mt-6 space-y-4 text-sm leading-relaxed text-paper/80">
+              <ul className="mt-6 space-y-4 text-base leading-relaxed text-paper/80">
                 {[
                   "What you're working on or need help with",
                   "Any rough timeline or pace you have in mind (flexible is fine)",
@@ -326,12 +326,12 @@ export default function Home() {
           </ul>
         </Section>
       </main>
-      <footer className="px-6 pt-10 text-sm text-paper/65">
+      <footer className="px-6 pt-10 text-base text-paper/65">
         <div className="mx-auto max-w-5xl">
           <p data-spotlight="" className="footer-name whitespace-nowrap text-center font-display font-extrabold uppercase leading-[0.82] tracking-[-0.09em]">
             {profile.name}
           </p>
-          <div className="mt-8 flex flex-col gap-3 border-t border-paper/15 pt-5 text-[0.625rem] font-semibold uppercase tracking-[0.12em] sm:flex-row sm:items-start sm:justify-between">
+          <div className="mt-8 flex flex-col gap-3 border-t border-paper/15 pt-5 text-base font-semibold uppercase tracking-[0.12em] sm:flex-row sm:items-start sm:justify-between">
             <p className="shrink-0">© 2026 LYRA OLETA · GMT+8</p>
             <p className="max-w-3xl sm:text-right">BRAND IDENTITY · SOCIAL MEDIA · INFORMATION DESIGN · MARKETING MATERIALS · VA SUPPORT</p>
           </div>
