@@ -7,6 +7,7 @@ import MotionToggle from "@/components/MotionToggle";
 import CopyEmail from "@/components/CopyEmail";
 import CopyInquiryTemplate from "@/components/CopyInquiryTemplate";
 import ScrollAtmosphere from "@/components/ScrollAtmosphere";
+import ScrollRevealObserver from "@/components/ScrollRevealObserver";
 import Section, { SectionHeading } from "@/components/Section";
 import WorkShowcase from "@/components/WorkShowcase";
 import CursorField from "@/components/CursorField";
@@ -25,7 +26,6 @@ function ResumeEntryCard({
   headingLevel,
   datePlacement = "side",
   subLabel,
-  animated = false,
   interactive = false,
   children,
 }: {
@@ -35,7 +35,6 @@ function ResumeEntryCard({
   headingLevel: "h3" | "h4";
   datePlacement?: "side" | "top";
   subLabel?: ReactNode;
-  animated?: boolean;
   interactive?: boolean;
   children: ReactNode;
 }) {
@@ -43,7 +42,7 @@ function ResumeEntryCard({
   const isPresent = /present/i.test(period);
 
   return (
-    <li className={`resume-detail-card interactive-card ${interactive ? "" : "no-hover-lift"} grid gap-5 p-5 md:p-7 ${datePlacement === "side" ? "md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8" : ""} ${isPresent ? "resume-detail-card-present" : ""} ${animated ? "reveal" : ""}`}>
+    <li data-scroll-reveal="" className={`resume-detail-card interactive-card ${interactive ? "" : "no-hover-lift"} grid gap-5 p-5 md:p-7 ${datePlacement === "side" ? "md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8" : ""} ${isPresent ? "resume-detail-card-present" : ""}`}>
       <p className="inline-flex w-fit shrink-0 self-start items-center rounded-full bg-[#ffb800] px-3 py-1 text-xs font-semibold leading-none whitespace-nowrap text-[#111317]">{period}</p>
       <div>
         <Heading className="font-display text-2xl font-extrabold leading-snug text-paper">{title}</Heading>
@@ -98,6 +97,7 @@ export default function Home() {
   return (
     <>
       <ScrollAtmosphere />
+      <ScrollRevealObserver />
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:p-3">Skip to content</a>
       <header className="sticky top-0 z-40 px-3 pt-3 md:px-8">
         <div className="on-dark mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-5 rounded-[1.75rem] border border-paper/10 bg-ink/95 px-4 py-2 text-paper shadow-xl shadow-ink/15 min-[1100px]:rounded-full">
@@ -153,7 +153,7 @@ export default function Home() {
             <div className="grid gap-10 md:grid-cols-2">
               <div className="space-y-5 text-base leading-relaxed">{about.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
               <ol className="space-y-5">
-                {about.reasons.map((r, i) => <li key={r.title} className="glass interactive-card no-hover-lift reveal flex gap-4 p-6"><span aria-hidden="true" className="font-display text-2xl font-medium">0{i + 1}</span><div><h3 className="font-display text-xl font-extrabold">{r.title}</h3><p className="mt-1">{r.text}</p></div></li>)}
+                {about.reasons.map((r, i) => <li key={r.title} data-scroll-reveal="" className="glass interactive-card no-hover-lift flex gap-4 p-6"><span aria-hidden="true" className="font-display text-2xl font-medium">0{i + 1}</span><div><h3 className="font-display text-xl font-extrabold">{r.title}</h3><p className="mt-1">{r.text}</p></div></li>)}
               </ol>
             </div>
           </CursorField>
@@ -162,7 +162,7 @@ export default function Home() {
         <Section id="services" number="02" label="Services" title={sectionHeadings.services.title} tone="ink">
           <ul className="grid gap-5 md:grid-cols-6">
             {services.map((s, i) => (
-              <li key={s.title} className={`glass interactive-card reveal lift flex flex-col p-7 ${i < 3 ? "md:col-span-2" : "md:col-span-3"}`}>
+              <li key={s.title} data-scroll-reveal="" className={`glass interactive-card lift flex flex-col p-7 ${i < 3 ? "md:col-span-2" : "md:col-span-3"}`}>
                 <span aria-hidden="true" className="mb-6 font-display text-4xl font-extrabold">0{i + 1}</span>
                 <h3 className="font-display text-xl font-extrabold leading-tight">{s.title}</h3>
                 <p className="mb-6 mt-3">{s.text}</p>
@@ -175,7 +175,7 @@ export default function Home() {
               <SectionHeading level="h3" title={sectionHeadings.howWeWork.title} description={sectionDescriptions.howWeWork} tone="ink" />
             </div>
             <ol className="workflow-steps grid gap-6 md:grid-cols-2 lg:grid-cols-4">{steps.map((s, i) => (
-              <li key={s.title} className="workflow-step glass interactive-card no-hover-lift p-6">
+              <li key={s.title} data-scroll-reveal="" className="workflow-step glass interactive-card no-hover-lift p-6">
                 <span aria-hidden="true" className="workflow-step-number grid size-10 place-items-center rounded-full border border-orange/50 bg-ink font-display text-sm font-extrabold text-orange lg:mx-auto">0{i + 1}</span>
                 <h4 className="mt-4 font-display text-lg font-bold leading-snug">{s.title}</h4>
                 <p className="mt-3 leading-relaxed text-paper/85">{s.text}</p>
@@ -191,7 +191,7 @@ export default function Home() {
         <Section id="tools" number="04" label="Tools" title={sectionHeadings.tools.title} description={sectionDescriptions.tools} tone="ink">
           <div className="grid gap-6 xl:grid-cols-3">
             {[...tools, { group: "AI & Workflow", items: aiAutomationTools }].map((group) => (
-              <div key={group.group} className="glass interactive-card no-hover-lift flex h-full flex-col rounded-[1.75rem] p-6">
+              <div key={group.group} data-scroll-reveal="" className="glass interactive-card no-hover-lift flex h-full flex-col rounded-[1.75rem] p-6">
                 <h3 className="mb-4 text-base font-bold">{group.group}</h3>
                 <ul className="flex flex-wrap gap-4">
                   {group.items.map((item) => (
@@ -222,7 +222,6 @@ export default function Home() {
                     {e.period.endsWith("Present") && <p className="font-semibold text-orange">Present</p>}
                   </>
                 }
-                animated
               >
                 <ul className="list-disc space-y-2 pl-5 marker:text-orange">{e.points.map((point) => <li key={point}>{point}</li>)}</ul>
                 {e.link && <a href={e.link.href} {...ext} className="inline-block font-bold text-orange underline underline-offset-4">{e.link.label} ↗</a>}
@@ -243,7 +242,6 @@ export default function Home() {
                 organization={e.org}
                 headingLevel="h4"
                 datePlacement="top"
-                animated
               >
                 {e.points.map((point) => <p key={point}>{point}</p>)}
               </ResumeEntryCard>
@@ -273,7 +271,7 @@ export default function Home() {
         <Section id="testimonials" number="06" label="Testimonials" title={sectionHeadings.testimonials.title} description={sectionDescriptions.testimonials}>
           <ul className="grid gap-6 md:grid-cols-3">{testimonials.map((t, i) => (
             <li key={i} className="quote-item">
-              <div className="glass interactive-card no-hover-lift quote-card p-7">
+              <div data-scroll-reveal="" className="glass interactive-card no-hover-lift quote-card p-7">
               <figure><span aria-hidden="true" className="font-display text-6xl font-extrabold leading-none text-blue">“</span><blockquote className="font-display text-lg font-extrabold">{t.quote}</blockquote><figcaption className="mt-5 flex items-center gap-3 border-t border-paper/15 pt-4"><span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-blue/10 text-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="size-5"><circle cx="12" cy="8" r="3.25" /><path strokeLinecap="round" strokeLinejoin="round" d="M5.5 20a6.5 6.5 0 0 1 13 0" /></svg></span><span><span className="font-bold">{t.name}</span><br />{t.context}</span></figcaption></figure>
               </div>
             </li>

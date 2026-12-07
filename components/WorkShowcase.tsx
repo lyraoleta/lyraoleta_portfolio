@@ -69,7 +69,7 @@ export default function WorkShowcase({ projects }: { projects: Project[] }) {
 
       <ul className="work-grid">
         {filteredProjects.map(({ project, index }) => (
-          <li key={project.title}>
+          <li key={project.title} data-scroll-reveal="">
             <button
               type="button"
               className="work-card interactive-card"
