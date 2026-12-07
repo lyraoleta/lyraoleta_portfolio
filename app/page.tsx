@@ -17,6 +17,7 @@ import ServiceDeliverables from "@/components/ServiceDeliverables";
 import { about, aiAutomationTools, education, experience, faqs, links, mailto, nav, profile, projects, sectionDescriptions, sectionHeadings, services, steps, testimonials, tools, volunteerWork } from "@/data/portfolio";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" };
+const capabilities = ["Brand identity", "Social media design", "Information design", "Marketing materials", "Design VA support"];
 function ResumeEntryCard({
   period,
   title,
@@ -132,9 +133,16 @@ export default function Home() {
               <p aria-hidden="true" className="float absolute -bottom-4 -left-3 rounded-full bg-paper px-5 py-2 font-display text-sm font-semibold text-ink shadow-xl">Brand + Visual + VA</p>
             </div>
           </div>
-          <ul aria-label="Focus areas" className="mx-auto flex max-w-5xl flex-wrap justify-center gap-2.5 px-6 pb-10">
-            {["Brand identity", "Social media design", "Information design", "Marketing materials", "Design VA support"].map((x) => <li key={x} className="pill-amber rounded-full px-4 py-1.5 text-xs font-bold">{x}</li>)}
-          </ul>
+          <div className="capability-marquee mx-auto max-w-5xl overflow-x-hidden px-6 pb-10">
+            <div className="capability-marquee-track">
+              <ul aria-label="Focus areas" className="capability-marquee-list">
+                {capabilities.map((capability) => <li key={capability} className="capability-marquee-item"><span className="pill-amber rounded-full px-4 py-1.5 text-xs font-bold whitespace-nowrap">{capability}</span></li>)}
+              </ul>
+              <ul aria-hidden="true" className="capability-marquee-list">
+                {capabilities.map((capability) => <li key={capability} className="capability-marquee-item"><span className="pill-amber rounded-full px-4 py-1.5 text-xs font-bold whitespace-nowrap">{capability}</span></li>)}
+              </ul>
+            </div>
+          </div>
         </section>
 
         <Section id="about" number="01" label="About me" title={about.title}>
