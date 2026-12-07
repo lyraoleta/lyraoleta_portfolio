@@ -26,7 +26,7 @@ export function SectionHeading({ title, description, tone = "ink", level = "h2",
         {title}
       </Heading>
       {description && (
-        <p className={`${isMainHeading && headerInMain ? "mb-8" : isMainHeading ? "mb-14" : "mb-6"} max-w-3xl text-base leading-relaxed ${descriptionColor}`}>
+        <p className={`${isMainHeading && headerInMain ? "mb-8" : isMainHeading ? "mb-14" : "mb-6"} max-w-3xl text-sm leading-relaxed ${descriptionColor}`}>
           {description}
         </p>
       )}

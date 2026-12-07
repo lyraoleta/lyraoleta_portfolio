@@ -120,7 +120,7 @@ export default function Home() {
                 <span className="whitespace-nowrap">10–15 hrs/week available</span>
               </p>
               <ChangingHeadline />
-              <p className="mt-5 max-w-lg text-base leading-relaxed">I'm Lyra Oleta. From social graphics and infographics to print and event visuals, I handle recurring design work and organized file handoffs so your team isn't stuck chasing assets—keeping your visuals moving smoothly with design tools, Google Workspace, Meta Business Suite, and AI workflows.</p>
+              <p className="mt-5 max-w-lg text-sm leading-relaxed">I'm Lyra Oleta. From social graphics and infographics to print and event visuals, I handle recurring design work and organized file handoffs so your team isn't stuck chasing assets—keeping your visuals moving smoothly with design tools, Google Workspace, Meta Business Suite, and AI workflows.</p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <a href="#contact" className="btn btn-blue lift">Let's connect</a>
                 <a href="#work" className="btn btn-ghost">View work ↓</a>
@@ -151,7 +151,7 @@ export default function Home() {
 
         <Section id="about" number="01" label="About me" title={about.title}>
           <div className="grid gap-10 md:grid-cols-2">
-            <div className="space-y-5 text-base leading-relaxed">{about.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
+            <div className="space-y-5 text-sm leading-relaxed">{about.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
             <ol className="space-y-5">
               {about.reasons.map((r, i) => <li key={r.title} data-scroll-reveal="" data-spotlight="" className="glass interactive-card no-hover-lift flex gap-4 p-6"><span aria-hidden="true" className="font-display text-2xl font-medium">0{i + 1}</span><div><h3 className="font-display text-xl font-extrabold">{r.title}</h3><p className="mt-1">{r.text}</p></div></li>)}
             </ol>
@@ -254,7 +254,7 @@ export default function Home() {
                 <h3 className="mb-4 text-base font-bold">{group.group}</h3>
                 <ul className="flex flex-wrap gap-4">
                   {group.items.map((item) => (
-                    <li key={item.name} className="tool-pill pill-dark flex items-center gap-3 rounded-full py-1.5 pl-1.5 pr-5 text-base font-semibold">
+                    <li key={item.name} className="tool-pill pill-dark flex items-center gap-3 rounded-full py-1.5 pl-1.5 pr-5 text-sm font-semibold">
                       <span aria-hidden="true" className="tool-icon-shell"><BrandIcon name={item.icon} /></span>{item.name}
                     </li>
                   ))}

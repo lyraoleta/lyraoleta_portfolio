@@ -15,6 +15,8 @@ body {
     radial-gradient(ellipse 70rem 40rem at 0% 30%, rgb(255 184 0 / 8%), transparent 70%),
     radial-gradient(ellipse 60rem 45rem at 100% 62%, rgb(29 78 216 / 10%), transparent 70%),
     #111317;
+  font-size: 0.875rem;
+  line-height: 1.65;
 }
 section[id] { scroll-margin-top: 7rem; }
 :focus-visible { outline: 3px solid var(--color-blue); outline-offset: 3px; }
@@ -151,7 +153,7 @@ footer { padding-bottom: 5rem; }
 .service-answer-inner { min-height: 0; overflow: hidden; }
 /* Work showcase */
 .work-showcase { min-width: 0; }
-.work-intro { max-width: 42rem; color: rgb(245 244 240 / 78%); font-size: 1rem; line-height: 1.7; }
+.work-intro { max-width: 42rem; color: rgb(245 244 240 / 78%); font-size: 0.875rem; line-height: 1.7; }
 .work-intro p + p { margin-top: 0.4rem; }
 .work-filters { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 2rem 0 1.5rem; }
 .work-filter { display: inline-flex; min-height: 2.5rem; cursor: pointer; align-items: center; gap: 0.5rem; border: 1px solid rgb(245 244 240 / 16%); border-radius: 999px; background: rgb(245 244 240 / 5%); padding: 0.45rem 0.85rem; color: rgb(245 244 240 / 84%); font-size: 0.78rem; font-weight: 600; transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease; }
@@ -202,7 +204,7 @@ footer { padding-bottom: 5rem; }
 .work-modal-thumbnail-image img { object-fit: cover; }
 .work-modal-details { display: grid; gap: 1rem; margin-top: 1.5rem; }
 .work-modal-details dt { color: var(--color-orange); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-.work-modal-details dd { margin-top: 0.3rem; color: rgb(245 244 240 / 82%); font-size: 0.9rem; line-height: 1.65; }
+.work-modal-details dd { margin-top: 0.3rem; color: rgb(245 244 240 / 82%); font-size: 0.875rem; line-height: 1.65; }
 
 /* Contact */
 .social-mark {
