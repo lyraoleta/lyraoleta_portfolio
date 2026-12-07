@@ -4,14 +4,14 @@ import { useState } from "react";
 
 const inquiryTemplate = `Hi Lyra,
 
-Here are a few details about what I'm working on:
-- What I'm building / launching:
-- Needed deliverables:
-- Timeline / deadline:
-- Preferred tools or Drive / brand links:
-- Preferred communication channel:
+I'd love to connect about a project or some support I'm looking into:
 
-Looking forward to connecting!`;
+- What I'm working on / need help with:
+- Timeline or pace (flexible is fine):
+- Any helpful links or context (optional):
+- Best way to reach me:
+
+Let me know what works best for next steps!`;
 
 export default function CopyInquiryTemplate() {
   const [status, setStatus] = useState<"copied" | "error" | "">("");
