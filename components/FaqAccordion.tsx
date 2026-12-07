@@ -22,7 +22,7 @@ export default function FaqAccordion({ faqs }: { faqs: FAQ[] }) {
         const isOpen = openItems.has(index);
         const answerId = `faq-answer-${index}`;
         return (
-          <article key={faq.q} className="faq-card glass ambient-outline">
+          <article key={faq.q} className="faq-card glass">
             <h3>
               <button
                 type="button"
