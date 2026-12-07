@@ -216,7 +216,6 @@ export default function Home() {
                 subLabel={
                   <>
                     {e.tag && <p className="font-semibold text-orange">{e.tag}</p>}
-                    {e.period.endsWith("Present") && <p className="font-semibold text-orange">Present</p>}
                   </>
                 }
               >
