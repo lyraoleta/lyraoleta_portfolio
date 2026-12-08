@@ -216,9 +216,14 @@ footer { padding-bottom: 5rem; }
 .work-modal-thumbnail[aria-pressed="true"] { border-color: var(--color-orange); }
 .work-modal-thumbnail-image { position: absolute; inset: 0; }
 .work-modal-thumbnail-image img { object-fit: cover; }
-.work-modal-details { display: grid; max-width: 48rem; gap: 1.25rem; margin: 1.5rem auto 0; }
+.work-modal-details { display: grid; max-width: 48rem; gap: 1.5rem; margin: 1.5rem auto 0; }
+.work-modal-details > div { min-width: 0; border: 1px solid rgb(245 244 240 / 10%); border-radius: 0.9rem; background: rgb(245 244 240 / 3%); padding: 1rem; }
+@media (min-width: 768px) {
+  .work-modal-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-modal-details > div { padding: 1.25rem; }
+}
 .work-modal-details dt { color: var(--color-orange); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-.work-modal-details dd { max-width: 48rem; margin: 0.3rem auto 0; color: rgb(245 244 240 / 82%); font-size: 0.875rem; line-height: 1.65; }
+.work-modal-details dd { margin: 0.3rem 0 0; color: rgb(245 244 240 / 82%); font-size: 0.875rem; line-height: 1.65; }
 
 /* Contact */
 .social-mark {
