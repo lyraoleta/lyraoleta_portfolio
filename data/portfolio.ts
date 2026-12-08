@@ -85,7 +85,7 @@ export const services = [
 export type ProjectCategory =
   | "Information design"
   | "Print and apparel"
-  | "Social and events"
+  | "Social Media"
   | "Brand identity";
 
 export type Project = {
@@ -211,7 +211,7 @@ export const projects: Project[] = [
   },
   {
     title: "Diwa Cinematiko — 2026 Key Visuals & Batch Officers",
-    category: "Social and events",
+    category: "Social Media",
     coverImage: "/works/social-dcp-key-visuals-01-cover.png",
     galleryImages: [
       "/works/social-dcp-key-visuals-01-cover.png",
@@ -240,7 +240,7 @@ export const projects: Project[] = [
   },
   {
     title: "Diwa Cinematiko — Creative Shot (2026)",
-    category: "Social and events",
+    category: "Social Media",
     coverImage: "/works/social-dcp-key-visuals-01-creativeshot-2026.png",
     galleryImages: [
       "/works/social-dcp-key-visuals-01-creativeshot-2026.png",
@@ -257,7 +257,7 @@ export const projects: Project[] = [
   },
   {
     title: "Diwa Cinematiko — Film Festival (2026)",
-    category: "Social and events",
+    category: "Social Media",
     coverImage: "/works/social-dcp-key-visuals-01-filmfestival-2026.png",
     galleryImages: [
       "/works/social-dcp-key-visuals-01-filmfestival-2026.png",
@@ -275,7 +275,7 @@ export const projects: Project[] = [
   },
   {
     title: "Diwa Cinematiko — Graduates Tribute (2026)",
-    category: "Social and events",
+    category: "Social Media",
     coverImage: "/works/social-dcp-key-visuals-01-graduates-2026.png",
     galleryImages: [
       "/works/social-dcp-key-visuals-01-graduates-2026.png",
@@ -292,7 +292,7 @@ export const projects: Project[] = [
   },
   {
     title: "Diwa Cinematiko — Qualifiers (2026)",
-    category: "Social and events",
+    category: "Social Media",
     coverImage: "/works/social-dcp-key-visuals-01-qualifers-2026.png",
     galleryImages: [
       "/works/social-dcp-key-visuals-01-qualifers-2026.png",
@@ -309,13 +309,33 @@ export const projects: Project[] = [
   },
   {
     title: "Diwa Cinematiko — Standalone Social Graphics",
-    category: "Social and events",
+    category: "Social Media",
     coverImage: "/works/social-dcp-standalone-01-cover.png",
-    galleryImages: ["/works/social-dcp-standalone-01-cover.png"],
+    galleryImages: [
+      "/works/social-dcp-standalone-01-cover.png",
+      "/works/social-dcp-standalone-02-cover.png",
+      "/works/social-dcp-standalone-03-cover.png",
+      "/works/social-dcp-standalone-04-cover.png",
+      "/works/social-dcp-standalone-05-cover.png",
+      "/works/social-dcp-standalone-06-cover.png",
+      "/works/social-dcp-standalone-08-cover.png",
+      "/works/social-dcp-standalone-09-cover.png",
+      "/works/social-dcp-standalone-10-cover.png",
+    ],
     context: "Diwa Cinematiko Production — social media design & layout.",
     summary: "Showcases standalone social media announcements and seasonal/event graphics adapted to each topic's visual mood while keeping DCP's brand identity recognizable.",
     tools: ["Canva", "Gemini"],
     outcome: "Standalone event and seasonal social media graphics.",
+  },
+  {
+    title: "Diwa Cinematiko — Dekada ng Diwa",
+    category: "Social Media",
+    coverImage: "/works/social-dcp-standalone-07-cover.png",
+    galleryImages: ["/works/social-dcp-standalone-07-cover.png"],
+    context: "Diwa Cinematiko Production — Dekada ng Diwa booth promotion.",
+    summary: "A promotional graphic for Diwa Cinematiko's Dekada ng Diwa booth.",
+    tools: ["Canva", "Gemini"],
+    outcome: "Dekada ng Diwa booth social graphic.",
   },
   {
     title: "Banayad Productions — Brand Identity",

@@ -8,7 +8,7 @@ const cardThemes = ["work-card-artwork-1", "work-card-artwork-2", "work-card-art
 const categories: Project["category"][] = [
   "Information design",
   "Print and apparel",
-  "Social and events",
+  "Social Media",
   "Brand identity",
 ];
 const filterCategories: Array<"All" | Project["category"]> = ["All", ...categories];
