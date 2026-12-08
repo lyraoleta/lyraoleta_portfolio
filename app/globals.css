@@ -185,10 +185,19 @@ footer { padding-bottom: 5rem; }
   .work-card:hover { border-color: rgb(255 184 0 / 80%); background-color: rgb(245 244 240 / 4%); box-shadow: 0 0 0 2px rgb(255 184 0 / 18%), 0 26px 56px rgb(0 0 0 / 26%); }
 }
 .work-card:focus-visible, .work-filter:focus-visible, .work-modal button:focus-visible { outline: 3px solid var(--color-orange); outline-offset: 3px; }
-.work-modal { position: fixed; inset: 0; width: min(56rem, calc(100% - 2rem)); max-width: none; max-height: calc(100% - 2rem); margin: auto; overflow: auto; border: 1px solid rgb(245 244 240 / 16%); border-radius: 1.5rem; background: #111317; padding: 0; color: var(--color-paper); box-shadow: 0 28px 90px rgb(0 0 0 / 55%); }
+.work-modal { position: fixed; inset: 0; width: min(56rem, calc(100% - 2rem)); max-width: none; max-height: calc(100% - 2rem); margin: auto; overflow: auto; border: 1px solid rgb(245 244 240 / 16%); border-radius: 1.5rem; background: #111317; padding: 0; color: var(--color-paper); box-shadow: 0 28px 90px rgb(0 0 0 / 55%); opacity: 0; transform: scale(0.97); transition: opacity 240ms ease, transform 240ms ease, display 240ms allow-discrete, overlay 240ms allow-discrete; }
+.work-modal[open] { opacity: 1; transform: scale(1); }
+@starting-style {
+  .work-modal[open] { opacity: 0; transform: scale(0.97); }
+  .work-modal[open]::backdrop { opacity: 0; }
+}
 .work-modal, .work-modal-thumbnails { scrollbar-width: none; -ms-overflow-style: none; }
 .work-modal::-webkit-scrollbar, .work-modal-thumbnails::-webkit-scrollbar { display: none; }
-.work-modal::backdrop { background: rgb(5 7 12 / 78%); backdrop-filter: blur(8px); }
+.work-modal::backdrop { background: rgb(5 7 12 / 78%); backdrop-filter: blur(8px); opacity: 0; transition: opacity 240ms ease, display 240ms allow-discrete, overlay 240ms allow-discrete; }
+.work-modal[open]::backdrop { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .work-modal, .work-modal::backdrop { transition: none; }
+}
 .work-modal-content { position: relative; padding: 1.5rem; }
 @media (min-width: 640px) {
   .work-modal-content { padding: 2rem; }
