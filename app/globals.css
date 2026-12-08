@@ -172,7 +172,7 @@ footer { padding-bottom: 5rem; }
 .work-card-cover { display: grid; width: 82%; height: 78%; place-items: center; }
 .work-card-cover svg { height: 100%; width: 100%; max-width: 24rem; filter: drop-shadow(0 14px 14px rgb(0 0 0 / 20%)); }
 .work-card-image { object-fit: cover; }
-.work-card-type { position: absolute; top: 1rem; left: 1rem; max-width: calc(100% - 5rem); overflow: hidden; border: 1px solid rgb(245 244 240 / 22%); border-radius: 999px; background: rgb(17 19 23 / 72%); padding: 0.4rem 0.75rem; color: var(--color-paper); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.04em; text-overflow: ellipsis; white-space: nowrap; backdrop-filter: blur(12px); }
+.work-card-type { display: inline-flex; align-self: flex-start; max-width: 100%; overflow: hidden; border: 1px solid rgb(245 244 240 / 22%); border-radius: 999px; background: rgb(17 19 23 / 72%); padding: 0.4rem 0.75rem; color: var(--color-paper); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.04em; text-overflow: ellipsis; white-space: nowrap; backdrop-filter: blur(12px); }
 .work-card-index { position: absolute; right: 1rem; bottom: 0.75rem; color: rgb(245 244 240 / 68%); font-family: var(--font-display); font-size: 0.75rem; font-weight: 700; }
 .work-card-copy { display: flex; flex: 1; flex-direction: column; padding: 1.125rem; }
 .work-card-eyebrow { color: var(--color-orange); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }

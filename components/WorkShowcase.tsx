@@ -211,12 +211,11 @@ export default function WorkShowcase({ projects }: { projects: Project[] }) {
                   sizes="(min-width: 1100px) 30vw, (min-width: 768px) 45vw, 100vw"
                   className="work-card-image"
                 />
-                <span className="work-card-type">{project.category}</span>
                 <span aria-hidden="true" className="work-card-index">0{index + 1}</span>
               </span>
 
               <span className="work-card-copy">
-                <span className="work-card-eyebrow">Selected project</span>
+                <span className="work-card-type">{project.category}</span>
                 <span className="work-card-title">{project.title}</span>
                 <span className="work-card-description">{project.summary}</span>
                 {project.tools.length > 0 && (
