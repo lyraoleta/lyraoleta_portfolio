@@ -186,6 +186,8 @@ footer { padding-bottom: 5rem; }
 }
 .work-card:focus-visible, .work-filter:focus-visible, .work-modal button:focus-visible { outline: 3px solid var(--color-orange); outline-offset: 3px; }
 .work-modal { position: fixed; inset: 0; width: min(64rem, calc(100% - 2rem)); max-width: none; max-height: calc(100% - 2rem); margin: auto; overflow: auto; border: 1px solid rgb(245 244 240 / 16%); border-radius: 1.5rem; background: #17191f; padding: 0; color: var(--color-paper); box-shadow: 0 28px 90px rgb(0 0 0 / 55%); }
+.work-modal, .work-modal-thumbnails { scrollbar-width: none; -ms-overflow-style: none; }
+.work-modal::-webkit-scrollbar, .work-modal-thumbnails::-webkit-scrollbar { display: none; }
 .work-modal::backdrop { background: rgb(5 7 12 / 78%); backdrop-filter: blur(8px); }
 .work-modal-content { padding: clamp(1rem, 3vw, 2rem); }
 .work-modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
