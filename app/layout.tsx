@@ -6,7 +6,7 @@ import { profile } from "@/data/portfolio";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: `${profile.name} — Brand & Visual Communication Designer`,
+  title: `${profile.name} — Brand & Social Media Designer`,
   description: profile.promise,
 };
 
