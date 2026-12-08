@@ -85,7 +85,7 @@ export const services = [
 
 export type ProjectCategory =
   | "Information design"
-  | "Print and Apparel"
+  | "Print and apparel"
   | "Social Media"
   | "Brand identity";
 
@@ -144,7 +144,7 @@ export const projects: Project[] = [
   },
   {
     title: "Apat by Zild Music Video Poster",
-    category: "Print and Apparel",
+    category: "Print and apparel",
     coverImage: "/works/print-apatzild-poster-01-cover.png",
     galleryImages: [
       "/works/print-apatzild-poster-01-cover.png",
@@ -157,7 +157,7 @@ export const projects: Project[] = [
   },
   {
     title: "DCP Officer Committee Shirt",
-    category: "Print and Apparel",
+    category: "Print and apparel",
     coverImage: "/works/print-diwacinematikoofficercommittee-tshirt-01-cover.png",
     galleryImages: ["/works/print-diwacinematikoofficercommittee-tshirt-01-cover.png"],
     context: "This was an approved shirt proposal for the A.Y. 2026 to 2027 Diwa Cinematiko Production executive officers, production heads, and committees.",
@@ -167,7 +167,7 @@ export const projects: Project[] = [
   },
   {
     title: "Estudyante Diaries Podcast Poster",
-    category: "Print and Apparel",
+    category: "Print and apparel",
     coverImage: "/works/print-estudyantediaries-poster-01-cover.png",
     galleryImages: [
       "/works/print-estudyantediaries-poster-01-cover.png",
@@ -180,7 +180,7 @@ export const projects: Project[] = [
   },
   {
     title: "Literary and Arts Club Shirt",
-    category: "Print and Apparel",
+    category: "Print and apparel",
     coverImage: "/works/print-literaryandartsclub-tshirt-01-cover.png",
     galleryImages: ["/works/print-literaryandartsclub-tshirt-01-cover.png"],
     context: "This was my entry for a shirt design contest in our organization.",
@@ -190,7 +190,7 @@ export const projects: Project[] = [
   },
   {
     title: "Queen of All Saints Batch Shirt",
-    category: "Print and Apparel",
+    category: "Print and apparel",
     coverImage: "/works/print-queenofallsaints-tshirt-01-cover.png",
     galleryImages: ["/works/print-queenofallsaints-tshirt-01-cover.png"],
     context: "I made this batch shirt for my own class section.",
@@ -200,7 +200,7 @@ export const projects: Project[] = [
   },
   {
     title: "Santa ng Kalsada Film Poster",
-    category: "Print and Apparel",
+    category: "Print and apparel",
     coverImage: "/works/print-santangkalsada-poster-01-cover.png",
     galleryImages: [
       "/works/print-santangkalsada-poster-01-cover.png",
@@ -213,7 +213,7 @@ export const projects: Project[] = [
   },
   {
     title: "Vital Signs and Vibes Shirt",
-    category: "Print and Apparel",
+    category: "Print and apparel",
     coverImage: "/works/print-vitalsignsandvibes-tshirt-01-cover.png",
     galleryImages: ["/works/print-vitalsignsandvibes-tshirt-01-cover.png"],
     context: "This was a paid freelance commission for an apparel design.",
