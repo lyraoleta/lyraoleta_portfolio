@@ -17,13 +17,13 @@ export default function NavLinks({ items }: { items: { label: string; href: stri
       frame = 0;
       if (Date.now() < lockUntil.current) return;
       const line = window.innerHeight * 0.35;
-      let current = "";
-      for (const { href } of items) {
-        const section = document.querySelector(href);
-        if (section && section.getBoundingClientRect().top <= line) current = href;
+      let currentSectionId = "";
+      for (const section of document.querySelectorAll<HTMLElement>("main section[id]")) {
+        if (section.getBoundingClientRect().top <= line) currentSectionId = section.id;
       }
       const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      setActive(atEnd ? items[items.length - 1].href : current);
+      const current = items.find(({ href }) => href === `#${currentSectionId}`)?.href ?? "";
+      setActive(atEnd ? "" : current);
     }
     function onScroll() {
       if (!frame) frame = requestAnimationFrame(update);
