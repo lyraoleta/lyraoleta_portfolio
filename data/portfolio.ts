@@ -46,7 +46,7 @@ export const sectionHeadings = {
   education: { title: "Tech-grounded. Systems-minded." },
   testimonials: { title: "Words from real collaborators." },
   faq: { title: "Straight answers before we start." },
-  contact: { title: "Say hello. Start a scope." },
+  contact: { title: "Want clean visuals without the back-and-forth?" },
 };
 
 export const sectionDescriptions = {
@@ -59,7 +59,7 @@ export const sectionDescriptions = {
   education: "My background in academics, along with the student organizations and leadership roles that shaped how I manage tasks, coordinate with teams, and show up on time.",
   testimonials: "Kind notes from people I have worked with sharing what it is like to collaborate with me on communication, visual quality, and dependability.",
   faq: "Quick answers to common questions about my availability, time zone overlap, languages, and how we can get a project moving.",
-  contact: "Reach out from Calamba, Laguna (GMT+8) in English or Filipino whenever you want to talk through your goals, timeline, and what you need made.",
+  contact: "Tell me what you need designed, your rough timeline, and any links or notes. I'll get back to you within 24 hours in English or Filipino (GMT+8).",
 };
 
 export const about = {
