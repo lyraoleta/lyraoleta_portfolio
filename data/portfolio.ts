@@ -377,11 +377,11 @@ export const testimonials = [
 ];
 
 export const faqs = [
-  { q: "When are you available?", a: "I'm a full-time university student with 10–15 hours/week available for remote collaboration alongside my studies. I work in flexible afternoon and asynchronous blocks (GMT+8), with real-time overlap depending on my class schedule. I typically reply within 24–48 hours, with some extra grace on heavy class days and Sunday resets." },
+  { q: "When are you available?", a: "I'm a full-time college student with 10–15 hours/week available for remote collaboration alongside my studies. I work in flexible afternoon and asynchronous blocks (GMT+8), with real-time overlap depending on my class schedule. I typically reply within 24 hours, with some extra grace on heavy class days and Sunday resets." },
   { q: "Can we work across time zones?", a: "Yes. I'm based in Calamba, Laguna (GMT+8) for remote collaboration, and async updates work great across time zones." },
-  { q: "What languages do you work in?", a: "English and Filipino." },
-  { q: "What tools and files will I get?", a: "I work with Canva, Affinity and Inkscape. You get clean exports such as PNG, JPG and PDF, plus editable source or brand kit files when they're part of the agreed scope." },
-  { q: "How do we start?", a: "Email me your goals and scope. We confirm deliverables, timeline and terms, such as a 50% upfront deposit for project work and a typical 3–4 day turnaround buffer on standard tasks. A dedicated booking link is coming soon." },
+  { q: "What languages do you work in?", a: "I can communicate in English and Filipino." },
+  { q: "What tools and files will I get?", a: "I mainly work with Canva and Affinity. You get clean exports such as PNG, JPG and PDF, plus editable source or brand kit files when they're part of the agreed scope." },
+  { q: "How do we start?", a: "Email me your goals and scope. We confirm deliverables, timeline and terms, such as a 50% upfront deposit for project work and a typical 3–4 day turnaround buffer on standard tasks." },
   { q: "How do revisions and turnaround work?", a: "The flow is draft, revisions, then final delivery, with a typical 3–4 day turnaround buffer on standard tasks. Each scope includes up to 2 rounds of minor revisions. Additional revisions or scope changes are quoted separately." },
 ];
 
