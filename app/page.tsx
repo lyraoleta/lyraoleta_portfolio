@@ -180,7 +180,7 @@ export default function Home() {
             <li key={s.title} data-scroll-reveal="" data-spotlight="" className="workflow-step glass interactive-card no-hover-lift p-6">
               <span aria-hidden="true" className="workflow-step-number grid size-10 place-items-center rounded-full border border-orange/50 bg-ink font-display text-sm font-extrabold text-orange lg:mx-auto">0{i + 1}</span>
               <h4 className="mt-4 font-display text-lg font-bold leading-snug">{s.title}</h4>
-              <p className="mt-3 leading-relaxed text-paper/85">{s.text}</p>
+              <p className="mt-3 text-[0.8125rem] leading-relaxed text-paper/85">{s.text}</p>
             </li>
           ))}</ol>
         </Section>
