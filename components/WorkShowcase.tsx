@@ -246,6 +246,18 @@ export default function WorkShowcase({ projects }: { projects: Project[] }) {
       >
         {selectedProject && activeImage && (
           <div className="work-modal-content">
+            <div className="work-modal-preloads" aria-hidden="true">
+              {selectedProject.galleryImages.map((image) => (
+                <Image
+                  key={image}
+                  src={image}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1100px) 70vw, 100vw"
+                  loading="eager"
+                />
+              ))}
+            </div>
             <header className="work-modal-header">
               <div>
                 <p className="work-modal-category">{selectedProject.category}</p>
@@ -283,6 +295,7 @@ export default function WorkShowcase({ projects }: { projects: Project[] }) {
                   className="work-modal-image"
                   style={{ transform: `translate3d(${imagePan.x}px, ${imagePan.y}px, 0) scale(${imageZoom})` }}
                   draggable={false}
+                  loading="eager"
                   priority
                 />
                 <div
@@ -363,7 +376,7 @@ export default function WorkShowcase({ projects }: { projects: Project[] }) {
                     }}
                   >
                     <span className="work-modal-thumbnail-image">
-                      <Image src={image} alt="" fill sizes="6rem" />
+                      <Image src={image} alt="" fill sizes="6rem" loading="eager" />
                     </span>
                   </button>
                 ))}
