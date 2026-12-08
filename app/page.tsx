@@ -165,7 +165,7 @@ export default function Home() {
           <WorkShowcase projects={projects} />
         </Section>
 
-        <Section id="services" number="03" label="Services" title={sectionHeadings.services.title} tone="ink">
+        <Section id="services" number="03" label="Services" title={sectionHeadings.services.title} description={sectionDescriptions.services} tone="ink">
           <ul className="grid gap-5 md:grid-cols-6">
             {services.map((s, i) => (
               <li key={s.title} data-scroll-reveal="" data-spotlight="" className={`glass interactive-card lift flex flex-col p-7 ${i < 3 ? "md:col-span-2" : "md:col-span-3"}`}>

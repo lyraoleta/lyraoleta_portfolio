@@ -50,6 +50,7 @@ export const sectionHeadings = {
 };
 
 export const sectionDescriptions = {
+  services: "From brand identities and campaign layouts to organized social graphics, print pieces, and day-to-day design VA support—every deliverable is built for clarity, consistency, and clean handoff.",
   tools: "Here is the toolkit I rely on day to day for visual design, social media workflows, and AI-assisted production centered on quality and efficient applications.",
   howWeWork: "I keep collaboration clear and low-friction by starting with scope alignment, steady check-ins, structured availability, and reliable delivery around my college schedule.",
   portfolio: "A curated look at my visual communication, brand identity, print or apparel, and social media work, sorted by category so you can quickly find what fits your needs.",
