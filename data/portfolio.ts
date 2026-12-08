@@ -18,7 +18,6 @@ export const profile = {
 export const links = {
   email: "lyrajanelleoleta@gmail.com",
   emailSubject: "Project / VA Inquiry — Lyra Oleta",
-  wfhCutie: "https://www.wfhcutie.com/lyraoleta",
   social: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/lyra-oleta/" },
     { label: "OnlineJobs.ph", href: "https://v2.onlinejobs.ph/jobseekers/info/5565192" },
@@ -314,8 +313,7 @@ export type Role = { role: string; org: string; period: string; points: string[]
 
 export const experience: Role[] = [
   { role: "Virtual Assistant Trainee", org: "WFH Cutie", period: "December 2026 - Present", tag: "Training · Practice Work",
-    points: ["Hands-on virtual assistant training with practice clients, reviewed like real work.", "Practice Work: completed 1 practice client task for a YouTube content creator, approved by the client reviewer.", "Practice Work: designed 2 YouTube thumbnails for an A/B test in Canva."],
-    link: { label: "View my WFH Cutie page", href: links.wfhCutie } },
+    points: ["Hands-on virtual assistant training with practice clients, reviewed like real work.", "Practice Work: completed 1 practice client task for a YouTube content creator, approved by the client reviewer.", "Practice Work: designed 2 YouTube thumbnails for an A/B test in Canva."], },
   { role: "Social Media Manager & Layout Head", org: "Diwa Cinematiko Production, City College of Calamba", period: "June 2026 - Present", tag: "Organization",
     points: ["Lead visual layout and social media content production, keeping event branding and online updates cohesive and timely.", "Design key visuals, carousels, posts, banners and printables in Canva and Affinity.", "Manage Facebook visual direction and posting schedules, and collaborate with production and creative teammates."] },
   { role: "Freelance Graphic Designer", org: "Independent", period: "June 2025 - Present", tag: "Freelance",

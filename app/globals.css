@@ -64,7 +64,7 @@ html[data-motion="paused"] .interactive-card:is(:hover, :focus-visible, :focus-w
 html[data-motion="paused"] .capability-marquee-track { animation-play-state: paused; }
 @keyframes capability-marquee-scroll {
   from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  to { transform: translateX(-33.333333%); }
 }
 .btn { display: inline-block; border: 1px solid transparent; border-radius: 999px; padding: 0.8rem 1.6rem; font-weight: 700; }
 .btn:hover { filter: brightness(1.06); }

@@ -146,6 +146,9 @@ export default function Home() {
             <ul aria-hidden="true" className="capability-marquee-list">
               {capabilities.map((capability) => <li key={capability} className="capability-marquee-item"><span className="pill-amber rounded-full px-5 py-2 text-sm font-bold whitespace-nowrap">{capability}</span></li>)}
             </ul>
+            <ul aria-hidden="true" className="capability-marquee-list">
+              {capabilities.map((capability) => <li key={capability} className="capability-marquee-item"><span className="pill-amber rounded-full px-5 py-2 text-sm font-bold whitespace-nowrap">{capability}</span></li>)}
+            </ul>
           </div>
         </div>
 
