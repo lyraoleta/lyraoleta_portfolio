@@ -48,9 +48,9 @@ export default function ChangingHeadline() {
 
   return (
     <h1 id="hero-title" className="hero-headline font-display font-semibold">
-      <span className="sr-only">Make your brand visuals consistent.</span>
+      <span className="sr-only">Keep your content cohesive and recognizable.</span>
       <span aria-hidden="true" className="hero-headline-visible">
-        <span>Make your visuals{" "}</span>
+        <span>Keep your content{" "}</span>
         <span className="hero-headline-word-slot">
           <span className={`hero-headline-word${wordVisible ? "" : " is-dissolving"}`}>{headlines[index]}.</span>
         </span>
