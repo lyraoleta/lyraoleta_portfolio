@@ -54,11 +54,11 @@ export default function CaseStudySpotlight() {
               <p className="case-study-diagram-eyebrow text-xs font-bold uppercase tracking-[0.16em] text-orange">ASSET &amp; INFO FLOW</p>
               <h3 className="case-study-diagram-title mt-2 font-display text-2xl font-extrabold leading-[1.1] tracking-tight sm:text-3xl">Workflow &amp; Release Snapshot</h3>
               <ol className="case-study-diagram-flow">
-                <li className="glass interactive-card no-hover-lift p-5" data-scroll-reveal="" data-spotlight="">
+                <li className="glass interactive-card no-hover-lift p-3" data-scroll-reveal="" data-spotlight="">
                   <span className="case-study-diagram-number font-display text-sm font-extrabold tabular-nums text-orange">01</span>
                   <div>
                     <h4 className="font-display text-lg font-bold leading-snug">Team &amp; Inputs</h4>
-                    <p className="mt-2 text-sm leading-relaxed text-paper/80">
+                    <p className="mt-1 text-sm leading-relaxed text-paper/80">
                       <strong className="font-semibold text-paper">3-Person Committee</strong><br />
                       1 Layout Artist · 2 Copywriters<br />
                       <strong className="font-semibold text-paper">Technical Committee</strong><br />
@@ -66,25 +66,25 @@ export default function CaseStudySpotlight() {
                     </p>
                   </div>
                 </li>
-                <li className="glass interactive-card no-hover-lift p-5" data-scroll-reveal="" data-spotlight="">
+                <li className="glass interactive-card no-hover-lift p-3" data-scroll-reveal="" data-spotlight="">
                   <span className="case-study-diagram-number font-display text-sm font-extrabold tabular-nums text-orange">02</span>
                   <div>
                     <h4 className="font-display text-lg font-bold leading-snug">Central Hub</h4>
-                    <p className="mt-2 text-sm leading-relaxed text-paper/80"><strong className="font-semibold text-paper">Google Sheets Tracker &amp; File Hygiene</strong><br />Task assignments · Canva links · caption/layout QA</p>
+                    <p className="mt-1 text-sm leading-relaxed text-paper/80"><strong className="font-semibold text-paper">Google Sheets Tracker &amp; File Hygiene</strong><br />Task assignments · Canva links · caption/layout QA</p>
                   </div>
                 </li>
-                <li className="glass interactive-card no-hover-lift p-5" data-scroll-reveal="" data-spotlight="">
+                <li className="glass interactive-card no-hover-lift p-3" data-scroll-reveal="" data-spotlight="">
                   <span className="case-study-diagram-number font-display text-sm font-extrabold tabular-nums text-orange">03</span>
                   <div>
                     <h4 className="font-display text-lg font-bold leading-snug">Layout Execution</h4>
-                    <p className="mt-2 text-sm leading-relaxed text-paper/80"><strong className="font-semibold text-paper">Canva &amp; Affinity</strong><br />Key visuals · carousels · posts · banners · printables</p>
+                    <p className="mt-1 text-sm leading-relaxed text-paper/80"><strong className="font-semibold text-paper">Canva &amp; Affinity</strong><br />Key visuals · carousels · posts · banners · printables</p>
                   </div>
                 </li>
-                <li className="glass interactive-card no-hover-lift p-5" data-scroll-reveal="" data-spotlight="">
+                <li className="glass interactive-card no-hover-lift p-3" data-scroll-reveal="" data-spotlight="">
                   <span className="case-study-diagram-number font-display text-sm font-extrabold tabular-nums text-orange">04</span>
                   <div>
                     <h4 className="font-display text-lg font-bold leading-snug">Release</h4>
-                    <p className="mt-2 text-sm leading-relaxed text-paper/80"><strong className="font-semibold text-paper">Scheduled Facebook Publishing</strong><br />After layout, copy, and event facts are verified</p>
+                    <p className="mt-1 text-sm leading-relaxed text-paper/80"><strong className="font-semibold text-paper">Scheduled Facebook Publishing</strong><br />After layout, copy, and event facts are verified</p>
                   </div>
                 </li>
               </ol>
