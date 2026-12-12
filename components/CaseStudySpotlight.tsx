@@ -27,7 +27,7 @@ export default function CaseStudySpotlight() {
           <div className="case-study-grid">
             <div className="case-study-copy">
               <p className="case-study-summary">
-                As Social Media Manager &amp; Layout Head for Diwa Cinematiko Production (CCC), I helped keep event campaigns, carousels, and recurring updates clear and cohesive. Alongside layout design, I maintained a centralized workflow tracker, file organization, and pre-publish checks so teammates could move smoothly without chasing assets.
+                As Social Media Manager &amp; Social Media Marketing Committee Head for Diwa Cinematiko Production (CCC), I helped keep event campaigns, carousels, and recurring updates clear and cohesive. Alongside layout design, I maintained a centralized workflow tracker, file organization, and pre-publish checks so teammates could move smoothly without chasing assets.
               </p>
 
               <div className="case-study-metrics">
@@ -37,7 +37,7 @@ export default function CaseStudySpotlight() {
                 </div>
                 <div className="case-study-metric">
                   <strong>105</strong>
-                  <span>Posts in run · 3-person committee (1 layout, 2 copy)</span>
+                  <span>Posts in run · 3-person committee</span>
                 </div>
               </div>
 
@@ -60,7 +60,7 @@ export default function CaseStudySpotlight() {
                       <strong>3-Person Committee</strong><br />
                       1 Layout Artist · 2 Copywriters<br />
                       <strong>Technical Committee</strong><br />
-                      Event dates · location · attire
+                      Event dates · locations · theme
                     </p>
                   </div>
                 </li>
