@@ -234,7 +234,7 @@ export default function WorkShowcase({ projects }: { projects: Project[] }) {
   }
 
   return (
-    <div className="work-showcase">
+    <div id="portfolio" className="work-showcase">
       <div className="work-filters" role="group" aria-label="Filter work by category">
         {filterCategories.map((category) => {
           const count = category === "All"

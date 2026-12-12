@@ -48,6 +48,10 @@ export default function CaseStudySpotlight() {
                   <li key={responsibility}>{responsibility}</li>
                 ))}
               </ul>
+
+              <a href="#portfolio" className="btn btn-ghost mt-6 inline-flex items-center gap-2 !px-4 !py-2 text-sm">
+                View related work ↓
+              </a>
             </div>
 
             <aside className="case-study-diagram" aria-label="Diwa Cinematiko Production workflow and handoff diagram">
