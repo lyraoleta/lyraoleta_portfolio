@@ -44,14 +44,14 @@ html[data-motion="paused"] .interactive-card:is(:hover, :focus-visible, :focus-w
 .case-study-header { max-width: 46rem; }
 .case-study-card { margin-top: 1.75rem; padding: 1.15rem; }
 .case-study-grid { display: grid; gap: 2rem; }
-.case-study-copy { min-width: 0; }
+.case-study-copy { display: flex; min-width: 0; flex-direction: column; }
 .case-study-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1.5rem; }
-.case-study-responsibilities { display: grid; gap: 0.8rem; margin-top: 1.5rem; }
+.case-study-responsibilities { display: grid; gap: 0.8rem; margin-top: auto; padding-top: 1.5rem; }
 .case-study-responsibilities li { position: relative; padding-left: 1.25rem; }
 .case-study-responsibilities li::before { position: absolute; top: 0.65em; left: 0.15rem; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--color-orange); content: ""; }
 .case-study-diagram { align-self: center; min-width: 0; }
 .case-study-diagram-flow { position: relative; display: grid; gap: 0.8rem; margin-top: 1.25rem; }
-.case-study-diagram-flow::before { position: absolute; z-index: 0; top: 1rem; bottom: 1rem; left: 0.875rem; width: 1px; background: linear-gradient(180deg, rgb(255 184 0 / 65%), rgb(245 244 240 / 22%)); content: ""; }
+.case-study-diagram-flow::before { position: absolute; z-index: 0; top: calc(1.25rem + 0.875rem + 1px); bottom: calc(1.25rem + 0.875rem + 1px); left: calc(1.25rem + 0.875rem + 1px); width: 1px; background: linear-gradient(180deg, rgb(255 184 0 / 65%), rgb(245 244 240 / 22%)); content: ""; }
 .case-study-diagram-flow li { position: relative; z-index: 1; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); align-items: start; gap: 0.85rem; }
 .case-study-diagram-number { position: relative; z-index: 1; display: grid; width: 1.75rem; height: 1.75rem; place-items: center; border: 1px solid rgb(245 244 240 / 25%); border-radius: 50%; background: #171a20; }
 .case-study-diagram-flow li:first-child .case-study-diagram-number { border-color: rgb(255 184 0 / 70%); background: rgb(255 184 0 / 12%); }
@@ -311,7 +311,7 @@ footer { padding-bottom: 5rem; }
   .case-study-card { padding: 1.5rem; }
 }
 @media (min-width: 900px) {
-  .case-study-grid { grid-template-columns: minmax(0, 1.12fr) minmax(17rem, 0.88fr); align-items: center; gap: 2.5rem; }
+  .case-study-grid { grid-template-columns: minmax(0, 1.12fr) minmax(17rem, 0.88fr); gap: 2.5rem; }
 }
 @media (min-width: 1100px) {
   .case-study-inner { padding: 4.5rem 3rem; }
