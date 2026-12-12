@@ -174,7 +174,7 @@ footer { padding-bottom: 5rem; }
 /* Work showcase */
 .work-showcase { min-width: 0; }
 .work-carousel { min-width: 0; }
-.work-carousel-viewport { overflow: hidden; touch-action: pan-y; cursor: grab; }
+.work-carousel-viewport { overflow-x: clip; overflow-y: visible; touch-action: pan-y; cursor: grab; }
 .work-carousel-viewport.is-dragging { cursor: grabbing; }
 .work-carousel-track { display: flex; width: 100%; }
 .work-carousel-page { min-width: 100%; flex: 0 0 100%; }
