@@ -432,7 +432,7 @@ export const experience: Role[] = [
 
 export const volunteerWork: Role[] = [
   {
-    role: "Layout Artist",
+    role: "Event Layout Artist",
     org: "Mr. & Ms. CCC 2026",
     period: "May 2026",
     points: ["On the event team, producing real-time event announcements and ranked award graphics for the Facebook page during live events."],
