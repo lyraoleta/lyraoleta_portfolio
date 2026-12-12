@@ -16,6 +16,9 @@ const filterCategories: Array<"All" | Project["category"]> = ["All", ...categori
 
 export default function WorkShowcase({ projects }: { projects: Project[] }) {
   const [activeCategory, setActiveCategory] = useState<"All" | Project["category"]>("All");
+  const [cardsPerPage, setCardsPerPage] = useState(1);
+  const [activePage, setActivePage] = useState(0);
+  const [isDraggingCarousel, setIsDraggingCarousel] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [imageZoom, setImageZoom] = useState(1);
@@ -31,10 +34,34 @@ export default function WorkShowcase({ projects }: { projects: Project[] }) {
     startPan: { x: number; y: number };
   } | null>(null);
   const didDragRef = useRef(false);
+  const didCarouselDragRef = useRef(false);
+  const carouselDragRef = useRef<{ pointerId: number; startX: number; startY: number } | null>(null);
   const filteredProjects = projects
     .map((project, index) => ({ project, index }))
     .filter(({ project }) => activeCategory === "All" || project.category === activeCategory);
+  const pages = Array.from(
+    { length: Math.ceil(filteredProjects.length / cardsPerPage) },
+    (_, pageIndex) => filteredProjects.slice(pageIndex * cardsPerPage, (pageIndex + 1) * cardsPerPage)
+  );
   const activeImage = selectedProject?.galleryImages[activeImageIndex];
+
+  useEffect(() => {
+    const tablet = window.matchMedia("(min-width: 768px)");
+    const desktop = window.matchMedia("(min-width: 1100px)");
+    const updateCardsPerPage = () => setCardsPerPage(desktop.matches ? 3 : tablet.matches ? 2 : 1);
+
+    updateCardsPerPage();
+    tablet.addEventListener("change", updateCardsPerPage);
+    desktop.addEventListener("change", updateCardsPerPage);
+    return () => {
+      tablet.removeEventListener("change", updateCardsPerPage);
+      desktop.removeEventListener("change", updateCardsPerPage);
+    };
+  }, []);
+
+  useEffect(() => {
+    setActivePage(0);
+  }, [activeCategory, cardsPerPage]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -160,6 +187,52 @@ export default function WorkShowcase({ projects }: { projects: Project[] }) {
     setActiveImageIndex(0);
   }
 
+  function goToPage(page: number) {
+    setActivePage(Math.max(0, Math.min(pages.length - 1, page)));
+  }
+
+  function handleCarouselPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
+    if (event.button !== 0) return;
+    didCarouselDragRef.current = false;
+    carouselDragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+    };
+  }
+
+  function handleCarouselPointerMove(event: ReactPointerEvent<HTMLDivElement>) {
+    const drag = carouselDragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    if (Math.abs(event.clientX - drag.startX) > 8 && Math.abs(event.clientX - drag.startX) > Math.abs(event.clientY - drag.startY)) {
+      didCarouselDragRef.current = true;
+      setIsDraggingCarousel(true);
+    }
+  }
+
+  function handleCarouselPointerEnd(event: ReactPointerEvent<HTMLDivElement>) {
+    const drag = carouselDragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    const deltaX = event.clientX - drag.startX;
+    if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(event.clientY - drag.startY)) {
+      goToPage(activePage + (deltaX < 0 ? 1 : -1));
+    }
+    carouselDragRef.current = null;
+    setIsDraggingCarousel(false);
+    if (didCarouselDragRef.current) {
+      window.setTimeout(() => {
+        didCarouselDragRef.current = false;
+      }, 0);
+    }
+  }
+
+  function handleCarouselPointerCancel(event: ReactPointerEvent<HTMLDivElement>) {
+    if (carouselDragRef.current?.pointerId !== event.pointerId) return;
+    carouselDragRef.current = null;
+    setIsDraggingCarousel(false);
+    didCarouselDragRef.current = false;
+  }
+
   return (
     <div className="work-showcase">
       <div className="work-filters" role="group" aria-label="Filter work by category">
@@ -174,7 +247,10 @@ export default function WorkShowcase({ projects }: { projects: Project[] }) {
               type="button"
               className="work-filter"
               aria-pressed={activeCategory === category}
-              onClick={() => setActiveCategory(category)}
+              onClick={() => {
+                setActiveCategory(category);
+                setActivePage(0);
+              }}
             >
               {category}
               <span aria-hidden="true">{count}</span>
@@ -188,51 +264,126 @@ export default function WorkShowcase({ projects }: { projects: Project[] }) {
         {activeCategory !== "All" ? ` in ${activeCategory}` : ""}.
       </p>
 
-      <ul className="work-grid">
-        {filteredProjects.map(({ project, index }) => (
-          <li key={project.title} data-scroll-reveal="">
-            <button
-              type="button"
-              data-spotlight=""
-              className="work-card interactive-card"
-              aria-haspopup="dialog"
-              aria-label={`View project details: ${project.title}`}
-              onClick={() => {
-                resetImageView();
-                setSelectedProject(project);
-                setActiveImageIndex(0);
-              }}
-            >
-              <span className={`work-card-artwork ${cardThemes[index % cardThemes.length]}`}>
-                <Image
-                  src={project.coverImage}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1100px) 30vw, (min-width: 768px) 45vw, 100vw"
-                  className="work-card-image"
-                />
-                <span aria-hidden="true" className="work-card-index">0{index + 1}</span>
-              </span>
+      <div className="work-carousel">
+        <div
+          className={`work-carousel-viewport${isDraggingCarousel ? " is-dragging" : ""}`}
+          role="region"
+          aria-label="Portfolio projects"
+          aria-roledescription="carousel"
+          tabIndex={0}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowLeft") {
+              event.preventDefault();
+              goToPage(activePage - 1);
+            } else if (event.key === "ArrowRight") {
+              event.preventDefault();
+              goToPage(activePage + 1);
+            }
+          }}
+          onPointerDown={handleCarouselPointerDown}
+          onPointerMove={handleCarouselPointerMove}
+          onPointerUp={handleCarouselPointerEnd}
+          onPointerCancel={handleCarouselPointerCancel}
+        >
+          <div className="work-carousel-track" style={{ transform: `translateX(-${activePage * 100}%)` }}>
+            {pages.map((page, pageIndex) => (
+              <div
+                key={pageIndex}
+                className="work-carousel-page"
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`Page ${pageIndex + 1} of ${pages.length}`}
+                aria-hidden={activePage !== pageIndex}
+                inert={activePage !== pageIndex}
+              >
+                <ul className="work-grid">
+                  {page.map(({ project, index }) => (
+                    <li key={project.title} data-scroll-reveal="">
+                      <button
+                        type="button"
+                        data-spotlight=""
+                        className="work-card interactive-card"
+                        aria-haspopup="dialog"
+                        aria-label={`View project details: ${project.title}`}
+                        onClick={() => {
+                          if (didCarouselDragRef.current) {
+                            didCarouselDragRef.current = false;
+                            return;
+                          }
+                          resetImageView();
+                          setSelectedProject(project);
+                          setActiveImageIndex(0);
+                        }}
+                      >
+                        <span className={`work-card-artwork ${cardThemes[index % cardThemes.length]}`}>
+                          <Image
+                            src={project.coverImage}
+                            alt=""
+                            fill
+                            sizes="(min-width: 1100px) 30vw, (min-width: 768px) 45vw, 100vw"
+                            className="work-card-image"
+                          />
+                          <span aria-hidden="true" className="work-card-index">0{index + 1}</span>
+                        </span>
 
-              <span className="work-card-copy">
-                <span className="work-card-type">{project.category}</span>
-                <span className="work-card-title">{project.title}</span>
-                <span className="work-card-description">{project.summary}</span>
-                {project.tools.length > 0 && (
-                  <span className="work-card-highlights">
-                    {project.tools.map((tool) => (
-                      <span key={tool}>{tool}</span>
-                    ))}
-                  </span>
-                )}
-                <span className="work-card-link">
-                  Explore project <span aria-hidden="true">↗</span>
-                </span>
-              </span>
-            </button>
-          </li>
-        ))}
-      </ul>
+                        <span className="work-card-copy">
+                          <span className="work-card-type">{project.category}</span>
+                          <span className="work-card-title">{project.title}</span>
+                          <span className="work-card-description">{project.summary}</span>
+                          {project.tools.length > 0 && (
+                            <span className="work-card-highlights">
+                              {project.tools.map((tool) => (
+                                <span key={tool}>{tool}</span>
+                              ))}
+                            </span>
+                          )}
+                          <span className="work-card-link">
+                            Explore project <span aria-hidden="true">↗</span>
+                          </span>
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="work-carousel-controls">
+          <button
+            type="button"
+            className="work-carousel-nav"
+            aria-label="Previous projects"
+            disabled={activePage === 0}
+            onClick={() => goToPage(activePage - 1)}
+          >
+            <span aria-hidden="true">←</span> Previous
+          </button>
+          <p className="work-carousel-counter" aria-live="polite" aria-atomic="true">
+            Page {pages.length === 0 ? 0 : activePage + 1} of {pages.length}
+          </p>
+          <button
+            type="button"
+            className="work-carousel-nav"
+            aria-label="Next projects"
+            disabled={activePage >= pages.length - 1}
+            onClick={() => goToPage(activePage + 1)}
+          >
+            Next <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        <div
+          className="work-carousel-progress"
+          role="progressbar"
+          aria-label="Project page progress"
+          aria-valuemin={0}
+          aria-valuemax={pages.length}
+          aria-valuenow={pages.length === 0 ? 0 : activePage + 1}
+        >
+          <span style={{ width: `${pages.length === 0 ? 0 : ((activePage + 1) / pages.length) * 100}%` }} />
+        </div>
+      </div>
 
       <dialog
         ref={dialogRef}
