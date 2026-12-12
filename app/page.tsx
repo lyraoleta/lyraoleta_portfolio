@@ -116,9 +116,7 @@ export default function Home() {
           <div className="mx-auto grid max-w-5xl items-center gap-12 px-6 py-16 sm:px-10 lg:px-12 md:grid-cols-[1.2fr_1fr] md:py-24">
             <div className="enter">
               <p className="inline-flex max-w-full flex-wrap items-center justify-center gap-x-1.5 gap-y-1 rounded-full border border-orange/40 bg-orange/10 px-3 py-1.5 text-xs font-semibold text-orange">
-                <span className="inline-flex items-center gap-2 whitespace-nowrap"><span aria-hidden="true" className="size-2 rounded-full bg-orange" />{profile.name}</span>
-                <span className="whitespace-nowrap">{profile.location} · {profile.timezone}</span>
-                <span className="whitespace-nowrap">10–15 hrs/week available</span>
+                <span className="whitespace-nowrap">{profile.location} · {profile.timezone} · 10–15 hrs/week available</span>
               </p>
               <ChangingHeadline />
               <p className="mt-5 max-w-lg text-sm leading-relaxed">I'm Lyra Oleta. From social graphics and infographics to print and event visuals, I handle recurring design work, production trackers, and organized file handoffs so your team isn't stuck chasing assets—keeping your visuals moving smoothly with design tools, Google Workspace, Meta Business Suite, and AI workflows.</p>
