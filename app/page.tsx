@@ -120,7 +120,7 @@ export default function Home() {
                 <span className="whitespace-nowrap">10–15 hrs/week available</span>
               </p>
               <ChangingHeadline />
-              <p className="mt-5 max-w-lg text-sm leading-relaxed">I'm Lyra Oleta. From social graphics and infographics to print and event visuals, I handle recurring design work and organized file handoffs so your team isn't stuck chasing assets—keeping your visuals moving smoothly with design tools, Google Workspace, Meta Business Suite, and AI workflows.</p>
+              <p className="mt-5 max-w-lg text-sm leading-relaxed">I'm Lyra Oleta. From social graphics and infographics to print and event visuals, I handle recurring design work, production trackers, and organized file handoffs so your team isn't stuck chasing assets—keeping your visuals moving smoothly with design tools, Google Workspace, Meta Business Suite, and AI workflows.</p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <a href="#contact" className="btn btn-blue lift">Let's connect</a>
                 <a href="#work" className="btn btn-ghost">View work ↓</a>

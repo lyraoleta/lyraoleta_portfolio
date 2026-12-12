@@ -66,21 +66,21 @@ export const about = {
   title: "Your brand deserves to feel clear, steady and distinctly yours.",
   paragraphs: [
     "When you're wearing ten hats, visual consistency is usually the first thing to slip. I step in to shape your ideas into cohesive social graphics, clear information design and polished marketing materials that look like they belong together everywhere your audience finds you.",
-    "I'm Lyra Oleta, a Brand & Social Media Designer and Graphic Design Virtual Assistant working out of Laguna (GMT+8). Between completing my BS in Information Technology (2025–2029), taking on freelance and community multimedia work, and training through WFH Cutie, I focus on structured execution, neat file organization and steady communication so your handoffs feel effortless.",
+    "I'm Lyra Oleta, a Visual Layout & Workflow Coordinator working out of Laguna (GMT+8). Alongside freelance design, student organization leadership, and WFH Cutie training, I pair visual layout execution with practical coordination—maintaining trackers, organizing files and links, checking layout and copy details before handoff, and keeping communication clear around my class schedule.",
   ],
   reasons: [
-    { title: "Clarity first", text: "Layouts are structured for readability and a clear visual hierarchy." },
-    { title: "Consistent by design", text: "Colors, type and logo use stay aligned across platforms." },
+    { title: "Clear and consistent by design", text: "Structured layouts and a clear visual hierarchy while colors, type and logo stay aligned across platforms." },
+    { title: "Organized handoffs", text: "Trackers, file naming, and pre-handoff checks keep assets easy to find and ready to publish." },
     { title: "Clear terms", text: "Deliverables, timeline and revisions are confirmed before design starts." },
   ],
 };
 
 export const services = [
-  { title: "A brand that looks like one brand", text: "Logo marks, color palettes, typography and visual guidelines that keep you consistent everywhere.", items: ["Logo systems", "Brand kits", "Visual guidelines"] },
+  { title: "Cohesive visual & brand assets", text: "Logo marks, color palettes, typography and visual guidelines so your layouts stay consistent across platforms.", items: ["Logo systems", "Brand kits", "Visual guidelines"] },
   { title: "Campaigns ready to post", text: "Cohesive social graphics and event visuals your audience can understand at a glance.", items: ["Pubmats and carousels", "Key visuals and banners"] },
   { title: "Complex information made clear", text: "Infographics and presentations that organize details into an easy reading path.", items: ["Infographics", "Timelines and diagrams"] },
   { title: "Print and merch you can hand out", text: "Posters, marketing materials and shirt designs prepared around your event or organization.", items: ["Posters", "Print collateral", "Shirt design concepts"] },
-  { title: "Reliable design VA support", text: "Organized assets, async updates and steady help with your recurring design tasks.", items: ["Social media assets", "File organization"] },
+  { title: "Reliable layout & workflow support", text: "Tracked tasks, organized files, async updates and steady help with your recurring design work", items: ["Social media assets", "File organization"] },
 ];
 
 export type ProjectCategory =
@@ -402,14 +402,32 @@ export type Role = { role: string; org: string; period: string; points: string[]
 export const experience: Role[] = [
   { role: "Virtual Assistant Trainee", org: "WFH Cutie", period: "December 2026 - Present", tag: "Training · Practice Work",
     points: ["Hands-on virtual assistant training with practice clients, reviewed like real work.", "Practice Work: completed 1 practice client task for a YouTube content creator, approved by the client reviewer.", "Practice Work: designed 2 YouTube thumbnails for an A/B test in Canva."], },
-  { role: "Social Media Manager & Layout Head", org: "Diwa Cinematiko Production, City College of Calamba", period: "June 2026 - Present", tag: "Organization",
-    points: ["Lead visual layout and social media content production, keeping event branding and online updates cohesive and timely.", "Design key visuals, carousels, posts, banners and printables in Canva and Affinity.", "Manage Facebook visual direction and posting schedules, and collaborate with production and creative teammates."] },
-  { role: "Freelance Graphic Designer", org: "Independent", period: "June 2025 - Present", tag: "Freelance",
-    points: ["Create brand identity assets, social media graphics, presentation decks, print materials and shirt designs.", "Design logos and visual guidelines in Canva, Affinity and Inkscape.", "Deliver organized, ready-to-use assets and revisions aligned with client goals and timelines."] },
+  { role: "Social Media Manager & Social Media Marketing Committee Head", org: "Diwa Cinematiko Production, City College of Calamba", period: "June 2026 - Present", tag: "Organization",
+    points: ["Led visual layout and social content production across a 3-person creative committee (1 layout artist, 2 copywriters) and a 105-post run contributing to 1,149,497 Facebook post views (+64% vs. prior 188 days).", "Produced key visuals, carousels, posts, banners, and printables in Canva and Affinity while keeping event updates aligned and on schedule.", "Managed 1 centralized Google Sheets tracker covering task assignments, layout/caption QA checks, Canva file organization, and timed Facebook publishing."] },
+  {
+    role: "Freelance Graphic Designer",
+    org: "Independent",
+    period: "June 2025 - Present",
+    tag: "Freelance",
+    points: [
+      "Delivered 10 client design projects across social media graphics, apparel layouts, logos, presentation decks, and print materials.",
+      "Built visual marks, color/type guides, and layout assets in Canva, Affinity, and Inkscape for consistent multi-format execution.",
+      "Handled organized file handoffs and up to 3 minor revision rounds per project to keep deliverables aligned with client timelines.",
+    ],
+  },
   { role: "Social Media Marketing Committee (Layout Artist)", org: "Diwa Cinematiko Production", period: "November 2025 – June 2026", tag: "Organization",
     points: ["Designed promotional graphics, announcements and campaign visuals in Canva and Affinity aligned with the organization's visual style."] },
-  { role: "Brand Graphic Designer", org: "RemoteVilla", period: "July 2025", tag: "Freelance Client Project",
-    points: ["Designed a 3-part logo system (main logo, winged gear brandmark and stylized wordmark) in Inkscape and Canva.", "Built a color and typography system pairing 5 warm brand colors with Poppins Bold and Arimo.", "Produced a realistic brand mockup and a 14-slide brand identity presentation."] },
+  {
+    role: "Brand Graphic Designer",
+    org: "RemoteVilla",
+    period: "July 2025",
+    tag: "Freelance Client Project",
+    points: [
+      "Designed a 3-part logo system (main logo, winged gear brandmark, and stylized wordmark) in Inkscape and Canva.",
+      "Built a visual identity system pairing 5 warm brand colors with Poppins Bold and Arimo typography.",
+      "Delivered 1 realistic brand mockup and a 14-slide brand identity presentation for clean client handoff.",
+    ],
+  },
 ];
 
 export const volunteerWork: Role[] = [
@@ -432,7 +450,7 @@ export const education = [
     institution: "City College of Calamba",
     program: "BS in Information Technology",
     period: "Aug 2025 – May 2029",
-    activities: "CCC Peer Support Group (Events & Program Committee) · CCC Diwa Cinematiko Production (Social Media Manager & Layout Head)",
+    activities: "CCC Peer Support Group (Events & Program Committee) · CCC Diwa Cinematiko Production (Social Media Manager & Social Media Marketing Committee Head)",
     focus: "Combines structured problem-solving and technical habits with layout leadership and consistent event execution.",
   },
   {
