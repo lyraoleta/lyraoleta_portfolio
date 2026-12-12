@@ -23,66 +23,64 @@ export default function CaseStudySpotlight() {
           <h2 id="case-study-title">Consistent visuals across a 105-post run.</h2>
         </header>
 
-        <div className="case-study-grid">
-          <div className="case-study-copy">
-            <p className="case-study-summary">
-              As Social Media Manager &amp; Layout Head for Diwa Cinematiko Production (CCC), I helped keep event campaigns, carousels, and recurring updates clear and cohesive. Alongside layout design, I maintained a centralized workflow tracker, file organization, and pre-publish checks so teammates could move smoothly without chasing assets.
-            </p>
+        <div className="case-study-card">
+          <div className="case-study-grid">
+            <div className="case-study-copy">
+              <p className="case-study-summary">
+                As Social Media Manager &amp; Layout Head for Diwa Cinematiko Production (CCC), I helped keep event campaigns, carousels, and recurring updates clear and cohesive. Alongside layout design, I maintained a centralized workflow tracker, file organization, and pre-publish checks so teammates could move smoothly without chasing assets.
+              </p>
 
-            <div className="case-study-metrics">
-              <div className="case-study-metric">
-                <strong>1,149,497</strong>
-                <span>Facebook post views (+64% vs. prior 188 days)</span>
+              <div className="case-study-metrics">
+                <div className="case-study-metric">
+                  <strong>1,149,497</strong>
+                  <span>Facebook post views (+64% vs. prior 188 days)</span>
+                </div>
+                <div className="case-study-metric">
+                  <strong>105</strong>
+                  <span>Posts in run · 3-person committee (1 layout, 2 copy)</span>
+                </div>
               </div>
-              <div className="case-study-metric">
-                <strong>105</strong>
-                <span>Posts in run · 3-person committee (1 layout, 2 copy)</span>
-              </div>
+
+              <ul className="case-study-responsibilities">
+                {responsibilities.map((responsibility) => (
+                  <li key={responsibility}>{responsibility}</li>
+                ))}
+              </ul>
             </div>
 
-            <ul className="case-study-responsibilities">
-              {responsibilities.map((responsibility) => (
-                <li key={responsibility}>{responsibility}</li>
-              ))}
-            </ul>
+            <aside className="case-study-preview" aria-label="Diwa Cinematiko Production workflow and release snapshot">
+              <div className="case-study-preview-header">
+                <span className="case-study-preview-mark" aria-hidden="true">DC</span>
+                <div>
+                  <p>DIWA CINEMATIKO PRODUCTION</p>
+                  <h3>Workflow &amp; Release Snapshot</h3>
+                </div>
+              </div>
+              <div className="case-study-preview-info">
+                <div>
+                  <p>COMMITTEE STRUCTURE</p>
+                  <strong>3-Person Committee</strong>
+                  <span>1 Layout · 2 Copy</span>
+                </div>
+                <div>
+                  <p>WEEKLY CADENCE</p>
+                  <strong>5–10 Posts/Week</strong>
+                </div>
+              </div>
+
+              <ol className="case-study-flow" aria-label="Workflow steps">
+                <li><span>01</span><strong>Layout</strong></li>
+                <li><span>02</span><strong>Tracker &amp; QA</strong></li>
+                <li><span>03</span><strong>Scheduled</strong></li>
+              </ol>
+              <p className="case-study-preview-note">TRACKER · FILES · PRE-PUBLISH CHECKS</p>
+            </aside>
           </div>
 
-          <aside className="case-study-preview" aria-label="Diwa Cinematiko Production workflow and release snapshot">
-            <div className="case-study-preview-header">
-              <span className="case-study-preview-mark" aria-hidden="true">DC</span>
-              <div>
-                <p>DIWA CINEMATIKO PRODUCTION</p>
-                <h3>Workflow &amp; Release Snapshot</h3>
-              </div>
-            </div>
-            <div className="case-study-preview-run">
-              <span>CAMPAIGN RUN</span>
-              <strong>105-Post Run</strong>
-            </div>
-            <div className="case-study-preview-stats">
-              <div>
-                <strong>1,149,497</strong>
-                <span>Views (+64%)</span>
-              </div>
-              <div>
-                <strong>3-Person</strong>
-                <span>Committee</span>
-              </div>
-            </div>
-            <div className="case-study-preview-flow" aria-label="Layout, quality assurance, scheduled">
-              <span>Layout</span>
-              <i aria-hidden="true" />
-              <span>QA</span>
-              <i aria-hidden="true" />
-              <span>Scheduled</span>
-            </div>
-            <p className="case-study-preview-note">TRACKER · FILES · PRE-PUBLISH CHECKS</p>
-          </aside>
+          <p className="case-study-footnote">
+            Organization work for CCC Diwa Cinematiko Production · Metrics reflect tracked campaign &amp; post data.
+          </p>
         </div>
-
-        <p className="case-study-footnote">
-          Organization work for CCC Diwa Cinematiko Production · Metrics reflect tracked campaign &amp; post data.
-        </p>
       </div>
     </section>
   );
