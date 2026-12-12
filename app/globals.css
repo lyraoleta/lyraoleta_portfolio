@@ -43,10 +43,10 @@ html[data-motion="paused"] .interactive-card:is(:hover, :focus-visible, :focus-w
 .case-study-inner { position: relative; z-index: 1; width: min(100%, 64rem); margin-inline: auto; padding: 3.5rem 1.5rem; }
 .case-study-header { max-width: 46rem; }
 .case-study-card { margin-top: 1.75rem; padding: 1.15rem; }
-.case-study-grid { display: grid; gap: 2rem; }
-.case-study-copy { display: flex; min-width: 0; flex-direction: column; }
+.case-study-grid { display: grid; align-items: start; gap: 2rem; }
+.case-study-copy { min-width: 0; }
 .case-study-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1.5rem; }
-.case-study-responsibilities { display: grid; gap: 0.8rem; margin-top: auto; padding-top: 1.5rem; }
+.case-study-responsibilities { display: grid; gap: 0.8rem; margin-top: 1.5rem; }
 .case-study-responsibilities li { position: relative; padding-left: 1.25rem; }
 .case-study-responsibilities li::before { position: absolute; top: 0.65em; left: 0.15rem; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--color-orange); content: ""; }
 .case-study-diagram { align-self: center; min-width: 0; }
