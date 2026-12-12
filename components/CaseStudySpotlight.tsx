@@ -49,7 +49,7 @@ export default function CaseStudySpotlight() {
                 ))}
               </ul>
 
-              <a href="#portfolio" className="btn btn-ghost mt-6 inline-flex items-center gap-2 !px-4 !py-2 text-sm">
+              <a href="#portfolio" data-portfolio-filter="Social Media" className="btn btn-ghost mt-6 inline-flex items-center gap-2 !px-4 !py-2 text-sm">
                 View related work ↓
               </a>
             </div>

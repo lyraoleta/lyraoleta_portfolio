@@ -60,6 +60,23 @@ export default function WorkShowcase({ projects }: { projects: Project[] }) {
   }, []);
 
   useEffect(() => {
+    const activatePortfolioFilter = (event: MouseEvent) => {
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>("[data-portfolio-filter]");
+      if (!link) return;
+
+      const category = filterCategories.find((item) => item === link.dataset.portfolioFilter);
+      if (!category || category === "All") return;
+
+      setActiveCategory(category);
+      setActivePage(0);
+    };
+
+    document.addEventListener("click", activatePortfolioFilter);
+    return () => document.removeEventListener("click", activatePortfolioFilter);
+  }, []);
+
+  useEffect(() => {
     setActivePage(0);
   }, [activeCategory, cardsPerPage]);
 
