@@ -11,6 +11,7 @@ import ScrollRevealObserver from "@/components/ScrollRevealObserver";
 import CardSpotlightTracker from "@/components/CardSpotlightTracker";
 import Section, { SectionHeading } from "@/components/Section";
 import WorkShowcase from "@/components/WorkShowcase";
+import CaseStudySpotlight from "@/components/CaseStudySpotlight";
 import FaqAccordion from "@/components/FaqAccordion";
 import BrandIcon from "@/components/BrandIcon";
 import ChangingHeadline from "@/components/ChangingHeadline";
@@ -160,6 +161,8 @@ export default function Home() {
             </ol>
           </div>
         </Section>
+
+        <CaseStudySpotlight />
 
         <Section id="work" number="02" label="Portfolio" title={sectionHeadings.portfolio.title} description={sectionDescriptions.portfolio} tone="ink">
           <WorkShowcase projects={projects} />
