@@ -48,32 +48,44 @@ export default function CaseStudySpotlight() {
               </ul>
             </div>
 
-            <aside className="case-study-preview" aria-label="Diwa Cinematiko Production workflow and release snapshot">
-              <div className="case-study-preview-header">
-                <span className="case-study-preview-mark" aria-hidden="true">DC</span>
-                <div>
-                  <p>DIWA CINEMATIKO PRODUCTION</p>
-                  <h3>Workflow &amp; Release Snapshot</h3>
-                </div>
-              </div>
-              <div className="case-study-preview-info">
-                <div>
-                  <p>COMMITTEE STRUCTURE</p>
-                  <strong>3-Person Committee</strong>
-                  <span>1 Layout · 2 Copy</span>
-                </div>
-                <div>
-                  <p>WEEKLY CADENCE</p>
-                  <strong>5–10 Posts/Week</strong>
-                </div>
-              </div>
-
-              <ol className="case-study-flow" aria-label="Workflow steps">
-                <li><span>01</span><strong>Layout</strong></li>
-                <li><span>02</span><strong>Tracker &amp; QA</strong></li>
-                <li><span>03</span><strong>Scheduled</strong></li>
+            <aside className="case-study-diagram" aria-label="Diwa Cinematiko Production workflow and handoff diagram">
+              <p className="case-study-diagram-eyebrow">ASSET &amp; INFO FLOW</p>
+              <h3 className="case-study-diagram-title">Workflow &amp; Release Snapshot</h3>
+              <ol className="case-study-diagram-flow">
+                <li>
+                  <span className="case-study-diagram-number">01</span>
+                  <div>
+                    <h4>Team &amp; Inputs</h4>
+                    <p>
+                      <strong>3-Person Committee</strong><br />
+                      1 Layout Artist · 2 Copywriters<br />
+                      <strong>Technical Committee</strong><br />
+                      Event dates · location · attire
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <span className="case-study-diagram-number">02</span>
+                  <div>
+                    <h4>Central Hub</h4>
+                    <p><strong>Google Sheets Tracker &amp; File Hygiene</strong><br />Task assignments · Canva links · caption/layout QA</p>
+                  </div>
+                </li>
+                <li>
+                  <span className="case-study-diagram-number">03</span>
+                  <div>
+                    <h4>Layout Execution</h4>
+                    <p><strong>Canva &amp; Affinity</strong><br />Key visuals · carousels · posts · banners · printables</p>
+                  </div>
+                </li>
+                <li>
+                  <span className="case-study-diagram-number">04</span>
+                  <div>
+                    <h4>Release</h4>
+                    <p><strong>Scheduled Facebook Publishing</strong><br />After layout, copy, and event facts are verified</p>
+                  </div>
+                </li>
               </ol>
-              <p className="case-study-preview-note">TRACKER · FILES · PRE-PUBLISH CHECKS</p>
             </aside>
           </div>
 
